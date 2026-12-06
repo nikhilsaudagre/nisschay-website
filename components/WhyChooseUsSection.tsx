@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import {
     FiUsers,
@@ -56,6 +56,10 @@ const BENEFIT_CARDS: BenefitCardItem[] = [
 ];
 
 export default function WhyChooseUsSection() {
+    const [activeIndex, setActiveIndex] = useState(0);
+    const activeItem = BENEFIT_CARDS[activeIndex];
+    const ActiveIcon = activeItem.icon;
+
     return (
         <section
             id="why-choose-us"
@@ -64,150 +68,135 @@ export default function WhyChooseUsSection() {
         >
             <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 
-                {/* Master Grid: Left Column (Intro + Building) & Right Column (5 Benefit Cards) */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-stretch">
+                {/* ========================================================
+                    2-COLUMN HERO-MATCHED EDITORIAL HEADER
+                ======================================================== */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end mb-10 sm:mb-12">
+                    <div className="lg:col-span-7">
+                        {/* Signature Eyebrow Badge */}
+                        <div className="inline-flex items-center gap-3 mb-5">
+                            <span
+                                className="w-2.5 h-2.5 rounded-full bg-[#075BFA] shadow-[0_0_0_4px_rgba(7,91,250,0.14)]"
+                                aria-hidden="true"
+                            />
+                            <span className="h-px w-8 bg-[#075BFA]/40" aria-hidden="true" />
+                            <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-[#075BFA] uppercase">
+                                WHY BUSINESSES CHOOSE NISSCHAY
+                            </span>
+                        </div>
+
+                        {/* Main Heading */}
+                        <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-bold font-sans text-[#0047E8] tracking-[-0.03em] leading-[1.08] text-balance">
+                            A Technology Partner for<br className="hidden sm:inline" /> Real Business Growth.
+                        </h2>
+                    </div>
+
+                    <div className="lg:col-span-5">
+                        {/* Supporting Paragraph */}
+                        <p className="border-l-2 border-[#075BFA] pl-5 text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
+                            Nisschay combines web development, custom software engineering and AI-powered solutions with a practical, customer-focused approach.
+                        </p>
+                    </div>
+                </div>
+
+                {/* ========================================================
+                    INTERACTIVE SPLIT STAGE
+                    Left: 5 Interactive Tabs | Right: Visual Stage + Spotlight Card
+                ======================================================== */}
+                <div className="bg-white rounded-[28px] border border-slate-200 shadow-[0_8px_32px_rgba(0,0,0,0.04)] p-4 sm:p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 items-stretch">
                     
-                    {/* LEFT COLUMN: Eyebrow, Editorial Heading, Paragraph & Architectural Building */}
-                    <div className="lg:col-span-5 flex flex-col justify-between">
-                        <div>
-                            {/* Eyebrow Label */}
-                            <div className="inline-flex items-center gap-2 mb-3.5 sm:mb-4">
-                                <span className="w-5 h-[2px] bg-[#075BFA]" aria-hidden="true" />
-                                <span className="text-xs font-mono font-bold tracking-[0.2em] text-[#07142F] uppercase">
-                                    WHY BUSINESSES CHOOSE NISSCHAY
+                    {/* Left Side: 5 Interactive Selector Tabs */}
+                    <div className="lg:col-span-5 flex flex-col justify-between gap-2.5">
+                        {BENEFIT_CARDS.map((card, index) => {
+                            const Icon = card.icon;
+                            const isActive = activeIndex === index;
+
+                            return (
+                                <button
+                                    key={card.number}
+                                    type="button"
+                                    onClick={() => setActiveIndex(index)}
+                                    onMouseEnter={() => setActiveIndex(index)}
+                                    className={`w-full text-left px-4 py-3.5 sm:py-4 rounded-2xl border flex items-center gap-3.5 transition-all duration-200 cursor-pointer ${
+                                        isActive
+                                            ? "border-[#075BFA] bg-gradient-to-r from-[#EFF6FF] to-white shadow-[0_4px_16px_rgba(7,91,250,0.08)]"
+                                            : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/70"
+                                    }`}
+                                >
+                                    <span
+                                        className={`font-mono text-xs font-extrabold select-none transition-colors duration-200 ${
+                                            isActive ? "text-[#075BFA]" : "text-slate-400"
+                                        }`}
+                                    >
+                                        {card.number}
+                                    </span>
+
+                                    <span
+                                        className={`w-9 h-9 rounded-[10px] flex items-center justify-center shrink-0 transition-all duration-200 ${
+                                            isActive
+                                                ? "bg-[#075BFA] text-white"
+                                                : "bg-[#EFF6FF] text-[#075BFA]"
+                                        }`}
+                                    >
+                                        <Icon size={18} aria-hidden="true" />
+                                    </span>
+
+                                    <span
+                                        className={`text-sm sm:text-[14.5px] font-bold leading-snug transition-colors duration-200 ${
+                                            isActive ? "text-[#075BFA]" : "text-[#07142F]"
+                                        }`}
+                                    >
+                                        {card.title}
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </div>
+
+                    {/* Right Side: Visual Stage with Building + Floating Glass Spotlight Card */}
+                    <div className="lg:col-span-7 relative rounded-[22px] border border-slate-200 overflow-hidden min-h-[320px] sm:min-h-[390px] flex flex-col justify-end bg-[#EFF6FF]">
+                        <Image
+                            src="/nisschay-building-cutout.webp"
+                            alt="Nisschay modern glass architectural building"
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 55vw"
+                            className="object-cover object-[center_35%] scale-[1.06] select-none pointer-events-none"
+                            priority
+                        />
+
+                        {/* Subtle readability gradient */}
+                        <div
+                            className="absolute inset-0 bg-gradient-to-b from-[#07142F]/5 via-[#07142F]/15 to-[#07142F]/55 pointer-events-none"
+                            aria-hidden="true"
+                        />
+
+                        {/* Floating Glass Spotlight Detail Card */}
+                        <div
+                            key={activeItem.number}
+                            className="relative z-10 m-4 sm:m-6 bg-white/95 backdrop-blur-md rounded-[20px] border border-white/90 p-5 sm:p-6 shadow-[0_12px_32px_rgba(7,20,47,0.14)] animate-in fade-in duration-200"
+                        >
+                            <div className="flex items-center gap-3 mb-2.5">
+                                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-[11px] bg-[#075BFA] text-white flex items-center justify-center shrink-0">
+                                    <ActiveIcon size={19} aria-hidden="true" />
+                                </div>
+                                <span className="font-mono text-xs font-extrabold text-[#075BFA] bg-[#EFF6FF] px-2.5 py-1 rounded-full">
+                                    {activeItem.number}
                                 </span>
                             </div>
 
-                            {/* Main Heading with Signature Nisschay Blue Highlight, Rays & Curved Underline */}
-                            <h2 className="text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] font-black text-[#07142F] tracking-tight leading-[1.14] text-balance mb-4 sm:mb-5">
-                                A Technology<br />
-                                Partner for<br />
-                                <span className="relative inline-block text-[#075BFA] whitespace-nowrap">
-                                    Real Business
-                                    {/* 3 Playful Rays at top right */}
-                                    <svg
-                                        className="absolute -top-3.5 -right-4 w-6 h-6 text-[#075BFA] pointer-events-none"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M12 4 L14 1" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-                                        <path d="M18 7 L22 4" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-                                        <path d="M19 14 L23 14" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-                                    </svg>
-                                    {/* Curved Underline Brush Stroke */}
-                                    <svg
-                                        className="absolute -bottom-1.5 sm:-bottom-2 left-0 w-full h-2.5 sm:h-3 text-[#075BFA] pointer-events-none"
-                                        viewBox="0 0 160 12"
-                                        fill="none"
-                                        preserveAspectRatio="none"
-                                        aria-hidden="true"
-                                    >
-                                        <path
-                                            d="M2 9C40 2 120 2 158 9"
-                                            stroke="currentColor"
-                                            strokeWidth="3.6"
-                                            strokeLinecap="round"
-                                        />
-                                    </svg>
-                                </span>{" "}
-                                Growth.
-                            </h2>
+                            <h3 className="text-lg sm:text-xl font-extrabold text-[#07142F] tracking-tight leading-snug mb-1.5">
+                                {activeItem.title}
+                            </h3>
 
-                            {/* Supporting Paragraph */}
-                            <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal max-w-md mb-6 lg:mb-8">
-                                Nisschay combines web development, custom software engineering and AI-powered solutions with a practical, customer-focused approach.
+                            <p className="text-slate-600 text-sm sm:text-[14.5px] leading-relaxed font-normal">
+                                {activeItem.description}
                             </p>
                         </div>
-
-                        {/* Architectural Brand Illustration with Oversized N Monogram Arch */}
-                        <div className="relative w-full max-w-[360px] sm:max-w-[420px] lg:max-w-none mx-auto lg:mx-0 mt-4 lg:mt-auto pt-2 overflow-visible">
-                            {/* Subtle Oversized N-Monogram Arch behind building */}
-                            <div className="absolute -top-8 sm:-top-12 lg:-top-14 left-1/2 -translate-x-1/2 lg:left-10 lg:translate-x-0 w-52 sm:w-64 lg:w-72 h-48 sm:h-56 lg:h-64 pointer-events-none z-0">
-                                <svg
-                                    className="w-full h-full text-[#075BFA]"
-                                    viewBox="0 0 340 280"
-                                    fill="none"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        d="M 55,270 L 55,170 A 115,115 0 0,1 285,170 L 285,270"
-                                        stroke="currentColor"
-                                        strokeWidth="70"
-                                        strokeLinecap="butt"
-                                        opacity="0.10"
-                                    />
-                                </svg>
-                            </div>
-
-                            {/* Clean Architectural Building Cutout (Unconstrained & Transparent) */}
-                            <div className="relative z-10 w-full">
-                                <Image
-                                    src="/nisschay-building-cutout.webp"
-                                    alt="Nisschay modern glass architectural building"
-                                    width={1774}
-                                    height={887}
-                                    className="w-full h-auto object-contain object-bottom select-none pointer-events-none drop-shadow-[0_10px_24px_rgba(7,20,47,0.06)]"
-                                    priority
-                                />
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* RIGHT COLUMN: 5 Benefit Cards Arranged in 2-over-3 Balanced Layout */}
-                    <div className="lg:col-span-7 flex flex-col justify-between gap-5 sm:gap-6">
-                        
-                        {/* Top Row: 2 Cards (Card 01 & Card 02) */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
-                            {BENEFIT_CARDS.slice(0, 2).map((card) => (
-                                <BenefitCard key={card.number} card={card} />
-                            ))}
-                        </div>
-
-                        {/* Bottom Row: 3 Cards (Card 03, Card 04 & Card 05) */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-                            {BENEFIT_CARDS.slice(2, 5).map((card) => (
-                                <BenefitCard key={card.number} card={card} />
-                            ))}
-                        </div>
-
                     </div>
 
                 </div>
 
             </div>
         </section>
-    );
-}
-
-// =========================================================================
-// INDIVIDUAL BENEFIT CARD COMPONENT
-// Consistent warm-white card with soft natural shadow, subtle border, rounded corners
-// =========================================================================
-function BenefitCard({ card }: { card: BenefitCardItem }) {
-    const Icon = card.icon;
-
-    return (
-        <article className="group relative flex flex-col justify-between w-full h-full min-h-[200px] sm:min-h-[215px] rounded-[22px] sm:rounded-[26px] p-5 sm:p-6 bg-[#FAF8F5] border border-[#EAE4DC] shadow-[0_4px_20px_rgba(7,20,47,0.03),0_1px_3px_rgba(7,20,47,0.02)] hover:-translate-y-1.5 hover:shadow-[0_12px_28px_-4px_rgba(0,87,254,0.10)] hover:border-[#075BFA]/30 transition-all duration-300">
-            {/* Top Row: Icon Container on Left, Number Badge on Right */}
-            <div className="relative z-10 flex items-center justify-between gap-3 mb-4 sm:mb-4.5">
-                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-blue-50/70 border border-blue-100/60 flex items-center justify-center text-[#075BFA] shrink-0 shadow-2xs group-hover:bg-[#075BFA] group-hover:text-white group-hover:scale-105 transition-all duration-300">
-                    <Icon size={22} aria-hidden="true" />
-                </div>
-                <span className="font-mono font-bold text-xs tracking-wider px-2.5 py-0.5 rounded-full bg-[#EBF5FE] text-[#075BFA] border border-blue-100/60 shrink-0 select-none">
-                    {card.number}
-                </span>
-            </div>
-
-            {/* Middle: Title & Description */}
-            <div className="relative z-10 flex-1">
-                <h3 className="text-base sm:text-lg font-bold text-[#07142F] tracking-tight leading-snug mb-2 group-hover:text-[#075BFA] transition-colors">
-                    {card.title}
-                </h3>
-                <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed font-normal">
-                    {card.description}
-                </p>
-            </div>
-        </article>
     );
 }

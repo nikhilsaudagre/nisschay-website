@@ -1,29 +1,20 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Outfit, Inter, Caveat, Geist } from "next/font/google";
+import { Plus_Jakarta_Sans, Playfair_Display, Caveat } from "next/font/google";
 import { getSiteUrl } from "@/lib/siteConfig";
 import "./globals.css";
 import "lenis/dist/lenis.css";
 
-// Premium Typography System - Option 1
-// Display Headings (H1) - Elegant Serif
+// Primary Geometric Modern Typography - Plus Jakarta Sans (Google Sans equivalent)
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta-sans",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+// Step Numbers - Playfair Display
 const playfairDisplay = Playfair_Display({
   variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-// Section Headings (H2-H5) - Modern Sans
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-// Body Text & UI - Readable Sans
-const inter = Inter({
-  variable: "--font-inter",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
@@ -84,17 +75,15 @@ import SmoothScroll from "@/components/SmoothScroll";
 import JsonLd from "@/components/JsonLd";
 import { cn } from "@/lib/utils";
 
-const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn("font-sans", geist.variable)}>
+    <html lang="en" className={cn("font-sans", plusJakartaSans.variable)}>
       <body
-        className={`${playfairDisplay.variable} ${outfit.variable} ${inter.variable} ${caveat.variable} antialiased`}
+        className={`${plusJakartaSans.variable} ${playfairDisplay.variable} ${caveat.variable} antialiased`}
       >
         <JsonLd />
         <SmoothScroll>

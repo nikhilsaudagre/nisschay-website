@@ -1,209 +1,249 @@
 "use client";
-import { useState } from "react";
+
 import Link from "next/link";
 import { siteConfig, getStudioLocation } from "@/lib/siteConfig";
-import Image from "next/image";
 import { IconType } from "react-icons";
-import { FaLinkedinIn, FaTwitter, FaGithub, FaInstagram, FaHeart } from "react-icons/fa";
+import { FaLinkedinIn, FaTwitter, FaGithub, FaInstagram } from "react-icons/fa";
 
 export default function Footer() {
-    const [newsEmail, setNewsEmail] = useState("");
-    const [newsStatus, setNewsStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-    const [newsError, setNewsError] = useState("");
-    const [newsTouched, setNewsTouched] = useState(false);
-
-    const validateEmail = (emailStr: string) => {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        return emailRegex.test(emailStr.trim());
-    };
-
-    const handleNewsletterSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setNewsTouched(true);
-
-        if (!newsEmail.trim()) {
-            setNewsStatus("error");
-            setNewsError("Email address is required.");
-            return;
-        }
-
-        if (!validateEmail(newsEmail)) {
-            setNewsStatus("error");
-            setNewsError("Please enter a valid email address structure (e.g., name@domain.com)");
-            return;
-        }
-
-        setNewsStatus("submitting");
-        setNewsError("");
-
-        try {
-            const res = await fetch("/api/newsletter", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({ email: newsEmail }),
-            });
-
-            const data = await res.json();
-
-            if (res.ok && data.success) {
-                setNewsStatus("success");
-                setNewsEmail("");
-                setNewsTouched(false);
-            } else {
-                setNewsStatus("error");
-                setNewsError(data.error || "Subscription failed. Please try again.");
-            }
-        } catch {
-            setNewsStatus("error");
-            setNewsError("Connection error.");
-        }
-    };
 
     return (
-        <footer className="relative bg-gradient-to-r from-blue-100/40 via-sky-50/40 to-blue-100/40 text-gray-900 pt-20 pb-10 border-t border-blue-200/60 font-inter overflow-hidden">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <footer
+            className="relative text-white pt-16 sm:pt-20 pb-8 overflow-hidden font-inter"
+            style={{
+                background:
+                    "linear-gradient(180deg, rgb(3, 10, 26) 0%, rgb(5, 22, 60) 32%, rgb(8, 48, 136) 66%, rgb(7, 91, 250) 100%)",
+                borderTopLeftRadius: "40px",
+                borderTopRightRadius: "40px",
+            }}
+        >
+            {/* Hero-matching Luminous Radiant Core */}
+            <div
+                className="absolute -bottom-28 left-1/2 -translate-x-1/2 w-[900px] sm:w-[1200px] h-[380px] pointer-events-none"
+                style={{
+                    background:
+                        "radial-gradient(ellipse 65% 55% at 50% 60%, rgba(56, 189, 248, 0.52) 0%, rgba(7, 91, 250, 0.34) 35%, transparent 75%)",
+                }}
+                aria-hidden="true"
+            />
 
-                    {/* Brand Column & Systems Status */}
-                    <div className="space-y-6">
-                        <Link href="/" className="inline-block transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0057fe] rounded-lg">
-                            <Image
-                                src="/logo.png"
-                                alt="nisschay logo"
-                                width={154}
-                                height={36}
-                                className="h-9 w-auto object-contain"
-                            />
+            <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
+                {/* Main 4-Column Content Grid with Balanced Pacing */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-10 pb-14">
+                    {/* Column 1: Brand & Plain-English Summary */}
+                    <div className="lg:col-span-4 space-y-5">
+                        <Link
+                            href="/"
+                            className="inline-flex items-center gap-2.5 transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-lg"
+                            aria-label="Nisschay Home"
+                        >
+                            <svg
+                                width="30"
+                                height="30"
+                                viewBox="0 0 64 64"
+                                fill="none"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M16 50V30C16 20.0589 23.1634 12 32 12C40.8366 12 48 20.0589 48 30V50H37.5V30.5C37.5 26.3579 35.0376 23 32 23C28.9624 23 26.5 26.3579 26.5 30.5V50H16Z"
+                                    fill="#FFFFFF"
+                                />
+                            </svg>
+                            <span className="text-[22px] font-extrabold tracking-[-0.03em] text-white font-display">
+                                nisschay
+                            </span>
                         </Link>
-                        <p className="text-slate-600 text-sm leading-relaxed max-w-xs font-normal">
-                            We combine bespoke visual design with elite system architecture. From secure SaaS platforms to agentic AI workflows—we build the code that runs your business.
+
+                        <p className="text-blue-100/85 text-sm leading-relaxed max-w-[310px] font-normal">
+                            Nisschay builds custom business software, modern websites, and AI automation that help companies save time and grow online.
                         </p>
-                        
-                        {/* Live Status Badge */}
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-100 text-[9px] font-mono font-bold text-emerald-600 select-none">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                            <span>SYSTEMS OPERATIONAL // 99.98% SLA</span>
-                        </div>
 
                         {/* Social Links */}
-                        <div className="flex gap-3 pt-2">
-                            <SocialIcon icon={FaLinkedinIn} href="#" />
-                            <SocialIcon icon={FaTwitter} href="#" />
-                            <SocialIcon icon={FaGithub} href="#" />
-                            <SocialIcon icon={FaInstagram} href="#" />
+                        <div className="flex items-center gap-2.5 pt-1">
+                            <SocialIcon icon={FaLinkedinIn} href="#" label="LinkedIn" />
+                            <SocialIcon icon={FaTwitter} href="#" label="Twitter" />
+                            <SocialIcon icon={FaGithub} href="#" label="GitHub" />
+                            <SocialIcon icon={FaInstagram} href="#" label="Instagram" />
                         </div>
                     </div>
 
-                    {/* Quick Links */}
-                    <div>
-                        <h4 className="text-xs font-semibold text-gray-900 tracking-wider uppercase font-mono mb-6">Quick Links</h4>
-                        <ul className="space-y-3.5 text-slate-700 text-sm font-normal">
-                            <li><Link href="/" className="hover:text-blue-600 transition-colors">Home</Link></li>
-                            <li><Link href="/about" className="hover:text-blue-600 transition-colors">About Us</Link></li>
-                            <li><Link href="/services" className="hover:text-blue-600 transition-colors">Services</Link></li>
-                            <li><Link href="/portfolio" className="hover:text-blue-600 transition-colors">Portfolio</Link></li>
-                            <li><Link href="/portfolio#faq" className="hover:text-blue-600 transition-colors">FAQ</Link></li>
-                            <li><Link href="/contact" className="hover:text-blue-600 transition-colors">Contact Us</Link></li>
+                    {/* Column 2: Company Links */}
+                    <nav className="lg:col-span-2" aria-label="Company links">
+                        <h3 className="text-[11px] font-mono font-bold tracking-[0.2em] text-sky-300 uppercase mb-5">
+                            Company
+                        </h3>
+                        <ul className="space-y-3 text-sm text-sky-50/90 font-normal">
+                            <li>
+                                <Link href="/" className="hover:text-white transition-colors">
+                                    Home
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/about" className="hover:text-white transition-colors">
+                                    About Us
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/services" className="hover:text-white transition-colors">
+                                    Services
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/portfolio" className="hover:text-white transition-colors">
+                                    Portfolio
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/portfolio#faq" className="hover:text-white transition-colors">
+                                    FAQ
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/contact" className="hover:text-white transition-colors">
+                                    Contact Us
+                                </Link>
+                            </li>
                         </ul>
-                    </div>
+                    </nav>
 
-                    {/* Services Links */}
-                    <div>
-                        <h4 className="text-xs font-semibold text-gray-900 tracking-wider uppercase font-mono mb-6">Services Spec</h4>
-                        <ul className="space-y-3.5 text-slate-700 text-sm font-normal">
-                            <li><Link href="/services?service=web-saas#service-breakdown" className="hover:text-blue-600 transition-colors">Web & SaaS Platforms</Link></li>
-                            <li><Link href="/services?service=mobile-apps#service-breakdown" className="hover:text-blue-600 transition-colors">Mobile Applications</Link></li>
-                            <li><Link href="/services?service=ai-automation#service-breakdown" className="hover:text-blue-600 transition-colors">AI & WhatsApp Automation</Link></li>
-                            <li><Link href="/services?service=cloud-devops#service-breakdown" className="hover:text-blue-600 transition-colors">Cloud scaling & DevOps</Link></li>
-                            <li><Link href="/services?service=ui-ux-design#service-breakdown" className="hover:text-blue-600 transition-colors">UI/UX Product Design</Link></li>
-                            <li><Link href="/services?service=custom-software#service-breakdown" className="hover:text-blue-600 transition-colors">Enterprise ERP Solutions</Link></li>
+                    {/* Column 3: SEO-Clear Services */}
+                    <nav className="lg:col-span-3" aria-label="Services links">
+                        <h3 className="text-[11px] font-mono font-bold tracking-[0.2em] text-sky-300 uppercase mb-5">
+                            Services
+                        </h3>
+                        <ul className="space-y-3 text-sm text-sky-50/90 font-normal">
+                            <li>
+                                <Link
+                                    href="/services?service=web-saas#service-breakdown"
+                                    className="hover:text-white transition-colors"
+                                >
+                                    Website &amp; Web Development
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
+                                    href="/services?service=mobile-apps#service-breakdown"
+                                    className="hover:text-white transition-colors"
+                                >
+                                    Mobile App Development
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
+                                    href="/services?service=ai-automation#service-breakdown"
+                                    className="hover:text-white transition-colors"
+                                >
+                                    AI &amp; Business Automation
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
+                                    href="/services?service=cloud-devops#service-breakdown"
+                                    className="hover:text-white transition-colors"
+                                >
+                                    Cloud &amp; DevOps Support
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
+                                    href="/services?service=ui-ux-design#service-breakdown"
+                                    className="hover:text-white transition-colors"
+                                >
+                                    UI/UX Product Design
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
+                                    href="/services?service=custom-software#service-breakdown"
+                                    className="hover:text-white transition-colors"
+                                >
+                                    Custom Software &amp; ERP
+                                </Link>
+                            </li>
                         </ul>
-                    </div>
+                    </nav>
 
-                    {/* Contact Coordinates & Newsletter */}
-                    <div className="space-y-6">
+                    {/* Column 4: Contact & Quick Action */}
+                    <div className="lg:col-span-3 space-y-5">
                         <div>
-                            <h4 className="text-xs font-semibold text-gray-900 tracking-wider uppercase font-mono mb-4">Contact Info</h4>
-                            <ul className="space-y-2 text-slate-700 text-xs font-mono font-medium">
-                                <li>{siteConfig.email}</li>
-                                <li>{siteConfig.phone}</li>
-                                <li>{getStudioLocation()}</li>
-                                <li className="text-[10px] text-blue-700 uppercase font-extrabold tracking-wider pt-0.5">Response SLA: &lt; 4 hours</li>
+                            <h3 className="text-[11px] font-mono font-bold tracking-[0.2em] text-sky-300 uppercase mb-5">
+                                Contact
+                            </h3>
+                            <ul className="space-y-3 text-sm text-white/95 font-normal">
+                                <li>
+                                    <a
+                                        href={`mailto:${siteConfig.email}`}
+                                        className="hover:text-sky-200 transition-colors"
+                                    >
+                                        {siteConfig.email}
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
+                                        className="hover:text-sky-200 transition-colors"
+                                    >
+                                        {siteConfig.phone}
+                                    </a>
+                                </li>
+                                <li className="text-sky-200/90 text-xs pt-0.5">
+                                    {getStudioLocation()}
+                                </li>
                             </ul>
                         </div>
-                        <div>
-                            <h4 className="text-xs font-semibold text-gray-900 tracking-wider uppercase font-mono mb-3">Devstream Specs</h4>
-                            {newsStatus === "success" ? (
-                                <p className="text-xs text-emerald-650 bg-emerald-50 border border-emerald-100 rounded-xl p-3 font-mono font-bold select-none text-center">
-                                    [SUCCESS] ACTIVE_STREAM
-                                </p>
-                            ) : (
-                                <form onSubmit={handleNewsletterSubmit} className="flex flex-col gap-2">
-                                    <div className="flex gap-2">
-                                        <input 
-                                            type="email" 
-                                            required
-                                            value={newsEmail}
-                                            onChange={(e) => {
-                                                setNewsEmail(e.target.value);
-                                                if (newsStatus === "error") {
-                                                    setNewsStatus("idle");
-                                                    setNewsError("");
-                                                }
-                                            }}
-                                            onBlur={() => setNewsTouched(true)}
-                                            placeholder="Enter your email" 
-                                            className={`px-3.5 py-2.5 rounded-xl bg-slate-50 border text-xs font-normal outline-none transition-all w-full text-slate-800 ${
-                                                newsTouched && newsEmail.trim() !== "" && !validateEmail(newsEmail)
-                                                    ? "border-rose-500 focus:border-rose-500 focus:bg-rose-50/5"
-                                                    : "border-slate-300 focus:border-blue-500 focus:bg-white"
-                                            }`}
-                                            disabled={newsStatus === "submitting"}
-                                        />
-                                        <button 
-                                            type="submit"
-                                            disabled={newsStatus === "submitting"}
-                                            className="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold font-mono transition-all active:scale-95 select-none disabled:opacity-40"
-                                        >
-                                            {newsStatus === "submitting" ? "..." : "JOIN"}
-                                        </button>
-                                    </div>
-                                    {newsStatus === "error" && (
-                                        <span className="text-[10px] text-rose-500 font-mono">
-                                            {newsError}
-                                        </span>
-                                    )}
-                                </form>
-                            )}
+
+                        <div className="pt-1">
+                            <Link
+                                href="/contact"
+                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-sky-50 text-[#07142F] text-xs font-bold font-outfit shadow-xs transition-all active:scale-95"
+                            >
+                                <span>Book Free Consultation</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </Link>
                         </div>
                     </div>
                 </div>
 
                 {/* Bottom Bar */}
-                <div className="pt-8 border-t border-blue-200/40 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-600 text-xs font-normal">
-                    <div className="flex flex-wrap items-center gap-4">
+                <div className="pt-6 border-t border-white/15 flex flex-col sm:flex-row justify-between items-center gap-3 text-blue-100/85 text-xs font-normal">
+                    <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
                         <p>&copy; {new Date().getFullYear()} Nisschay. All rights reserved.</p>
-                        <span className="text-slate-300">|</span>
-                        <Link href="/privacy" className="hover:text-blue-600 transition-colors">Privacy Policy</Link>
+                        <span className="text-white/30">|</span>
+                        <Link href="/privacy" className="hover:text-white transition-colors">
+                            Privacy Policy
+                        </Link>
                     </div>
-                    <div className="flex items-center gap-2 font-mono text-[10px] text-slate-500">
-                        <span>MADE WITH</span>
-                        <FaHeart className="text-red-500 animate-pulse text-xs" />
-                        <span>BY NISSCHAY ENGINEERS</span>
-                    </div>
+                    <p className="text-xs text-sky-100/80">
+                        Custom Software &middot; Modern Websites &middot; AI Automation
+                    </p>
                 </div>
+            </div>
+
+            {/* Subtle Oversized Brand Watermark */}
+            <div
+                className="text-center font-display font-black tracking-[-0.05em] leading-[0.76] text-[76px] sm:text-[116px] lg:text-[152px] text-white/[0.06] mt-6 select-none pointer-events-none"
+                aria-hidden="true"
+            >
+                nisschay
             </div>
         </footer>
     );
 }
 
-function SocialIcon({ icon: Icon, href }: { icon: IconType; href: string }) {
+function SocialIcon({
+    icon: Icon,
+    href,
+    label,
+}: {
+    icon: IconType;
+    href: string;
+    label: string;
+}) {
     return (
         <a
             href={href}
-            className="w-9 h-9 rounded-full bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-slate-900 hover:border-slate-900 hover:text-white transition-all duration-300"
+            aria-label={label}
+            className="w-9 h-9 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white/90 hover:bg-white hover:text-[#07142F] transition-all duration-200"
         >
             <Icon size={14} />
         </a>

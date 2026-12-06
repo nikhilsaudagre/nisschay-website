@@ -16,19 +16,12 @@ import {
     SiReact,
     SiNextdotjs,
     SiTypescript,
-    SiJavascript,
-    SiTailwindcss,
-    SiSpringboot,
     SiFastapi,
     SiOpenai,
     SiDocker,
     SiNodedotjs,
     SiPostgresql,
     SiMysql,
-    SiShopify,
-    SiPytorch,
-    SiTensorflow,
-    SiHubspot,
     SiMongodb,
     SiRedis,
     SiHtml5,
@@ -38,7 +31,7 @@ import {
     SiMeta,
     SiAnthropic,
     SiLangchain,
-    SiSemrush,
+    SiTailwindcss,
 } from "react-icons/si";
 import { VscAzure } from "react-icons/vsc";
 
@@ -110,33 +103,33 @@ const column1: TechItem[] = [
     { name: "HTML5", icon: SiHtml5, brandColor: "#E34F26" },
 ];
 
-// Column 2: AI, Fullstack & Paid Social (Next.js, Meta Ads, Docker, OpenAI, HubSpot, CSS3)
+// Column 2: AI, Fullstack & Paid Social (Next.js, Meta Ads, Docker, OpenAI, TypeScript, CSS3)
 const column2: TechItem[] = [
     { name: "Next.js", icon: SiNextdotjs, brandColor: "#000000" },
     { name: "Meta Ads", icon: SiMeta, brandColor: "#0081FB" },
     { name: "Docker", icon: SiDocker, brandColor: "#2496ED" },
     { name: "OpenAI", icon: SiOpenai, brandColor: "#10A37F" },
-    { name: "HubSpot", icon: SiHubspot, brandColor: "#FF7A59" },
+    { name: "TypeScript", icon: SiTypescript, brandColor: "#3178C6" },
     { name: "CSS3", icon: SiCss3, brandColor: "#1572B6" },
 ];
 
-// Column 3: AI Frameworks & Search Marketing (Python, Google Ads, PyTorch, Tailwind, JS, LangChain)
+// Column 3: AI Frameworks & Search Marketing (Python, Google Ads, FastAPI, Tailwind, JS, LangChain)
 const column3: TechItem[] = [
     { name: "Python", customComponent: PythonOfficialLogo, brandColor: "#3776AB" },
     { name: "Google Ads", icon: SiGoogleads, brandColor: "#4285F4" },
-    { name: "PyTorch", icon: SiPytorch, brandColor: "#EE4C2C" },
+    { name: "FastAPI", icon: SiFastapi, brandColor: "#009688" },
     { name: "Tailwind CSS", icon: SiTailwindcss, brandColor: "#06B6D4" },
     { name: "JavaScript", customComponent: JavaScriptOfficialLogo, brandColor: "#F7DF1E" },
     { name: "LangChain", icon: SiLangchain, brandColor: "#1C3C3C" },
 ];
 
-// Column 4: AI Systems, Cloud & Growth Marketing (Azure, Shopify, Node.js, TensorFlow, Semrush, MongoDB)
+// Column 4: AI Systems, Cloud & Databases (Azure, Java, Node.js, Redis, MySQL, MongoDB)
 const column4: TechItem[] = [
     { name: "Microsoft Azure", icon: VscAzure, brandColor: "#0078D4" },
-    { name: "Shopify", icon: SiShopify, brandColor: "#7AB55C" },
+    { name: "Java", icon: FaJava, brandColor: "#ED8B00" },
     { name: "Node.js", icon: SiNodedotjs, brandColor: "#5FA04E" },
-    { name: "TensorFlow", icon: SiTensorflow, brandColor: "#FF6F00" },
-    { name: "Semrush", icon: SiSemrush, brandColor: "#FF642D" },
+    { name: "Redis", icon: SiRedis, brandColor: "#DC382D" },
+    { name: "MySQL", icon: SiMysql, brandColor: "#4479A1" },
     { name: "MongoDB", icon: SiMongodb, brandColor: "#47A248" },
 ];
 
@@ -258,67 +251,51 @@ export default function HomeTechStackSection() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full overflow-hidden">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center w-full">
                     {/* ============================================================
-                        LEFT COLUMN: Enclosed in Large Warm-White Card
+                        LEFT COLUMN: Open Editorial Layout (Directly on Page)
                     ============================================================ */}
                     <div className="lg:col-span-5 flex flex-col items-start text-left w-full min-w-0">
-                        <div className="w-full max-w-[540px] mx-auto lg:max-w-none bg-[#FAF8F5] rounded-[32px] sm:rounded-[36px] lg:rounded-[40px] border border-[#EAE4DC] shadow-[0_4px_24px_rgba(7,20,47,0.04),0_1px_3px_rgba(7,20,47,0.02)] p-6 sm:p-8 lg:p-9 xl:p-10 flex flex-col items-start text-left">
-                            {/* Eyebrow - Matching Nisschay Homepage Design System (OUR PROCESS / WHY CHOOSE NISSCHAY) */}
-                            <div className="inline-flex items-center gap-2 mb-4">
-                                <span className="relative flex h-2 w-2">
-                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0057fe] opacity-75" />
-                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0057fe]" />
-                                </span>
-                                <span className="w-5 h-[2px] bg-[#0057fe]" aria-hidden="true" />
-                                <span className="text-xs font-mono font-bold tracking-[0.22em] text-[#0057fe] uppercase">
+                        <div className="w-full max-w-[540px] mx-auto lg:max-w-none flex flex-col items-start text-left">
+                            {/* Signature Eyebrow Badge */}
+                            <div className="inline-flex items-center gap-3 mb-5">
+                                <span
+                                    className="w-2.5 h-2.5 rounded-full bg-[#075BFA] shadow-[0_0_0_4px_rgba(7,91,250,0.14)]"
+                                    aria-hidden="true"
+                                />
+                                <span className="h-px w-8 bg-[#075BFA]/40" aria-hidden="true" />
+                                <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-[#075BFA] uppercase">
                                     OUR TECHNOLOGY
                                 </span>
                             </div>
 
                             {/* Headline */}
-                            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[38px] xl:text-[42px] font-extrabold text-[#000c24] tracking-tight leading-[1.18] font-display mb-4">
+                            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold font-sans text-[#0047E8] tracking-[-0.03em] leading-[1.08] mb-5">
                                 The tools behind{" "}
                                 <br className="sm:hidden" />
-                                <span className="relative inline-block text-[#0057fe]">
-                                    better digital solutions.
-                                    <svg
-                                        className="absolute -bottom-1 sm:-bottom-1.5 left-0 w-full h-[6px] text-[#93c5fd] pointer-events-none"
-                                        viewBox="0 0 200 8"
-                                        fill="none"
-                                        preserveAspectRatio="none"
-                                        aria-hidden="true"
-                                    >
-                                        <path
-                                            d="M 2 5.5 C 50 1.5, 150 1.5, 198 6.5"
-                                            stroke="currentColor"
-                                            strokeWidth="3.2"
-                                            strokeLinecap="round"
-                                        />
-                                    </svg>
-                                </span>
+                                <span>better digital solutions.</span>
                             </h2>
 
                             {/* Supporting Text */}
-                            <p className="text-slate-600 text-sm sm:text-base lg:text-[16px] leading-relaxed font-normal mb-6 sm:mb-7">
+                            <p className="border-l-2 border-[#075BFA] pl-4.5 text-slate-600 text-sm sm:text-base lg:text-[16px] leading-relaxed font-normal mb-7 sm:mb-8">
                                 We use proven technologies to build websites, software, AI solutions, digital marketing platforms and reliable systems.
                             </p>
 
-                            {/* Three Supporting Points */}
-                            <div className="flex flex-col gap-3 w-full mb-8">
+                            {/* Three Supporting Points (Hairline-Divided Architectural Rows) */}
+                            <div className="w-full mb-8 divide-y divide-slate-200 border-y border-slate-200">
                                 {supportingPoints.map((point, idx) => {
                                     const Icon = point.icon;
                                     return (
                                         <div
                                             key={idx}
-                                            className="flex items-start gap-3.5 p-3 sm:p-3.5 rounded-2xl bg-white border border-[#EAE4DC] shadow-[0_1px_3px_rgba(7,20,47,0.02)] hover:bg-white hover:border-[#0057fe]/30 hover:shadow-xs transition-all duration-200"
+                                            className="flex items-start gap-4 py-4"
                                         >
-                                            <div className="w-10 h-10 rounded-xl bg-blue-50/90 border border-blue-100 text-[#0057fe] flex items-center justify-center shrink-0 text-lg shadow-2xs mt-0.5">
+                                            <div className="w-10 h-10 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] text-[#075BFA] flex items-center justify-center shrink-0 text-lg shadow-2xs mt-0.5">
                                                 <Icon />
                                             </div>
                                             <div className="min-w-0">
-                                                <h3 className="text-sm font-bold text-[#000c24] font-display leading-tight">
+                                                <h3 className="text-sm font-bold text-[#07142F] font-sans leading-tight">
                                                     {point.title}
                                                 </h3>
-                                                <p className="text-xs text-slate-500 leading-relaxed mt-1">
+                                                <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed mt-1">
                                                     {point.description}
                                                 </p>
                                             </div>
@@ -327,10 +304,10 @@ export default function HomeTechStackSection() {
                                 })}
                             </div>
 
-                            {/* CTA Button - Clean, Glow-Free Button Matching Nisschay Design System */}
+                            {/* CTA Button */}
                             <Link
                                 href="/services"
-                                className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-[#0057fe] hover:bg-[#0047d6] text-white font-bold font-outfit text-sm rounded-full shadow-xs hover:shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 select-none group"
+                                className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-[#075BFA] hover:bg-[#0047d6] text-white font-bold font-outfit text-sm rounded-full shadow-xs hover:shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 select-none group"
                             >
                                 <span>Explore Our Capabilities</span>
                                 <FiArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -339,11 +316,11 @@ export default function HomeTechStackSection() {
                     </div>
 
                     {/* ============================================================
-                        RIGHT COLUMN: Dribbble-Inspired Soft Tray & Floating Tiles
+                        RIGHT COLUMN: Original 4-Column Floating Tech Logo Tray
                     ============================================================ */}
                     <div className="lg:col-span-7 flex flex-col items-center justify-center w-full min-w-0">
-                        {/* Display Tray Container: Architectural Inset Dock with Soft Contrast */}
-                        <div className="w-full max-w-[500px] relative rounded-[28px] sm:rounded-[34px] md:rounded-[40px] p-3 sm:p-5 md:p-6 bg-gradient-to-b from-[#eef2f7] via-[#ebf0f6] to-[#e6ecf4] border border-slate-200/90 shadow-[inset_0_2px_5px_rgba(15,23,42,0.04),inset_0_-1px_2px_rgba(255,255,255,0.85),0_20px_50px_-15px_rgba(15,23,42,0.06)] overflow-hidden">
+                        {/* Display Tray Container: Soft Brand-Blue Architectural Dock */}
+                        <div className="w-full max-w-[520px] relative rounded-[28px] sm:rounded-[34px] md:rounded-[40px] p-3 sm:p-5 md:p-6 bg-gradient-to-b from-[#EAF2FF] via-[#F4F8FF] to-[#E8F0FE] border-[1.5px] border-blue-200/95 shadow-[inset_0_4px_18px_rgba(7,20,47,0.07),inset_0_1px_0_rgba(255,255,255,0.6)] overflow-hidden">
                             {/* Subtle Ambient Radial Highlight */}
                             <div
                                 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-blue-400/[0.03] blur-3xl rounded-full pointer-events-none"
@@ -372,7 +349,7 @@ export default function HomeTechStackSection() {
                                                         return (
                                                             <div
                                                                 key={`${tech.name}-${itemIdx}`}
-                                                                className="group/tile relative flex items-center justify-center w-[52px] h-[52px] sm:w-[62px] sm:h-[62px] md:w-[72px] md:h-[72px] rounded-[16px] sm:rounded-[18px] md:rounded-[20px] bg-gradient-to-b from-[#ffffff] via-[#ffffff] to-[#f8fafd] border border-slate-200/90 shadow-[inset_0_1.5px_1px_0_rgba(255,255,255,1),inset_1px_0_0_0_rgba(255,255,255,0.9),inset_0_-1.5px_0_0_rgba(203,213,225,0.45),0_2px_5px_0_rgba(15,23,42,0.04),0_8px_20px_-3px_rgba(15,23,42,0.09)] hover:-translate-y-1.5 hover:scale-[1.03] hover:z-30 hover:border-slate-300 hover:shadow-[inset_0_1.5px_1px_0_white,0_16px_32px_-4px_rgba(15,23,42,0.14),0_6px_14px_-2px_rgba(15,23,42,0.07)] transition-all duration-200 cursor-pointer select-none shrink-0"
+                                                                className="group/tile relative flex items-center justify-center w-[52px] h-[52px] sm:w-[62px] sm:h-[62px] md:w-[72px] md:h-[72px] rounded-[16px] sm:rounded-[18px] md:rounded-[20px] bg-white/92 border border-slate-200/70 hover:bg-white hover:border-[#075BFA]/35 transition-all duration-200 cursor-pointer select-none shrink-0"
                                                             >
                                                                 {/* Centered Official Brand Logo - Proportional with clean breathing room (47% scale) and micro-spring */}
                                                                 <div className="relative z-10 w-[24px] h-[24px] sm:w-[28px] sm:h-[28px] md:w-[34px] md:h-[34px] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover/tile:scale-110 group-hover/tile:rotate-[-2deg]">

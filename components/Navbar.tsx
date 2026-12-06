@@ -5,7 +5,35 @@ import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaBars, FaTimes, FaArrowRight } from "react-icons/fa";
-import { FiChevronDown, FiLayers, FiTrendingUp } from "react-icons/fi";
+import { FiChevronDown } from "react-icons/fi";
+
+const IT_SERVICE_NAV_ITEMS = [
+    {
+        num: "01",
+        label: "Website & Web Applications",
+        href: "/services?service=web-saas#what-we-can-build",
+    },
+    {
+        num: "02",
+        label: "Custom Software Development",
+        href: "/services?service=custom-software#what-we-can-build",
+    },
+    {
+        num: "03",
+        label: "AI & Business Automation",
+        href: "/services?service=ai-automation#what-we-can-build",
+    },
+    {
+        num: "04",
+        label: "Cloud & DevOps Solutions",
+        href: "/services?service=cloud-devops#what-we-can-build",
+    },
+    {
+        num: "05",
+        label: "Managed IT Services",
+        href: "/services#it-services",
+    },
+];
 
 export default function Navbar() {
     const pathname = usePathname();
@@ -133,8 +161,8 @@ export default function Navbar() {
                 <div
                     className={`relative flex items-center justify-between transition-all duration-300 ease-in-out ${
                         scrolled
-                            ? "px-4 sm:px-6 py-2 sm:py-2.5 bg-white/95 backdrop-blur-md shadow-lg border border-slate-200/80 rounded-full"
-                            : "px-4 sm:px-6 py-2.5 sm:py-3 bg-white/90 backdrop-blur-md shadow-sm border border-slate-200/60 rounded-full sm:rounded-2xl"
+                            ? "px-4 sm:px-6 py-2 sm:py-2.5 bg-white/85 hover:bg-white/90 backdrop-blur-xl backdrop-saturate-180 shadow-[0_12px_36px_rgba(3,10,26,0.15),inset_0_1px_1px_rgba(255,255,255,0.9)] border border-white/70 rounded-full"
+                            : "px-4 sm:px-6 py-2.5 sm:py-3 bg-white/85 hover:bg-white/90 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_32px_rgba(3,10,26,0.16),inset_0_1px_1px_rgba(255,255,255,0.9)] border border-white/70 rounded-full sm:rounded-2xl"
                     }`}
                 >
                     {/* Logo: Full logo on desktop, arch mark on mobile (<sm) */}
@@ -210,15 +238,9 @@ export default function Navbar() {
                             onMouseEnter={() => setServicesDropdownOpen(true)}
                             onMouseLeave={() => setServicesDropdownOpen(false)}
                         >
-                            <button
-                                type="button"
-                                onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
-                                onKeyDown={(e) => {
-                                    if (e.key === "Enter" || e.key === " ") {
-                                        e.preventDefault();
-                                        setServicesDropdownOpen(!servicesDropdownOpen);
-                                    }
-                                }}
+                            <Link
+                                href="/services"
+                                onClick={() => setServicesDropdownOpen(false)}
                                 aria-expanded={servicesDropdownOpen}
                                 aria-haspopup="true"
                                 className={`flex items-center gap-1.5 text-sm font-semibold font-outfit transition-colors py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0057fe] rounded ${
@@ -237,7 +259,7 @@ export default function Navbar() {
                                 {isActive("/services") && (
                                     <span className="absolute -bottom-1 left-0 right-4 h-0.5 bg-[#0057fe] rounded-full" />
                                 )}
-                            </button>
+                            </Link>
 
                             {/* Dropdown Menu */}
                             <AnimatePresence>
@@ -247,47 +269,42 @@ export default function Navbar() {
                                         animate={{ opacity: 1, y: 0, scale: 1 }}
                                         exit={{ opacity: 0, y: 6, scale: 0.98 }}
                                         transition={{ duration: 0.15, ease: "easeOut" }}
-                                        className="absolute top-full left-0 mt-2 w-64 bg-white/95 backdrop-blur-xl rounded-2xl shadow-xl border border-slate-200/80 p-2 z-50 overflow-hidden"
+                                        className="absolute top-full left-0 mt-2 w-80 bg-white/95 backdrop-blur-2xl rounded-2xl shadow-[0_20px_50px_rgba(3,10,26,0.14)] border border-slate-200/80 px-5 py-4 z-50"
                                     >
-                                        <div className="space-y-1">
-                                            {/* Build Section */}
+                                        <div className="flex items-center justify-between pb-2.5 mb-1 border-b border-slate-200/80">
+                                            <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#075BFA]">
+                                                IT SERVICES
+                                            </span>
                                             <Link
                                                 href="/services"
                                                 onClick={() => setServicesDropdownOpen(false)}
-                                                className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-blue-50/70 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0057fe]"
+                                                className="text-[11px] font-bold text-[#075BFA] hover:text-[#0047E8] transition-colors"
                                             >
-                                                <div className="w-8 h-8 rounded-lg bg-blue-100/70 text-[#0057fe] flex items-center justify-center shrink-0 group-hover:bg-[#0057fe] group-hover:text-white transition-colors">
-                                                    <FiLayers size={16} />
-                                                </div>
-                                                <div>
-                                                    <p className="text-xs font-bold font-outfit text-slate-900 group-hover:text-[#0057fe] transition-colors">
-                                                        Build
-                                                    </p>
-                                                    <p className="text-[11px] text-slate-500 leading-snug">
-                                                        Websites, SaaS apps & AI tools
-                                                    </p>
-                                                </div>
+                                                All Services →
                                             </Link>
+                                        </div>
 
-                                            {/* Grow Section */}
-                                            {/* // TODO: point to /services/digital-marketing later */}
-                                            <Link
-                                                href="/services"
-                                                onClick={() => setServicesDropdownOpen(false)}
-                                                className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-blue-50/70 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0057fe]"
-                                            >
-                                                <div className="w-8 h-8 rounded-lg bg-indigo-100/70 text-indigo-600 flex items-center justify-center shrink-0 group-hover:bg-[#0057fe] group-hover:text-white transition-colors">
-                                                    <FiTrendingUp size={16} />
-                                                </div>
-                                                <div>
-                                                    <p className="text-xs font-bold font-outfit text-slate-900 group-hover:text-[#0057fe] transition-colors">
-                                                        Grow
-                                                    </p>
-                                                    <p className="text-[11px] text-slate-500 leading-snug">
-                                                        SEO, ads & digital marketing
-                                                    </p>
-                                                </div>
-                                            </Link>
+                                        <div className="divide-y divide-slate-100">
+                                            {IT_SERVICE_NAV_ITEMS.map((item) => (
+                                                <Link
+                                                    key={item.num}
+                                                    href={item.href}
+                                                    onClick={() => setServicesDropdownOpen(false)}
+                                                    className="flex items-center justify-between py-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0057fe] rounded"
+                                                >
+                                                    <div className="flex items-center gap-3 min-w-0">
+                                                        <span className="text-[10px] font-bold tracking-[0.14em] text-[#075BFA] shrink-0">
+                                                            {item.num}
+                                                        </span>
+                                                        <span className="text-[13.5px] font-semibold font-sans text-[#07142F] group-hover:text-[#075BFA] transition-colors truncate">
+                                                            {item.label}
+                                                        </span>
+                                                    </div>
+                                                    <span className="text-xs text-slate-300 group-hover:text-[#075BFA] group-hover:translate-x-0.5 transition-all shrink-0">
+                                                        →
+                                                    </span>
+                                                </Link>
+                                            ))}
                                         </div>
                                     </motion.div>
                                 )}
@@ -367,7 +384,7 @@ export default function Navbar() {
                         transition={{ duration: 0.2 }}
                         className="absolute top-full left-0 right-0 z-50 px-4 pt-2 pb-6 md:hidden max-h-[calc(100vh-5rem)] overflow-y-auto"
                     >
-                        <div className="bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-slate-200/90 p-4 sm:p-5 flex flex-col space-y-2">
+                        <div className="bg-white/85 backdrop-blur-2xl rounded-2xl shadow-[0_24px_60px_rgba(3,10,26,0.2),inset_0_1px_1px_rgba(255,255,255,0.85)] border border-white/60 p-4 sm:p-5 flex flex-col space-y-2">
                             {/* Logo Mark in drawer header */}
                             <div className="flex items-center justify-between pb-3 border-b border-slate-100 px-2">
                                 <Link
@@ -428,24 +445,20 @@ export default function Navbar() {
                                     />
                                 </button>
                                 {mobileServicesOpen && (
-                                    <div className="pl-4 pr-1 pt-1 pb-2 space-y-1">
-                                        <Link
-                                            href="/services"
-                                            onClick={() => setMobileMenuOpen(false)}
-                                            className="min-h-[44px] flex items-center gap-3 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0057fe] transition-colors"
-                                        >
-                                            <FiLayers size={16} className="text-[#0057fe] shrink-0" />
-                                            <span>Build <span className="text-xs text-slate-400 font-normal">(Websites, Apps, AI)</span></span>
-                                        </Link>
-                                        {/* // TODO: point to /services/digital-marketing later */}
-                                        <Link
-                                            href="/services"
-                                            onClick={() => setMobileMenuOpen(false)}
-                                            className="min-h-[44px] flex items-center gap-3 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0057fe] transition-colors"
-                                        >
-                                            <FiTrendingUp size={16} className="text-indigo-600 shrink-0" />
-                                            <span>Grow <span className="text-xs text-slate-400 font-normal">(Digital Marketing)</span></span>
-                                        </Link>
+                                    <div className="pl-4 pr-1 pt-1 pb-2 divide-y divide-slate-100">
+                                        {IT_SERVICE_NAV_ITEMS.map((item) => (
+                                            <Link
+                                                key={item.num}
+                                                href={item.href}
+                                                onClick={() => setMobileMenuOpen(false)}
+                                                className="min-h-[42px] flex items-center gap-3 px-2 text-sm font-semibold text-slate-700 hover:text-[#075BFA] transition-colors"
+                                            >
+                                                <span className="text-[10px] font-bold tracking-[0.14em] text-[#075BFA]">
+                                                    {item.num}
+                                                </span>
+                                                <span>{item.label}</span>
+                                            </Link>
+                                        ))}
                                     </div>
                                 )}
                             </div>

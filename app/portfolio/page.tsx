@@ -1,20 +1,22 @@
+import PortfolioHeroSection from "@/components/PortfolioHeroSection";
 import WorkSection from "@/components/WorkSection";
-import ProcessSection from "@/components/ProcessSection";
+import CapabilitiesSection from "@/components/CapabilitiesSection";
 import PortfolioFAQSection from "@/components/PortfolioFAQSection";
+import PortfolioCTASection from "@/components/PortfolioCTASection";
 
 export const metadata = {
     title: "Our Portfolio - Nisschay",
-    description: "View Nisschay's portfolio of successful projects and our proven development process that delivers exceptional results.",
+    description: "Explore selected websites, applications and intelligent solutions designed to solve real business challenges.",
 };
 
 export default function PortfolioPage() {
     return (
-        <main className="relative bg-[var(--site-bg)] min-h-screen pt-28">
-            {/* Clean white background - no grid pattern */}
-
+        <main className="relative bg-[var(--site-bg)] min-h-screen">
+            <PortfolioHeroSection />
             <WorkSection />
-            <ProcessSection />
+            <CapabilitiesSection />
             <PortfolioFAQSection />
+            <PortfolioCTASection />
         </main>
     );
 }

@@ -1,91 +1,134 @@
 "use client";
-import React from "react";
-import Image from "next/image";
-import { Caveat } from "next/font/google";
+import React, { useRef } from "react";
+import {
+    motion,
+    useScroll,
+    useSpring,
+    useTransform,
+    useReducedMotion,
+    MotionValue,
+} from "framer-motion";
 
-const caveat = Caveat({
-    subsets: ["latin"],
-    weight: ["400", "700"],
-    display: "swap",
-});
+const LINE_1_WORDS = "A good idea needs someone to build it.".split(" ");
+const LINE_2_WORDS = "and someone to help people find it.".split(" ");
+const TOTAL_WORDS = LINE_1_WORDS.length + LINE_2_WORDS.length;
+
+function ScrollRevealWord({
+    word,
+    index,
+    total,
+    progress,
+    colorClass,
+    reducedMotion,
+}: {
+    word: string;
+    index: number;
+    total: number;
+    progress: MotionValue<number>;
+    colorClass: string;
+    reducedMotion: boolean;
+}) {
+    // Spread word reveals across scroll progress [0.16 .. 0.56] while pinned
+    const start = 0.16 + (index / total) * 0.36;
+    const end = Math.min(start + 0.08, 0.62);
+
+    const opacity = useTransform(progress, [start, end], [0.12, 1]);
+    const y = useTransform(progress, [start, end], [14, 0]);
+
+    if (reducedMotion) {
+        return (
+            <span className={`inline-block mr-[0.26em] ${colorClass}`}>
+                {word}
+            </span>
+        );
+    }
+
+    return (
+        <motion.span
+            style={{ opacity, y, willChange: "transform, opacity" }}
+            className={`inline-block mr-[0.26em] ${colorClass}`}
+        >
+            {word}
+        </motion.span>
+    );
+}
 
 export default function QuoteSection() {
+    const sectionRef = useRef<HTMLElement>(null);
+    const prefersReducedMotion = Boolean(useReducedMotion());
+
+    const { scrollYProgress } = useScroll({
+        target: sectionRef,
+        offset: ["start end", "end start"],
+    });
+
+    const smoothProgress = useSpring(scrollYProgress, {
+        stiffness: 150,
+        damping: 26,
+        mass: 0.35,
+    });
+
+    // Subtle whole-block exit fade after all words are revealed
+    const blockOpacity = useTransform(smoothProgress, [0, 0.12, 0.78, 1], [0.25, 1, 1, 0.15]);
+
     return (
-        <section 
-            id="quote" 
-            className="relative py-12 sm:py-16 md:py-20 lg:py-24 bg-transparent overflow-hidden flex items-center justify-center"
+        <section
+            id="quote"
+            ref={sectionRef}
+            className="relative h-[155vh] bg-transparent overflow-x-clip"
         >
-            {/* Container: Spans up to 1140px, keeping native off-white background */}
-            <div className="w-full max-w-7xl mx-auto px-3 xs:px-4 sm:px-6 md:px-8 relative z-10 flex flex-col items-center justify-center">
-                
-                {/* Photorealistic Wide Torn-Paper Banner with Increased Height */}
-                <div className="w-full sm:w-[94%] lg:w-[92%] max-w-[1140px] mx-auto relative group flex items-center justify-center">
-                    
-                    {/* 1. Photorealistic Handmade Paper Canvas (Deckled Edges, Tape, Curled 3D Corner) */}
-                    <div 
-                        className="w-full relative select-none pointer-events-none"
-                        style={{
-                            filter: "drop-shadow(0 16px 28px rgba(7, 20, 47, 0.09)) drop-shadow(0 4px 10px rgba(7, 20, 47, 0.05))",
-                        }}
-                    >
-                        <Image
-                            src="/images/torn_paper_canvas.webp"
-                            alt="Handmade torn paper banner canvas"
-                            width={1966}
-                            height={540}
-                            priority
-                            quality={100}
-                            className="w-full h-auto object-contain block"
-                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 94vw, 1140px"
+            {/* Sticky Viewport Stage: Pins directly on the clean white canvas */}
+            <div className="sticky top-0 h-screen w-full flex items-center justify-center">
+                <motion.div
+                    style={
+                        prefersReducedMotion
+                            ? undefined
+                            : { opacity: blockOpacity, willChange: "opacity" }
+                    }
+                    className="w-full max-w-5xl mx-auto px-5 sm:px-8 lg:px-10 relative z-10"
+                >
+                    {/* Signature Minimal Eyebrow (No Card) */}
+                    <div className="inline-flex items-center gap-3 mb-6 sm:mb-8">
+                        <span
+                            className="w-2.5 h-2.5 rounded-full bg-[#075BFA] shadow-[0_0_0_4px_rgba(7,91,250,0.14)]"
+                            aria-hidden="true"
                         />
+                        <span className="h-px w-8 bg-[#075BFA]/40" aria-hidden="true" />
+                        <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] uppercase text-[#075BFA]">
+                            NISSCHAY NOTE · 01 · PHILOSOPHY
+                        </span>
                     </div>
 
-                    {/* 2. Pin-Sharp 100% Vector HTML/SVG Typography Overlay (Zero Blur on any display) */}
-                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-between px-6 xs:px-8 sm:px-14 md:px-20 lg:px-24 pt-7 xs:pt-8 sm:pt-10 md:pt-12 lg:pt-14 pb-5 xs:pb-6 sm:pb-8 md:pb-10 pointer-events-none select-none">
-                        
-                        {/* Stationery Header Rule */}
-                        <div className="w-full flex items-center justify-between text-[#07142F]/65 font-mono text-[8px] xs:text-[9.5px] sm:text-[11px] md:text-[12px] tracking-[0.22em] uppercase">
-                            <span className="font-semibold whitespace-nowrap">NISSCHAY NOTE · 01</span>
-                            <div className="h-[1px] bg-[#07142F]/20 mx-2 sm:mx-4 flex-1" />
-                            <span className="font-bold tracking-[0.24em] whitespace-nowrap">PHILOSOPHY</span>
-                        </div>
-
-                        {/* Central Statement */}
-                        <div className="flex flex-col items-center justify-center my-auto py-1 sm:py-2 text-center w-full">
-                            {/* Line 1: Modern Geometric Bold Sans */}
-                            <h2 className="font-bold text-[#07142F] tracking-[-0.02em] leading-[1.18] text-[15px] xs:text-[18px] sm:text-[25px] md:text-[30px] lg:text-[34px] max-w-4xl">
-                                A good idea needs someone to build it.
-                            </h2>
-
-                            {/* Line 2: Handwritten Script in Nisschay Electric Blue with Tapered Brush Stroke */}
-                            <div className="mt-0.5 sm:mt-1 relative inline-block">
-                                <span className={`${caveat.className} text-[#075BFA] text-[20px] xs:text-[25px] sm:text-[34px] md:text-[42px] lg:text-[47px] font-bold leading-tight block px-2 relative z-10`}>
-                                    and someone to help people find it.
-                                </span>
-                                {/* Crisp Vector Tapered Underline */}
-                                <svg 
-                                    className="w-[92%] sm:w-[96%] h-2 sm:h-3 text-[#075BFA] mx-auto -mt-1 sm:-mt-1.5 opacity-90" 
-                                    viewBox="0 0 300 10" 
-                                    preserveAspectRatio="none"
-                                    aria-hidden="true"
-                                >
-                                    <path 
-                                        d="M3,5 C80,9 220,9 297,4" 
-                                        stroke="currentColor" 
-                                        strokeWidth="2.8" 
-                                        strokeLinecap="round" 
-                                        fill="none" 
-                                    />
-                                </svg>
-                            </div>
-                        </div>
-
-                        {/* Bottom Spacer to balance with the top rule */}
-                        <div className="w-full h-[6px] sm:h-[10px]" />
-
+                    {/* Word-by-Word Editorial Statement Directly on Screen */}
+                    <div className="border-l-[3px] border-[#075BFA] pl-5 sm:pl-7">
+                        <h2 className="text-3xl sm:text-5xl lg:text-[58px] font-bold font-sans tracking-[-0.035em] leading-[1.12] mb-2">
+                            {LINE_1_WORDS.map((word, i) => (
+                                <ScrollRevealWord
+                                    key={`l1-${i}`}
+                                    word={word}
+                                    index={i}
+                                    total={TOTAL_WORDS}
+                                    progress={smoothProgress}
+                                    colorClass="text-[#07142F]"
+                                    reducedMotion={prefersReducedMotion}
+                                />
+                            ))}
+                        </h2>
+                        <p className="text-3xl sm:text-5xl lg:text-[58px] font-bold font-sans tracking-[-0.035em] leading-[1.12]">
+                            {LINE_2_WORDS.map((word, i) => (
+                                <ScrollRevealWord
+                                    key={`l2-${i}`}
+                                    word={word}
+                                    index={LINE_1_WORDS.length + i}
+                                    total={TOTAL_WORDS}
+                                    progress={smoothProgress}
+                                    colorClass="text-[#0047E8]"
+                                    reducedMotion={prefersReducedMotion}
+                                />
+                            ))}
+                        </p>
                     </div>
-
-                </div>
+                </motion.div>
             </div>
         </section>
     );

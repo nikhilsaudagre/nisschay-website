@@ -1,8 +1,8 @@
 "use client";
-import React from "react";
+import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useMotionValue, useSpring, useTransform, useScroll } from "framer-motion";
 import { Caveat } from "next/font/google";
 import { 
     FiArrowRight, 
@@ -22,6 +22,7 @@ import {
 } from "react-icons/fi";
 import { LuCalendar } from "react-icons/lu";
 import AboutMeetNisschaySection from "@/components/AboutMeetNisschaySection";
+import ScrollRevealSection from "@/components/ScrollRevealSection";
 
 const caveat = Caveat({
     subsets: ["latin"],
@@ -330,6 +331,33 @@ export default function AboutSection({
     isStandalone?: boolean;
 } = {}) {
     const shouldReduceMotion = useReducedMotion();
+    const heroTrackRef = useRef<HTMLDivElement>(null);
+
+    const { scrollYProgress: heroScrollProgress } = useScroll({
+        target: heroTrackRef,
+        offset: ["start start", "end end"],
+    });
+    const smoothHeroProgress = useSpring(heroScrollProgress, {
+        stiffness: 140,
+        damping: 26,
+        mass: 0.35,
+    });
+
+    // Stage 1 (0.02 -> 0.34): Top & bottom curtains part from the exact middle
+    const topCurtainY = useTransform(smoothHeroProgress, [0.02, 0.34], ["0%", "-105%"]);
+    const bottomCurtainY = useTransform(smoothHeroProgress, [0.02, 0.34], ["0%", "105%"]);
+    const curtainShadowOpacity = useTransform(smoothHeroProgress, [0.01, 0.16, 0.33], [0, 1, 0]);
+    const scrollHintOpacity = useTransform(smoothHeroProgress, [0, 0.08], [1, 0]);
+
+    // Stage 2 (0.10 -> 0.62): Editorial "Nisschay" Meaning section appears, holds, then fades out
+    const meaningScale = useTransform(smoothHeroProgress, [0.06, 0.34, 0.54, 0.68], [0.93, 1, 1, 0.96]);
+    const meaningOpacity = useTransform(smoothHeroProgress, [0.06, 0.28, 0.52, 0.66], [0.15, 1, 1, 0]);
+    const meaningY = useTransform(smoothHeroProgress, [0.52, 0.68], [0, -36]);
+
+    // Stage 3 (0.62 -> 1.00): "Built with a purpose. Driven by determination." reveals cleanly
+    const purposeOpacity = useTransform(smoothHeroProgress, [0.6, 0.78], [0, 1]);
+    const purposeY = useTransform(smoothHeroProgress, [0.6, 0.78], [48, 0]);
+    const purposeScale = useTransform(smoothHeroProgress, [0.6, 0.78], [0.96, 1]);
 
     // 3D Parallax Tilt for Cover Paper
     const mouseX = useMotionValue(0);
@@ -378,255 +406,224 @@ export default function AboutSection({
                 aria-hidden="true"
             />
 
-            {/* Main Container */}
-            <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            {/* ========================================================
+                OPENING — MONUMENTAL NISSCHAY HERO THAT OPENS FROM THE MIDDLE
+                REVEALING THE EDITORIAL MEANING & PURPOSE SECTIONS (ALL SCREENS)
+            ======================================================== */}
+            <div id="meaning-behind-the-name" className="relative z-10 w-full select-none mb-10 sm:mb-16 lg:mb-20">
+                {/* UNIFIED RESPONSIVE 3-STAGE CENTER-SPLIT CURTAIN REVEAL */}
+                <div ref={heroTrackRef} className="relative h-[270vh] lg:h-[310vh] w-full">
+                    <div className="sticky top-0 h-screen w-full overflow-hidden bg-[var(--site-bg)]">
+                        {/* LAYER 0A (STAGE 2): Revealed Editorial "Nisschay" Meaning Section */}
+                        <motion.div
+                            style={
+                                shouldReduceMotion
+                                    ? undefined
+                                    : {
+                                          scale: meaningScale,
+                                          opacity: meaningOpacity,
+                                          y: meaningY,
+                                          willChange: "transform, opacity",
+                                      }
+                            }
+                            className="absolute inset-0 z-10 h-full w-full flex flex-col justify-center items-center px-5 sm:px-8 xl:px-14 overflow-hidden pointer-events-none"
+                        >
+                            <div className="w-full max-w-[1160px] mx-auto text-left">
+                                {/* Giant Solid Blue "Nisschay" Display Title */}
+                                <h2
+                                    className="font-display font-black tracking-[-0.04em] leading-[0.92] text-[#0047E8] select-none mb-5 sm:mb-8 xl:mb-10"
+                                    style={{ fontSize: "clamp(3.6rem, 14.5vw, 13.5rem)" }}
+                                >
+                                    Nisschay
+                                </h2>
 
-                {/* ========================================================
-                    OPENING — WHAT IS NISSCHAY? (Authentic Handmade Paper Canvas)
-                ======================================================== */}
-                <div id="meaning-behind-the-name" className="w-full flex flex-col items-center justify-center text-center select-none mb-16 sm:mb-20 lg:mb-24">
-                    {/* Section Eyebrow (Placed cleanly above the paper sheet on website background) */}
-                    <div className="inline-flex items-center justify-center gap-1.5 sm:gap-2 mb-5 sm:mb-8 lg:mb-10 px-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#0057fe] shrink-0" aria-hidden="true" />
-                        <span className="w-3 sm:w-5 h-[1.5px] bg-[#0057fe] shrink-0" aria-hidden="true" />
-                        <span className="text-[9.5px] xs:text-[10.5px] sm:text-xs font-mono font-bold tracking-[0.14em] sm:tracking-[0.22em] text-[#0057fe] uppercase whitespace-nowrap">
-                            THE STORY BEHIND OUR NAME · EST. 2026
-                        </span>
-                        <span className="w-3 sm:w-5 h-[1.5px] bg-[#0057fe] shrink-0" aria-hidden="true" />
-                    </div>
-
-                    {/* DESKTOP VIEW (lg+): Large Horizontal Handmade Deckled Paper Sheet */}
-                    <div className="hidden lg:block relative w-full max-w-[1020px] xl:max-w-[1080px] mx-auto">
-                        <div className="relative w-full aspect-[2048/1100] overflow-visible">
-                            {/* Background Paper Sheet Artwork with Deckled Edges, Natural Contact Shadow & Kraft Tapes */}
-                            <Image
-                                src="/images/about/brand_story_paper.webp"
-                                alt="The Story Behind Our Name - Nisschay"
-                                fill
-                                priority
-                                unoptimized
-                                className="object-contain pointer-events-none select-none"
-                            />
-
-                            {/* Semantic Accessible HTML Content Layer */}
-                            <div className="absolute inset-0 z-10 flex flex-col justify-between pt-[13%] lg:pt-[14%] xl:pt-[15%] pb-[9%] lg:pb-[10%] xl:pb-[11%] px-10 lg:px-16 xl:px-20 text-center">
-                                {/* 1. Header Block: Main Heading with Rays + Handwritten Subline with Underline */}
-                                <div className="flex flex-col items-center">
-                                    {/* Main Heading H1 */}
-                                    <div className="inline-flex items-center justify-center gap-1.5 mb-1 lg:mb-1.5">
-                                        <h1 className="text-3xl lg:text-[40px] xl:text-[46px] font-black text-[#000c24] tracking-tight font-display leading-[1.12]">
-                                            What is Nisschay?
-                                        </h1>
-                                        {/* 3 Hand-Drawn Accent Rays */}
-                                        <svg
-                                            className="w-5 h-5 lg:w-6 lg:h-6 xl:w-7 xl:h-7 text-[#0057fe] -mt-2 lg:-mt-3 shrink-0"
-                                            viewBox="0 0 32 32"
-                                            fill="none"
-                                            aria-hidden="true"
-                                        >
-                                            <path d="M 8 18 L 12 4" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                                            <path d="M 15 23 L 26 13" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                                            <path d="M 20 30 L 30 26" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                                        </svg>
-                                    </div>
-
-                                    {/* Highlighted Handwritten Statement */}
-                                    <div className="flex flex-col items-center justify-center">
-                                        <p className={`${caveat.className} text-xl lg:text-[25px] xl:text-[29px] font-bold text-[#0057fe] tracking-normal leading-tight`}>
-                                            A decision to turn ideas into reality.
-                                        </p>
-                                        {/* Hand-drawn Curved Underline */}
-                                        <svg
-                                            className="w-56 lg:w-72 xl:w-[350px] h-2 lg:h-2.5 text-[#0057fe] mt-0.5 pointer-events-none"
-                                            viewBox="0 0 360 12"
-                                            fill="none"
-                                            preserveAspectRatio="none"
-                                            aria-hidden="true"
-                                        >
-                                            <path
-                                                d="M 6 10 C 80 2, 260 2, 354 8"
-                                                stroke="currentColor"
-                                                strokeWidth="3.2"
-                                                strokeLinecap="round"
-                                            />
-                                        </svg>
-                                    </div>
-                                </div>
-
-                                {/* 2. Two Content Blocks Side-by-Side with Vertical Divider */}
-                                <div className="grid grid-cols-12 items-start gap-4 xl:gap-8 max-w-[880px] xl:max-w-[940px] mx-auto text-left w-full my-auto px-2">
-                                    {/* Content Block 1 — THE MEANING */}
-                                    <div className="col-span-5 flex flex-col justify-start">
-                                        <div className="flex items-center gap-2 mb-2">
-                                            <div className="relative w-8 h-8 lg:w-8.5 lg:h-8.5 flex items-center justify-center shrink-0">
-                                                <div className="absolute inset-0 bg-[#dbeafe]/80 rounded-[40%_60%_70%_30%/40%_50%_60%_55%] rotate-[-6deg]" />
-                                                <FiFeather className="relative z-10 w-4 h-4 text-[#0057fe] stroke-[2.2]" />
-                                            </div>
-                                            <h2 className="text-[11.5px] lg:text-xs xl:text-[13px] font-mono font-bold tracking-[0.2em] text-[#0057fe] uppercase">
-                                                THE MEANING
-                                            </h2>
-                                        </div>
-                                        <p className="text-[11.5px] lg:text-xs xl:text-[13.5px] text-slate-700 leading-relaxed font-normal">
-                                            Nisschay represents determination — the decision to move forward with purpose. It reflects our belief that meaningful ideas deserve commitment, thoughtful planning and the right execution.
+                                {/* 2-Column Editorial Meaning Row */}
+                                <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-5 sm:gap-8 xl:gap-12">
+                                    {/* Left Column: Blue Rule + Bold Statement */}
+                                    <div className="lg:col-span-6 pr-0 lg:pr-4">
+                                        <div className="w-10 sm:w-11 h-[2.5px] bg-[#075BFA] rounded-full mb-3.5 sm:mb-5" aria-hidden="true" />
+                                        <p className="text-xl sm:text-2xl xl:text-[32px] font-bold text-[#07142F] leading-[1.24] tracking-[-0.02em]">
+                                            A firm decision, determination and a clear purpose.
                                         </p>
                                     </div>
 
-                                    {/* Subtle Vertical Divider */}
-                                    <div className="col-span-2 flex justify-center self-center h-20 lg:h-22">
-                                        <div className="w-[1px] h-full bg-[#07142F]/15" />
-                                    </div>
-
-                                    {/* Content Block 2 — WHEN IT BEGAN */}
-                                    <div className="col-span-5 flex flex-col justify-start">
-                                        <div className="flex items-center gap-2 mb-2">
-                                            <div className="relative w-8 h-8 lg:w-8.5 lg:h-8.5 flex items-center justify-center shrink-0">
-                                                <div className="absolute inset-0 bg-[#dbeafe]/80 rounded-[55%_45%_60%_40%/50%_65%_35%_50%] rotate-[12deg]" />
-                                                <LuCalendar className="relative z-10 w-4 h-4 text-[#0057fe] stroke-[2.2]" />
-                                            </div>
-                                            <h2 className="text-[11.5px] lg:text-xs xl:text-[13px] font-mono font-bold tracking-[0.2em] text-[#0057fe] uppercase">
-                                                WHEN IT BEGAN
-                                            </h2>
-                                        </div>
-                                        <p className="text-[11.5px] lg:text-xs xl:text-[13.5px] text-slate-700 leading-relaxed font-normal">
-                                            Established in 2026, Nisschay was built around a simple purpose: helping businesses move forward through thoughtful technology, custom software, AI-powered solutions and digital innovation.
+                                    {/* Right Column: Hairline Divider + Supporting Copy */}
+                                    <div className="lg:col-span-6 border-t pt-4 lg:border-t-0 lg:pt-1 lg:border-l border-slate-200 lg:pl-10 xl:pl-12">
+                                        <p className="text-sm sm:text-base xl:text-[19px] text-slate-600 leading-[1.65] font-normal max-w-[460px]">
+                                            Nisschay represents the drive to move from ideas to action — with clarity, focus and a commitment to create real impact.
                                         </p>
-                                    </div>
-                                </div>
-
-                                {/* 3. Closing Brand Statement with Light Blue Highlighter */}
-                                <div className="flex justify-center">
-                                    <div className="bg-[#dbeafe]/85 px-5 lg:px-7 py-1.5 lg:py-2 rounded-[4px] border-y border-blue-200/50 inline-flex items-center justify-center gap-3 select-none shadow-2xs">
-                                        <span className="w-4 lg:w-5 h-[1.5px] bg-[#0057fe] shrink-0" aria-hidden="true" />
-                                        <p className="text-[9.5px] lg:text-[10.5px] xl:text-[11.5px] font-mono font-bold tracking-[0.22em] text-[#000c24] uppercase text-center">
-                                            NISSCHAY — BUILT WITH PURPOSE. DRIVEN BY DETERMINATION.
-                                        </p>
-                                        <span className="w-4 lg:w-5 h-[1.5px] bg-[#0057fe] shrink-0" aria-hidden="true" />
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    </div>
 
-                    {/* MOBILE & TABLET VIEW (<lg): Stacked Layout Preserving Paper Aesthetic */}
-                    <div className="lg:hidden relative w-full max-w-xl mx-auto px-2 sm:px-4">
-                        <div className="relative w-full rounded-[24px] sm:rounded-[32px] bg-[#FAF6F0] border border-[#EAE2D5] shadow-[0_4px_24px_rgba(7,20,47,0.06),0_1px_3px_rgba(7,20,47,0.02)] pt-11 pb-7 px-5 sm:px-9 sm:pt-14 sm:pb-9 overflow-visible text-center">
-                            {/* Subtle Paper Fiber Texture Overlay */}
+                            {/* Subtle Fading Bottom Watermark matching reference */}
                             <div
-                                className="absolute inset-0 rounded-[24px] sm:rounded-[32px] pointer-events-none opacity-[0.08] mix-blend-multiply"
+                                className="absolute -bottom-5 sm:-bottom-8 lg:-bottom-10 inset-x-0 text-center font-display font-black tracking-[-0.04em] leading-[0.82] select-none pointer-events-none"
                                 style={{
-                                    backgroundImage: "url('/images/cta/paper_fiber_texture.webp')",
-                                    backgroundRepeat: "repeat",
-                                    backgroundSize: "280px 280px",
+                                    fontSize: "clamp(4.5rem, 16vw, 15rem)",
+                                    background:
+                                        "linear-gradient(180deg, rgba(7, 91, 250, 0.22) 0%, rgba(255, 255, 255, 0) 92%)",
+                                    WebkitBackgroundClip: "text",
+                                    WebkitTextFillColor: "transparent",
+                                    color: "transparent",
                                 }}
                                 aria-hidden="true"
+                            >
+                                Nisschay
+                            </div>
+                        </motion.div>
+
+                        {/* LAYER 0B (STAGE 3): "Built with a purpose. Driven by determination." */}
+                        <motion.div
+                            style={
+                                shouldReduceMotion
+                                    ? undefined
+                                    : {
+                                          opacity: purposeOpacity,
+                                          y: purposeY,
+                                          scale: purposeScale,
+                                          willChange: "transform, opacity",
+                                      }
+                            }
+                            className="absolute inset-0 z-10 h-full w-full flex flex-col justify-center items-center px-5 sm:px-8 xl:px-14 overflow-hidden"
+                        >
+                            <div className="w-full max-w-[1160px] mx-auto text-left">
+                                {/* Giant 2-Line Bold Blue Display Heading */}
+                                <h2
+                                    className="font-display font-black tracking-[-0.035em] leading-[1.06] text-[#0047E8] select-none mb-6 sm:mb-10 xl:mb-12"
+                                    style={{ fontSize: "clamp(2.25rem, 6.4vw, 5.6rem)" }}
+                                >
+                                    Built with a purpose.
+                                    <br />
+                                    Driven by determination.
+                                </h2>
+
+                                {/* 2-Column Editorial Details Row */}
+                                <div className="grid grid-cols-1 lg:grid-cols-12 items-start lg:items-center gap-5 sm:gap-8 xl:gap-12">
+                                    {/* Left Column: Vertical Blue Accent Bar + Copy */}
+                                    <div className="lg:col-span-7 flex items-stretch gap-4 sm:gap-5 pr-0 lg:pr-4">
+                                        <div className="w-[2.5px] bg-[#075BFA] rounded-full shrink-0" aria-hidden="true" />
+                                        <p className="text-sm sm:text-lg xl:text-[22px] text-[#07142F] leading-[1.55] font-normal">
+                                            <strong className="font-bold text-[#07142F]">
+                                                Established in{" "}
+                                                <span className="text-[#075BFA]">2025</span>,
+                                            </strong>{" "}
+                                            Nisschay was built around a simple purpose: helping businesses move forward through thoughtful technology, custom software and digital innovation.
+                                        </p>
+                                    </div>
+
+                                    {/* Right Column: Hairline Divider + SINCE 2025 */}
+                                    <div className="lg:col-span-5 border-t pt-4 lg:border-t-0 lg:border-l border-slate-200 lg:pl-10 xl:pl-12 lg:py-2">
+                                        <div className="text-xs sm:text-sm xl:text-base font-mono font-bold tracking-[0.18em] text-[#07142F] uppercase mb-1.5 sm:mb-2">
+                                            SINCE 2025
+                                        </div>
+                                        <p className="text-xs sm:text-base xl:text-[18px] text-slate-600 leading-[1.55] font-normal max-w-[340px]">
+                                            Building digital solutions for real business needs.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Subtle Fading Bottom Watermark matching reference */}
+                            <div
+                                className="absolute -bottom-5 sm:-bottom-8 lg:-bottom-10 inset-x-0 text-center font-display font-black tracking-[-0.04em] leading-[0.82] select-none pointer-events-none"
+                                style={{
+                                    fontSize: "clamp(4.5rem, 16vw, 15rem)",
+                                    background:
+                                        "linear-gradient(180deg, rgba(7, 91, 250, 0.22) 0%, rgba(255, 255, 255, 0) 92%)",
+                                    WebkitBackgroundClip: "text",
+                                    WebkitTextFillColor: "transparent",
+                                    color: "transparent",
+                                }}
+                                aria-hidden="true"
+                            >
+                                Nisschay
+                            </div>
+                        </motion.div>
+
+                        {/* LAYER 1A: TOP HALF CURTAIN (Slides UP from middle on scroll) */}
+                        <motion.div
+                            style={
+                                shouldReduceMotion
+                                    ? { display: "none" }
+                                    : { y: topCurtainY, clipPath: "inset(0 0 50% 0)", willChange: "transform" }
+                            }
+                            className="absolute inset-0 z-20 bg-[var(--site-bg)] flex flex-col items-center justify-center px-4 sm:px-8 xl:px-14 pointer-events-none"
+                        >
+                            <div className="flex flex-col items-center text-center w-full max-w-[1380px]">
+                                <h1
+                                    className="font-display font-black uppercase tracking-[-0.045em] leading-[0.86] select-none w-full text-center"
+                                    style={{
+                                        fontSize: "clamp(3.3rem, 16.5vw, 15rem)",
+                                        background:
+                                            "linear-gradient(180deg, #0047E8 0%, #075BFA 42%, #5B9BFF 74%, rgba(255, 255, 255, 0) 98%)",
+                                        WebkitBackgroundClip: "text",
+                                        WebkitTextFillColor: "transparent",
+                                        color: "transparent",
+                                    }}
+                                >
+                                    NISSCHAY
+                                </h1>
+                                <p className="text-base sm:text-2xl xl:text-[32px] font-bold text-[#07142F] tracking-[-0.02em] mt-2 sm:mt-3">
+                                    A decision to turn ideas into reality.
+                                </p>
+                                <div className="mt-6 sm:mt-8 text-[10px] sm:text-[11px] font-mono font-bold tracking-[0.22em] text-slate-400 uppercase opacity-0">
+                                    SCROLL TO EXPLORE &darr;
+                                </div>
+                            </div>
+                            {/* Subtle split edge shadow */}
+                            <motion.div
+                                style={{ opacity: curtainShadowOpacity }}
+                                className="absolute inset-x-0 top-1/2 -translate-y-full h-3 bg-gradient-to-t from-slate-900/10 to-transparent"
                             />
+                        </motion.div>
 
-                            {/* Realistic Translucent Masking Tape: Top-Left */}
-                            <div className="absolute -top-3.5 -left-3 sm:-top-4 sm:-left-4 w-20 sm:w-24 pointer-events-none z-20">
-                                <Image
-                                    src="/images/about/brand_story_tape_left.webp"
-                                    alt=""
-                                    width={120}
-                                    height={90}
-                                    className="w-full h-auto object-contain select-none"
-                                />
+                        {/* LAYER 1B: BOTTOM HALF CURTAIN (Slides DOWN from middle on scroll) */}
+                        <motion.div
+                            style={
+                                shouldReduceMotion
+                                    ? { display: "none" }
+                                    : { y: bottomCurtainY, clipPath: "inset(50% 0 0 0)", willChange: "transform" }
+                            }
+                            className="absolute inset-0 z-20 bg-[var(--site-bg)] flex flex-col items-center justify-center px-4 sm:px-8 xl:px-14 pointer-events-none"
+                        >
+                            <div className="flex flex-col items-center text-center w-full max-w-[1380px]">
+                                <h1
+                                    aria-hidden="true"
+                                    className="font-display font-black uppercase tracking-[-0.045em] leading-[0.86] select-none w-full text-center"
+                                    style={{
+                                        fontSize: "clamp(3.3rem, 16.5vw, 15rem)",
+                                        background:
+                                            "linear-gradient(180deg, #0047E8 0%, #075BFA 42%, #5B9BFF 74%, rgba(255, 255, 255, 0) 98%)",
+                                        WebkitBackgroundClip: "text",
+                                        WebkitTextFillColor: "transparent",
+                                        color: "transparent",
+                                    }}
+                                >
+                                    NISSCHAY
+                                </h1>
+                                <p className="text-base sm:text-2xl xl:text-[32px] font-bold text-[#07142F] tracking-[-0.02em] mt-2 sm:mt-3">
+                                    A decision to turn ideas into reality.
+                                </p>
+                                <motion.div
+                                    style={{ opacity: scrollHintOpacity }}
+                                    className="mt-6 sm:mt-8 text-[10px] sm:text-[11px] font-mono font-bold tracking-[0.22em] text-slate-400 uppercase"
+                                >
+                                    SCROLL TO EXPLORE &darr;
+                                </motion.div>
                             </div>
-
-                            {/* Realistic Translucent Masking Tape: Top-Right */}
-                            <div className="absolute -top-3.5 -right-3 sm:-top-4 sm:-right-4 w-20 sm:w-24 pointer-events-none z-20">
-                                <Image
-                                    src="/images/about/brand_story_tape_right.webp"
-                                    alt=""
-                                    width={120}
-                                    height={90}
-                                    className="w-full h-auto object-contain select-none"
-                                />
-                            </div>
-
-                            {/* Content Container */}
-                            <div className="relative z-10 flex flex-col items-center">
-                                {/* Main Heading H1 */}
-                                <div className="inline-flex items-center justify-center gap-1 mb-1.5 pt-2">
-                                    <h1 className="text-2xl sm:text-3xl font-black text-[#000c24] tracking-tight font-display leading-tight">
-                                        What is Nisschay?
-                                    </h1>
-                                    <svg
-                                        className="w-5 h-5 text-[#0057fe] -mt-2 shrink-0"
-                                        viewBox="0 0 32 32"
-                                        fill="none"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M 8 18 L 12 4" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                                        <path d="M 15 23 L 26 13" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                                        <path d="M 20 30 L 30 26" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                                    </svg>
-                                </div>
-
-                                {/* Highlighted Handwritten Statement */}
-                                <div className="flex flex-col items-center justify-center mb-6">
-                                    <p className={`${caveat.className} text-xl sm:text-2xl font-bold text-[#0057fe] tracking-normal leading-tight`}>
-                                        A decision to turn ideas into reality.
-                                    </p>
-                                    <svg
-                                        className="w-56 sm:w-64 h-2 text-[#0057fe] mt-0.5 pointer-events-none"
-                                        viewBox="0 0 360 12"
-                                        fill="none"
-                                        preserveAspectRatio="none"
-                                        aria-hidden="true"
-                                    >
-                                        <path
-                                            d="M 6 10 C 80 2, 260 2, 354 8"
-                                            stroke="currentColor"
-                                            strokeWidth="3.2"
-                                            strokeLinecap="round"
-                                        />
-                                    </svg>
-                                </div>
-
-                                {/* Block 1: The Meaning - Inked directly on paper */}
-                                <div className="w-full text-left mb-5 pb-5 border-b border-[#07142F]/10">
-                                    <div className="flex items-center gap-2 mb-2">
-                                        <div className="relative w-7 h-7 flex items-center justify-center shrink-0">
-                                            <div className="absolute inset-0 bg-[#dbeafe]/80 rounded-[40%_60%_70%_30%/40%_50%_60%_55%] rotate-[-6deg]" />
-                                            <FiFeather className="relative z-10 w-3.5 h-3.5 text-[#0057fe] stroke-[2.2]" />
-                                        </div>
-                                        <h2 className="text-xs font-mono font-bold tracking-[0.18em] text-[#0057fe] uppercase">
-                                            THE MEANING
-                                        </h2>
-                                    </div>
-                                    <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-normal">
-                                        Nisschay represents determination — the decision to move forward with purpose. It reflects our belief that meaningful ideas deserve commitment, thoughtful planning and the right execution.
-                                    </p>
-                                </div>
-
-                                {/* Block 2: When It Began - Inked directly on paper */}
-                                <div className="w-full text-left mb-6">
-                                    <div className="flex items-center gap-2 mb-2">
-                                        <div className="relative w-7 h-7 flex items-center justify-center shrink-0">
-                                            <div className="absolute inset-0 bg-[#dbeafe]/80 rounded-[55%_45%_60%_40%/50%_65%_35%_50%] rotate-[12deg]" />
-                                            <LuCalendar className="relative z-10 w-3.5 h-3.5 text-[#0057fe] stroke-[2.2]" />
-                                        </div>
-                                        <h2 className="text-xs font-mono font-bold tracking-[0.18em] text-[#0057fe] uppercase">
-                                            WHEN IT BEGAN
-                                        </h2>
-                                    </div>
-                                    <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-normal">
-                                        Established in 2026, Nisschay was built around a simple purpose: helping businesses move forward through thoughtful technology, custom software, AI-powered solutions and digital innovation.
-                                    </p>
-                                </div>
-
-                                {/* Closing Brand Statement */}
-                                <div className="w-full bg-[#dbeafe]/85 px-4 py-2.5 rounded-[4px] border-y border-blue-200/50 flex items-center justify-center gap-2 select-none">
-                                    <span className="w-3.5 h-[1.5px] bg-[#0057fe] shrink-0" aria-hidden="true" />
-                                    <p className="text-[9px] sm:text-[10px] font-mono font-bold tracking-[0.16em] text-[#000c24] uppercase text-center leading-tight">
-                                        NISSCHAY — BUILT WITH PURPOSE. DRIVEN BY DETERMINATION.
-                                    </p>
-                                    <span className="w-3.5 h-[1.5px] bg-[#0057fe] shrink-0" aria-hidden="true" />
-                                </div>
-                            </div>
-                        </div>
+                            {/* Subtle split edge shadow */}
+                            <motion.div
+                                style={{ opacity: curtainShadowOpacity }}
+                                className="absolute inset-x-0 top-1/2 h-3 bg-gradient-to-b from-slate-900/10 to-transparent"
+                            />
+                        </motion.div>
                     </div>
                 </div>
+            </div>
+
+            {/* Main Container for Remaining Chapters */}
+            <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
 
 
 
@@ -641,969 +638,442 @@ export default function AboutSection({
                         SECTION 01 — MEET NISSCHAY (Company Introduction)
                     ======================================================== */}
                     <div className="w-full">
-                        <AboutMeetNisschaySection isEmbedded={true} />
+                        <ScrollRevealSection direction="right">
+                            <AboutMeetNisschaySection isEmbedded={true} />
+                        </ScrollRevealSection>
                     </div>
 
                     <div id="who-we-work-with" className="scroll-mt-28" />
                     {/* ========================================================
                         SECTION 02 — WHO WE WORK WITH
-                        (3 Audience Groups / Customer Starting Points)
                     ======================================================== */}
-                    <div className="w-full">
-                        <div className="text-center mb-10 sm:mb-14">
-                            <ChapterEyebrow label="SECTION 02 · WHO WE WORK WITH" />
-                            <motion.h2 
-                                {...fadeInProps(0.1)}
-                                className="mt-4 text-3xl sm:text-4xl md:text-5xl font-bold font-sans tracking-tight text-[#07142F] max-w-3xl mx-auto leading-tight text-balance"
-                            >
-                                Every business has a{" "}
-                                <span className="relative inline-block whitespace-nowrap pb-3 sm:pb-4">
-                                    different starting point.
-                                    {/* Hand-Drawn Blue Brush Underline */}
-                                    <svg
-                                        className="absolute bottom-0 left-0 w-full h-3 sm:h-3.5 text-[#075BFA] pointer-events-none translate-y-2 sm:translate-y-3"
-                                        viewBox="0 0 280 14"
-                                        fill="none"
-                                        preserveAspectRatio="none"
-                                        aria-hidden="true"
-                                    >
-                                        <motion.path
-                                            d="M 3 10 C 80 4, 200 4, 277 9"
-                                            stroke="currentColor"
-                                            strokeWidth="3.5"
-                                            strokeLinecap="round"
-                                            initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
-                                            whileInView={{ pathLength: 1 }}
-                                            viewport={{ once: true }}
-                                            transition={{ duration: 0.85, delay: 0.2, ease: "easeOut" }}
-                                        />
-                                    </svg>
+                    <ScrollRevealSection direction="left">
+                        <div className="w-full max-w-[1160px] mx-auto text-left">
+                            {/* Signature Eyebrow Badge */}
+                            <div className="inline-flex items-center gap-2.5 mb-5">
+                                <span
+                                    className="inline-flex items-center justify-center w-[18px] h-[18px] rounded-full bg-[#075BFA]/15"
+                                    aria-hidden="true"
+                                >
+                                    <span className="w-2 h-2 rounded-full bg-[#075BFA]" />
                                 </span>
-                            </motion.h2>
-                        </div>
-
-                        {/* 3 Editorial Paper Compositions (Matching Services Section Realistic Pastel Sticky Notes) */}
-                        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 items-stretch">
-
-                            {/* Audience 1: Startups and new businesses (Pastel Soft Blue) */}
-                            <motion.div
-                                {...fadeInProps(0.1)}
-                                className="group relative w-full h-full transform -rotate-[1deg] hover:rotate-0 hover:-translate-y-1.5 transition-all duration-300 ease-out origin-top select-none"
-                            >
-                                {/* Hanging Paper Drop Shadow beneath note */}
-                                <div 
-                                    className="absolute inset-x-2 -bottom-2 h-8 bg-[#07142f]/[0.08] blur-[8px] rounded-[50%] pointer-events-none group-hover:bg-[#07142f]/[0.14] group-hover:blur-[12px] group-hover:-bottom-3 transition-all duration-300"
+                                <span
+                                    className="w-6 h-[2px] rounded-full bg-gradient-to-r from-[#075BFA] to-[#075BFA]/35"
                                     aria-hidden="true"
                                 />
+                                <span className="text-xs font-mono font-bold tracking-[0.22em] text-[#075BFA] uppercase">
+                                    SECTION 02 &middot; WHO WE WORK WITH
+                                </span>
+                            </div>
 
-                                {/* Realistic Kraft Masking Tape */}
-                                <TopMaskingTape angle={-0.8} />
-
-                                {/* Main Sticky Note Sheet (Pastel Soft Blue) */}
-                                <div
-                                    className="relative flex flex-col justify-between w-full h-full min-h-[340px] bg-gradient-to-br from-[#EEF6FF] via-[#E0EFFE] to-[#CFE5FD] border border-[#B8DCFE] rounded-[2px] p-6 sm:p-7 shadow-[0_2px_6px_rgba(7,20,47,0.04),0_8px_18px_-3px_rgba(7,20,47,0.07)] group-hover:shadow-[0_4px_12px_rgba(7,20,47,0.06),0_18px_30px_-5px_rgba(7,20,47,0.12)] transition-shadow duration-300 overflow-hidden"
-                                    style={{
-                                        clipPath: "polygon(0% 0%, 100% 0%, 100% calc(100% - 38px), calc(100% - 38px) 100%, 0% 100%)",
-                                    }}
-                                >
-                                    {/* 1. Paper Grain Texture Overlay */}
-                                    <div 
-                                        className="absolute inset-0 pointer-events-none opacity-[0.07] mix-blend-multiply z-0"
-                                        style={{
-                                            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='stickyGrainAbout1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23stickyGrainAbout1)'/%3E%3C/svg%3E")`,
-                                            backgroundRepeat: "repeat",
-                                        }}
-                                        aria-hidden="true" 
-                                    />
-
-                                    {/* 2. Organic Paper Wrinkles & Soft Lighting Folds */}
-                                    <div 
-                                        className="absolute inset-0 pointer-events-none z-0 opacity-60"
-                                        style={{
-                                            background: "linear-gradient(125deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 24%, rgba(0,0,0,0.02) 28%, rgba(255,255,255,0.3) 34%, rgba(255,255,255,0) 48%, rgba(0,0,0,0.025) 58%, rgba(255,255,255,0.35) 66%, rgba(255,255,255,0) 85%, rgba(0,0,0,0.02) 100%)",
-                                        }}
-                                        aria-hidden="true" 
-                                    />
-
-
-
-                                    {/* 4. Playful Ray Burst Doodled in Top Right */}
-                                    <svg 
-                                        className="absolute top-3.5 right-4 w-4 h-4 text-[#0057fe] pointer-events-none opacity-70 z-10" 
-                                        viewBox="0 0 16 16" 
-                                        fill="none"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M3 3 L5.5 5.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                        <path d="M8 1 L8 4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                        <path d="M13 3 L10.5 5.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                    </svg>
-
-                                    {/* 5. 3D Corner Dog-Ear Roll */}
-                                    <RealisticCornerCurl undersideColor="#BCDDFC" />
-
-                                    <div className="relative z-10">
-                                        <span className="text-[10px] font-mono tracking-widest text-[#0057fe] font-bold uppercase block mb-2">
-                                            STARTING POINT 01
-                                        </span>
-                                        <h3 className="text-xl font-bold text-[#000c24] mb-1 font-sans">
-                                            Startups and new businesses
-                                        </h3>
-
-                                        {/* Direct Paper Artwork Integration */}
-                                        <div className="relative w-full h-[125px] sm:h-[135px] my-3 flex items-center justify-center">
-                                            <div className="absolute bottom-2 w-32 h-6 bg-[#001c44]/15 rounded-full blur-md" />
-                                            <div className="relative w-[130px] h-[130px] group-hover:scale-105 transition-transform duration-300">
-                                                <Image
-                                                    src="/images/industries/startups_light.webp"
-                                                    alt="3D Startup Rocket"
-                                                    width={140}
-                                                    height={140}
-                                                    className="w-full h-full object-contain filter drop-shadow-[0_8px_12px_rgba(7,20,47,0.16)]"
-                                                />
-                                            </div>
-                                        </div>
-
-                                        <p className="text-sm sm:text-base text-[#000c24]/80 leading-relaxed font-sans">
-                                            Building a new idea? We help you create the digital foundation to get started.
-                                        </p>
-                                    </div>
-
-                                    {/* Handwritten Note Bottom */}
-                                    <div className="relative z-10 mt-5 pt-3.5 border-t border-[#B8DCFE]/90">
-                                        <span className={`${caveat.className} text-base sm:text-[17px] text-[#0057fe] font-bold block`}>
-                                            * Clean foundation from day one
-                                        </span>
-                                    </div>
-                                </div>
-                            </motion.div>
-
-                            {/* Audience 2: Small businesses (Pastel Warm Canary Yellow) */}
-                            <motion.div
-                                {...fadeInProps(0.2)}
-                                className="group relative w-full h-full transform rotate-[0.6deg] hover:rotate-0 hover:-translate-y-1.5 transition-all duration-300 ease-out origin-top select-none"
+                            {/* Bold Display Heading matching Hero Editorial System */}
+                            <h2
+                                className="font-display font-black tracking-[-0.035em] leading-[1.08] text-[#0047E8] mb-10 sm:mb-12"
+                                style={{ fontSize: "clamp(2.1rem, 4.4vw, 3.65rem)" }}
                             >
-                                {/* Hanging Paper Drop Shadow beneath note */}
-                                <div 
-                                    className="absolute inset-x-2 -bottom-2 h-8 bg-[#07142f]/[0.08] blur-[8px] rounded-[50%] pointer-events-none group-hover:bg-[#07142f]/[0.14] group-hover:blur-[12px] group-hover:-bottom-3 transition-all duration-300"
-                                    aria-hidden="true"
-                                />
+                                Every business has a
+                                <br />
+                                different starting point.
+                            </h2>
 
-                                {/* Realistic Kraft Masking Tape */}
-                                <TopMaskingTape angle={0.6} />
-
-                                {/* Main Sticky Note Sheet (Pastel Warm Canary Yellow) */}
-                                <div
-                                    className="relative flex flex-col justify-between w-full h-full min-h-[340px] bg-gradient-to-br from-[#FFFEEA] via-[#FFF6C8] to-[#FEEA9A] border border-[#F8E285] rounded-[2px] p-6 sm:p-7 shadow-[0_2px_6px_rgba(7,20,47,0.04),0_8px_18px_-3px_rgba(7,20,47,0.07)] group-hover:shadow-[0_4px_12px_rgba(7,20,47,0.06),0_18px_30px_-5px_rgba(7,20,47,0.12)] transition-shadow duration-300 overflow-hidden"
-                                    style={{
-                                        clipPath: "polygon(0% 0%, 100% 0%, 100% calc(100% - 38px), calc(100% - 38px) 100%, 0% 100%)",
-                                    }}
-                                >
-                                    {/* 1. Paper Grain Texture Overlay */}
-                                    <div 
-                                        className="absolute inset-0 pointer-events-none opacity-[0.07] mix-blend-multiply z-0"
-                                        style={{
-                                            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='stickyGrainAbout2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23stickyGrainAbout2)'/%3E%3C/svg%3E")`,
-                                            backgroundRepeat: "repeat",
-                                        }}
-                                        aria-hidden="true" 
-                                    />
-
-                                    {/* 2. Organic Paper Wrinkles & Soft Lighting Folds */}
-                                    <div 
-                                        className="absolute inset-0 pointer-events-none z-0 opacity-60"
-                                        style={{
-                                            background: "linear-gradient(125deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 24%, rgba(0,0,0,0.02) 28%, rgba(255,255,255,0.3) 34%, rgba(255,255,255,0) 48%, rgba(0,0,0,0.025) 58%, rgba(255,255,255,0.35) 66%, rgba(255,255,255,0) 85%, rgba(0,0,0,0.02) 100%)",
-                                        }}
-                                        aria-hidden="true" 
-                                    />
-
-
-
-                                    {/* 4. Playful Ray Burst Doodled in Top Left */}
-                                    <svg 
-                                        className="absolute top-3.5 left-4 w-4 h-4 text-[#b45309] pointer-events-none opacity-60 z-10" 
-                                        viewBox="0 0 16 16" 
-                                        fill="none"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M3 3 L5.5 5.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                        <path d="M8 1 L8 4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                        <path d="M13 3 L10.5 5.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                    </svg>
-
-                                    {/* 5. 3D Corner Dog-Ear Roll */}
-                                    <RealisticCornerCurl undersideColor="#F7DF7C" />
-
-                                    <div className="relative z-10">
-                                        <span className="text-[10px] font-mono tracking-widest text-[#b45309] font-bold uppercase block mb-2">
-                                            STARTING POINT 02
-                                        </span>
-                                        <h3 className="text-xl font-bold text-[#000c24] mb-1 font-sans">
-                                            Small businesses
-                                        </h3>
-
-                                        {/* Direct Paper Artwork Integration */}
-                                        <div className="relative w-full h-[125px] sm:h-[135px] my-3 flex items-center justify-center">
-                                            <div className="absolute bottom-2 w-32 h-6 bg-[#3a2800]/15 rounded-full blur-md" />
-                                            <div className="relative w-[130px] h-[130px] group-hover:scale-105 transition-transform duration-300">
-                                                <Image
-                                                    src="/images/industries/retail_light.webp"
-                                                    alt="3D Commerce Cart"
-                                                    width={140}
-                                                    height={140}
-                                                    className="w-full h-full object-contain filter drop-shadow-[0_8px_12px_rgba(40,25,0,0.16)]"
-                                                />
-                                            </div>
+                            {/* 3 Crisp Pure-White Cards with Soft Brand-Blue Top Wash */}
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 items-stretch mb-10 sm:mb-12">
+                                {/* Card 1: Startups and new businesses */}
+                                <div className="group bg-white border border-slate-200 hover:border-slate-300 rounded-[26px] overflow-hidden shadow-[0_6px_24px_rgba(7,20,47,0.035)] hover:shadow-[0_14px_34px_rgba(7,20,47,0.07)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                    <div className="h-[145px] bg-gradient-to-b from-[#EFF6FF] to-white flex items-center justify-center pt-3">
+                                        <div className="relative w-[116px] h-[116px] group-hover:scale-105 transition-transform duration-300">
+                                            <Image
+                                                src="/images/industries/startups_light.webp"
+                                                alt="3D Startup Rocket"
+                                                width={140}
+                                                height={140}
+                                                className="w-full h-full object-contain filter drop-shadow-[0_8px_12px_rgba(7,20,47,0.12)]"
+                                            />
                                         </div>
-
-                                        <p className="text-sm sm:text-base text-[#000c24]/80 leading-relaxed font-sans">
-                                            Looking to improve your online presence or make daily work easier? We help identify practical solutions.
-                                        </p>
                                     </div>
-
-                                    {/* Handwritten Note Bottom (Blue Ink on Canary Yellow) */}
-                                    <div className="relative z-10 mt-5 pt-3.5 border-t border-[#F8E285]/90">
-                                        <span className={`${caveat.className} text-base sm:text-[17px] text-[#0057fe] font-bold block`}>
-                                            * Pragmatic upgrades that save time
-                                        </span>
+                                    <div className="px-6 sm:px-7 pt-2 pb-6 sm:pb-7 flex-1 flex flex-col justify-between">
+                                        <div>
+                                            <span className="text-[10.5px] font-mono tracking-[0.18em] text-[#075BFA] font-bold uppercase block mb-2">
+                                                STARTING POINT 01
+                                            </span>
+                                            <h3 className="text-xl font-extrabold text-[#07142F] mb-2 font-display tracking-tight leading-snug">
+                                                Startups and new businesses
+                                            </h3>
+                                            <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed font-normal mb-5">
+                                                Building a new idea? We help you create the digital foundation to get started.
+                                            </p>
+                                        </div>
+                                        <div className="pt-3.5 border-t border-slate-100">
+                                            <span className="text-[13px] font-bold text-[#075BFA] block">
+                                                * Clean foundation from day one
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
-                            </motion.div>
 
-                            {/* Audience 3: Growing businesses (Pastel Soft Peach / Warm Coral) */}
-                            <motion.div
-                                {...fadeInProps(0.3)}
-                                className="group relative w-full h-full transform -rotate-[0.8deg] hover:rotate-0 hover:-translate-y-1.5 transition-all duration-300 ease-out origin-top select-none"
-                            >
-                                {/* Hanging Paper Drop Shadow beneath note */}
-                                <div 
-                                    className="absolute inset-x-2 -bottom-2 h-8 bg-[#07142f]/[0.08] blur-[8px] rounded-[50%] pointer-events-none group-hover:bg-[#07142f]/[0.14] group-hover:blur-[12px] group-hover:-bottom-3 transition-all duration-300"
-                                    aria-hidden="true"
-                                />
-
-                                {/* Realistic Kraft Masking Tape */}
-                                <TopMaskingTape angle={-0.5} />
-
-                                {/* Main Sticky Note Sheet (Pastel Soft Peach) */}
-                                <div
-                                    className="relative flex flex-col justify-between w-full h-full min-h-[340px] bg-gradient-to-br from-[#FFF2EB] via-[#FEDDCB] to-[#FECBBA] border border-[#F9BAA5] rounded-[2px] p-6 sm:p-7 shadow-[0_2px_6px_rgba(7,20,47,0.04),0_8px_18px_-3px_rgba(7,20,47,0.07)] group-hover:shadow-[0_4px_12px_rgba(7,20,47,0.06),0_18px_30px_-5px_rgba(7,20,47,0.12)] transition-shadow duration-300 overflow-hidden"
-                                    style={{
-                                        clipPath: "polygon(0% 0%, 100% 0%, 100% calc(100% - 38px), calc(100% - 38px) 100%, 0% 100%)",
-                                    }}
-                                >
-                                    {/* 1. Paper Grain Texture Overlay */}
-                                    <div 
-                                        className="absolute inset-0 pointer-events-none opacity-[0.07] mix-blend-multiply z-0"
-                                        style={{
-                                            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='stickyGrainAbout3'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23stickyGrainAbout3)'/%3E%3C/svg%3E")`,
-                                            backgroundRepeat: "repeat",
-                                        }}
-                                        aria-hidden="true" 
-                                    />
-
-                                    {/* 2. Organic Paper Wrinkles & Soft Lighting Folds */}
-                                    <div 
-                                        className="absolute inset-0 pointer-events-none z-0 opacity-60"
-                                        style={{
-                                            background: "linear-gradient(125deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 24%, rgba(0,0,0,0.02) 28%, rgba(255,255,255,0.3) 34%, rgba(255,255,255,0) 48%, rgba(0,0,0,0.025) 58%, rgba(255,255,255,0.35) 66%, rgba(255,255,255,0) 85%, rgba(0,0,0,0.02) 100%)",
-                                        }}
-                                        aria-hidden="true" 
-                                    />
-
-
-
-                                    {/* 4. Playful Ray Burst Doodled in Top Right */}
-                                    <svg 
-                                        className="absolute top-3.5 right-4 w-4 h-4 text-[#ea580c] pointer-events-none opacity-60 z-10" 
-                                        viewBox="0 0 16 16" 
-                                        fill="none"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M3 3 L5.5 5.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                        <path d="M8 1 L8 4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                        <path d="M13 3 L10.5 5.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                    </svg>
-
-                                    {/* 5. 3D Corner Dog-Ear Roll */}
-                                    <RealisticCornerCurl undersideColor="#F7B59E" />
-
-                                    <div className="relative z-10">
-                                        <span className="text-[10px] font-mono tracking-widest text-[#ea580c] font-bold uppercase block mb-2">
-                                            STARTING POINT 03
-                                        </span>
-                                        <h3 className="text-xl font-bold text-[#000c24] mb-1 font-sans">
-                                            Growing businesses
-                                        </h3>
-
-                                        {/* Direct Paper Artwork Integration */}
-                                        <div className="relative w-full h-[125px] sm:h-[135px] my-3 flex items-center justify-center">
-                                            <div className="absolute bottom-2 w-32 h-6 bg-[#3a1500]/15 rounded-full blur-md" />
-                                            <div className="relative w-[130px] h-[130px] group-hover:scale-105 transition-transform duration-300">
-                                                <Image
-                                                    src="/images/industries/professional_services_light.webp"
-                                                    alt="3D Growth Chart"
-                                                    width={140}
-                                                    height={140}
-                                                    className="w-full h-full object-contain filter drop-shadow-[0_8px_12px_rgba(40,15,0,0.16)]"
-                                                />
-                                            </div>
+                                {/* Card 2: Small businesses */}
+                                <div className="group bg-white border border-slate-200 hover:border-slate-300 rounded-[26px] overflow-hidden shadow-[0_6px_24px_rgba(7,20,47,0.035)] hover:shadow-[0_14px_34px_rgba(7,20,47,0.07)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                    <div className="h-[145px] bg-gradient-to-b from-[#EFF6FF] to-white flex items-center justify-center pt-3">
+                                        <div className="relative w-[116px] h-[116px] group-hover:scale-105 transition-transform duration-300">
+                                            <Image
+                                                src="/images/industries/retail_light.webp"
+                                                alt="3D Commerce Cart"
+                                                width={140}
+                                                height={140}
+                                                className="w-full h-full object-contain filter drop-shadow-[0_8px_12px_rgba(7,20,47,0.12)]"
+                                            />
                                         </div>
-
-                                        <p className="text-sm sm:text-base text-[#000c24]/80 leading-relaxed font-sans">
-                                            Need better software, automation or digital systems? We help you plan and build for your next stage.
-                                        </p>
                                     </div>
-
-                                    {/* Handwritten Note Bottom */}
-                                    <div className="relative z-10 mt-5 pt-3.5 border-t border-[#F9BAA5]/90">
-                                        <span className={`${caveat.className} text-base sm:text-[17px] text-[#0057fe] font-bold block`}>
-                                            * Robust architectures ready to scale
-                                        </span>
+                                    <div className="px-6 sm:px-7 pt-2 pb-6 sm:pb-7 flex-1 flex flex-col justify-between">
+                                        <div>
+                                            <span className="text-[10.5px] font-mono tracking-[0.18em] text-[#075BFA] font-bold uppercase block mb-2">
+                                                STARTING POINT 02
+                                            </span>
+                                            <h3 className="text-xl font-extrabold text-[#07142F] mb-2 font-display tracking-tight leading-snug">
+                                                Small businesses
+                                            </h3>
+                                            <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed font-normal mb-5">
+                                                Looking to improve your online presence or make daily work easier? We help identify practical solutions.
+                                            </p>
+                                        </div>
+                                        <div className="pt-3.5 border-t border-slate-100">
+                                            <span className="text-[13px] font-bold text-[#075BFA] block">
+                                                * Pragmatic upgrades that save time
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
-                            </motion.div>
 
-                        </div>
+                                {/* Card 3: Growing businesses */}
+                                <div className="group bg-white border border-slate-200 hover:border-slate-300 rounded-[26px] overflow-hidden shadow-[0_6px_24px_rgba(7,20,47,0.035)] hover:shadow-[0_14px_34px_rgba(7,20,47,0.07)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                                    <div className="h-[145px] bg-gradient-to-b from-[#EFF6FF] to-white flex items-center justify-center pt-3">
+                                        <div className="relative w-[116px] h-[116px] group-hover:scale-105 transition-transform duration-300">
+                                            <Image
+                                                src="/images/industries/professional_services_light.webp"
+                                                alt="3D Growth Chart"
+                                                width={140}
+                                                height={140}
+                                                className="w-full h-full object-contain filter drop-shadow-[0_8px_12px_rgba(7,20,47,0.12)]"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className="px-6 sm:px-7 pt-2 pb-6 sm:pb-7 flex-1 flex flex-col justify-between">
+                                        <div>
+                                            <span className="text-[10.5px] font-mono tracking-[0.18em] text-[#075BFA] font-bold uppercase block mb-2">
+                                                STARTING POINT 03
+                                            </span>
+                                            <h3 className="text-xl font-extrabold text-[#07142F] mb-2 font-display tracking-tight leading-snug">
+                                                Growing businesses
+                                            </h3>
+                                            <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed font-normal mb-5">
+                                                Need better software, automation or digital systems? We help you plan and build for your next stage.
+                                            </p>
+                                        </div>
+                                        <div className="pt-3.5 border-t border-slate-100">
+                                            <span className="text-[13px] font-bold text-[#075BFA] block">
+                                                * Robust architectures ready to scale
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
-                        {/* Audience Closing Statement */}
-                        <div className="mt-10 sm:mt-12 text-center max-w-2xl mx-auto">
-                            <div className="inline-block bg-[#FCFAF6] border border-[#E2DDD3]/90 px-6 py-3 rounded-full shadow-[0_2px_8px_rgba(30,20,10,0.04)]">
-                                <p className={`${caveat.className} text-xl sm:text-2xl text-[#07142F] font-bold`}>
+                            {/* Audience Closing Statement with Vertical Blue Accent Bar */}
+                            <div className="border-t border-slate-200 pt-6 sm:pt-7 flex items-stretch gap-4 sm:gap-5">
+                                <div className="w-[2.5px] bg-[#075BFA] rounded-full shrink-0" aria-hidden="true" />
+                                <p className="text-base sm:text-lg lg:text-xl font-bold text-[#07142F] leading-snug">
                                     &ldquo;We believe the right solution starts with understanding the business, not choosing technology first.&rdquo;
                                 </p>
                             </div>
                         </div>
-                    </div>
+                    </ScrollRevealSection>
 
                     <div id="how-we-work" className="scroll-mt-28" />
                     {/* ========================================================
                         SECTION 03 — HOW WE WORK
-                        (Exact Editorial Reference Layout: 5 Process Steps + Workspace Photo)
+                        (Hero-Matched Editorial Layout: 5 Process Steps + Workspace Photo)
                     ======================================================== */}
-                    <div className="w-full">
-                        {/* Section Header: Centered Eyebrow + "Our Process" + Subtitle */}
-                        <div className="text-center mb-12 sm:mb-16 lg:mb-20">
-                            {/* Eyebrow Label: Matching Reference Image (dot + horizontal line + uppercase tracking) */}
-                            <div className="inline-flex items-center gap-2.5 mb-4 sm:mb-5">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#075BFA]" />
-                                <span className="w-6 h-[2px] bg-[#075BFA]/70" aria-hidden="true" />
+                    <ScrollRevealSection direction="right">
+                        <div className="w-full max-w-[1160px] mx-auto text-left">
+                            {/* Signature Eyebrow Badge */}
+                            <div className="inline-flex items-center gap-2.5 mb-5">
+                                <span
+                                    className="inline-flex items-center justify-center w-[18px] h-[18px] rounded-full bg-[#075BFA]/15"
+                                    aria-hidden="true"
+                                >
+                                    <span className="w-2 h-2 rounded-full bg-[#075BFA]" />
+                                </span>
+                                <span
+                                    className="w-6 h-[2px] rounded-full bg-gradient-to-r from-[#075BFA] to-[#075BFA]/35"
+                                    aria-hidden="true"
+                                />
                                 <span className="text-xs font-mono font-bold tracking-[0.22em] text-[#075BFA] uppercase">
-                                    SECTION 03 · HOW WE WORK
+                                    SECTION 03 &middot; HOW WE WORK
                                 </span>
                             </div>
 
-                            {/* Main Heading: Our Process with Hand-Drawn Blue Underline */}
-                            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-[62px] font-black text-[#07142F] tracking-tight leading-tight font-sans max-w-3xl mx-auto">
-                                Our{" "}
-                                <span className="relative inline-block whitespace-nowrap pb-3 sm:pb-4">
-                                    Process
-                                    {/* Hand-Drawn Blue Brush Underline */}
-                                    <svg
-                                        className="absolute bottom-0 left-0 w-full h-3 sm:h-4 text-[#075BFA] pointer-events-none translate-y-2 sm:translate-y-3"
-                                        viewBox="0 0 280 14"
-                                        fill="none"
-                                        preserveAspectRatio="none"
-                                        aria-hidden="true"
-                                    >
-                                        <motion.path
-                                            d="M 3 10 C 80 4, 200 4, 277 9"
-                                            stroke="currentColor"
-                                            strokeWidth="3.5"
-                                            strokeLinecap="round"
-                                            initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
-                                            whileInView={{ pathLength: 1 }}
-                                            viewport={{ once: true }}
-                                            transition={{ duration: 0.85, delay: 0.2, ease: "easeOut" }}
-                                        />
-                                    </svg>
-                                </span>
+                            {/* Bold Display Heading matching Hero Editorial System */}
+                            <h2
+                                className="font-display font-black tracking-[-0.035em] leading-[1.06] text-[#0047E8] mb-6"
+                                style={{ fontSize: "clamp(2.4rem, 4.8vw, 4rem)" }}
+                            >
+                                Our Process
                             </h2>
 
-                            {/* Subtitle / Supporting Paragraph */}
-                            <p className="mt-5 sm:mt-6 text-slate-600 text-sm sm:text-base md:text-[17px] max-w-2xl mx-auto leading-relaxed font-sans text-balance">
-                                A structured and collaborative process that takes you from idea to a working solution.
-                            </p>
-                        </div>
-
-                        {/* Main Grid: 5 Steps in 3-Columns (Left) + Vertical Workspace Image (Right) */}
-                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-14 items-center max-w-7xl mx-auto">
-                            
-                            {/* Left Area: 5 Process Steps in 3x2 Grid on desktop */}
-                            <div className="lg:col-span-8 xl:col-span-8">
-                                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 lg:gap-x-10 gap-y-10 sm:gap-y-12 lg:gap-y-14">
-                                    {[
-                                        {
-                                            num: "01",
-                                            title: "Understand",
-                                            desc: "We learn about your business, your goals and the challenges you want to solve.",
-                                            isBlue: true,
-                                        },
-                                        {
-                                            num: "02",
-                                            title: "Plan",
-                                            desc: "We discuss the right approach, project scope, deliverables and expected timeline.",
-                                            isBlue: false,
-                                        },
-                                        {
-                                            num: "03",
-                                            title: "Build",
-                                            desc: "We design and develop the solution, keeping communication clear throughout the project.",
-                                            isBlue: false,
-                                        },
-                                        {
-                                            num: "04",
-                                            title: "Launch",
-                                            desc: "We test the work, prepare it for launch and help you get started.",
-                                            isBlue: false,
-                                        },
-                                        {
-                                            num: "05",
-                                            title: "Improve",
-                                            desc: "When further support is agreed, we help with updates and improvements as your needs change.",
-                                            isBlue: false,
-                                        },
-                                    ].map((step) => (
-                                        <div key={step.num} className="flex flex-col">
-                                            {/* Large Bold Numeral */}
-                                            <span 
-                                                className={`text-5xl sm:text-6xl lg:text-[64px] font-black font-sans leading-none tracking-tight ${
-                                                    step.isBlue ? "text-[#075BFA]" : "text-[#07142F]"
-                                                }`}
-                                            >
-                                                {step.num}
-                                            </span>
-
-                                            {/* Step Title */}
-                                            <h3 className="text-xl sm:text-2xl font-bold text-[#07142F] font-sans tracking-tight mt-3 sm:mt-3.5">
-                                                {step.title}
-                                            </h3>
-
-                                            {/* Blue Accent Underline */}
-                                            <div className="w-6 h-[2px] bg-[#075BFA] mt-2 mb-3" aria-hidden="true" />
-
-                                            {/* Description */}
-                                            <p className="text-slate-600 text-sm sm:text-[15px] leading-relaxed font-sans max-w-xs">
-                                                {step.desc}
-                                            </p>
-                                        </div>
-                                    ))}
-                                </div>
+                            {/* Vertical Blue Accent Bar + Subtitle */}
+                            <div className="flex items-stretch gap-4 sm:gap-5 max-w-2xl mb-10 sm:mb-12">
+                                <div className="w-[2.5px] bg-[#075BFA] rounded-full shrink-0" aria-hidden="true" />
+                                <p className="text-base sm:text-lg font-semibold text-[#07142F] leading-relaxed">
+                                    A structured and collaborative process that takes you from idea to a working solution.
+                                </p>
                             </div>
 
-                            {/* Right Area: Vertical Editorial Photograph (2:3 Aspect Ratio) */}
-                            <div className="lg:col-span-4 xl:col-span-4 flex justify-center lg:justify-end">
-                                <div className="relative w-full max-w-sm lg:max-w-none aspect-[2/3] rounded-2xl overflow-hidden border border-slate-200/90 shadow-[0_8px_30px_rgba(7,20,47,0.06)] bg-slate-100">
-                                    <Image
-                                        src="/nisschay_vertical_workspace.webp"
-                                        alt="Nisschay workspace showing a laptop with code and digital website design."
-                                        fill
-                                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 45vw, 420px"
-                                        className="object-cover"
-                                        loading="lazy"
-                                    />
+                            {/* Main Grid: 5 Steps (Left) + Vertical Workspace Image (Right) */}
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                                {/* Left Area: 5 Process Steps in 3-col Grid */}
+                                <div className="lg:col-span-8">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-9 sm:gap-y-11">
+                                        {[
+                                            {
+                                                num: "01",
+                                                title: "Understand",
+                                                desc: "We learn about your business, your goals and the challenges you want to solve.",
+                                                isBlue: true,
+                                            },
+                                            {
+                                                num: "02",
+                                                title: "Plan",
+                                                desc: "We discuss the right approach, project scope, deliverables and expected timeline.",
+                                                isBlue: false,
+                                            },
+                                            {
+                                                num: "03",
+                                                title: "Build",
+                                                desc: "We design and develop the solution, keeping communication clear throughout the project.",
+                                                isBlue: false,
+                                            },
+                                            {
+                                                num: "04",
+                                                title: "Launch",
+                                                desc: "We test the work, prepare it for launch and help you get started.",
+                                                isBlue: false,
+                                            },
+                                            {
+                                                num: "05",
+                                                title: "Improve",
+                                                desc: "When further support is agreed, we help with updates and improvements as your needs change.",
+                                                isBlue: false,
+                                            },
+                                        ].map((step) => (
+                                            <div key={step.num} className="flex flex-col">
+                                                <span
+                                                    className={`text-5xl sm:text-[56px] font-black font-display leading-none tracking-tight ${
+                                                        step.isBlue ? "text-[#075BFA]" : "text-[#07142F]"
+                                                    }`}
+                                                >
+                                                    {step.num}
+                                                </span>
+
+                                                <h3 className="text-xl font-extrabold text-[#07142F] font-display tracking-tight mt-3">
+                                                    {step.title}
+                                                </h3>
+
+                                                <div className="w-6 h-[2px] bg-[#075BFA] mt-2 mb-2.5" aria-hidden="true" />
+
+                                                <p className="text-slate-600 text-sm leading-relaxed font-normal">
+                                                    {step.desc}
+                                                </p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* Right Area: Vertical Editorial Photograph */}
+                                <div className="lg:col-span-4 flex justify-center lg:justify-end">
+                                    <div className="relative w-full max-w-sm lg:max-w-none aspect-[2/3] rounded-[26px] overflow-hidden border border-slate-200 shadow-[0_14px_36px_rgba(7,20,47,0.06)] bg-slate-100">
+                                        <Image
+                                            src="/nisschay_vertical_workspace.webp"
+                                            alt="Nisschay workspace showing a laptop with code and digital website design."
+                                            fill
+                                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 45vw, 420px"
+                                            className="object-cover"
+                                            loading="lazy"
+                                        />
+                                    </div>
                                 </div>
                             </div>
-
                         </div>
-                    </div>
+                    </ScrollRevealSection>
 
                     <div id="what-we-believe" className="scroll-mt-28" />
                     {/* ========================================================
                         SECTION 04 — WHAT WE BELIEVE
-                        (Studio Manifesto of Principles)
+                        (Hero-Matched Editorial Principles Grid)
                     ======================================================== */}
-                    <div className="w-full">
-                        <div className="text-center mb-10 sm:mb-14">
-                            <ChapterEyebrow label="SECTION 04 · WHAT WE BELIEVE" />
-                            <motion.h2 
-                                {...fadeInProps(0.1)}
-                                className="mt-4 text-3xl sm:text-4xl md:text-5xl font-bold font-sans tracking-tight text-[#07142F] max-w-3xl mx-auto leading-tight text-balance"
-                            >
-                                The principles behind{" "}
-                                <span className="relative inline-block whitespace-nowrap pb-3 sm:pb-4">
-                                    every decision.
-                                    {/* Hand-Drawn Blue Brush Underline */}
-                                    <svg
-                                        className="absolute bottom-0 left-0 w-full h-3 sm:h-3.5 text-[#075BFA] pointer-events-none translate-y-2 sm:translate-y-3"
-                                        viewBox="0 0 280 14"
-                                        fill="none"
-                                        preserveAspectRatio="none"
-                                        aria-hidden="true"
+                    <ScrollRevealSection direction="left">
+                        <div className="w-full py-6 sm:py-10">
+                            {/* Header */}
+                            <div className="mb-10 sm:mb-14">
+                                <div className="inline-flex items-center gap-3 mb-5">
+                                    <span className="w-2.5 h-2.5 rounded-full bg-[#075BFA] shadow-[0_0_0_4px_rgba(7,91,250,0.14)]" />
+                                    <span className="h-px w-8 bg-[#075BFA]/40" />
+                                    <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] uppercase text-[#075BFA]">
+                                        SECTION 04 · WHAT WE BELIEVE
+                                    </span>
+                                </div>
+                                <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-bold font-sans tracking-[-0.03em] leading-[1.08] text-[#0047E8] max-w-3xl text-balance">
+                                    The principles behind every decision.
+                                </h2>
+                            </div>
+
+                            {/* Principles Architectural Bento Grid */}
+                            <div className="grid grid-cols-1 md:grid-cols-6 gap-5 lg:gap-6">
+                                {[
+                                    {
+                                        span: "md:col-span-2",
+                                        num: "PRINCIPLE 01",
+                                        Icon: FiCompass,
+                                        title: "Understand before building",
+                                        desc: "Good solutions begin with listening and asking the right questions.",
+                                        footer: "* Listen first, design second",
+                                        featured: false,
+                                    },
+                                    {
+                                        span: "md:col-span-2",
+                                        num: "PRINCIPLE 02",
+                                        Icon: FiFeather,
+                                        title: "Keep things simple",
+                                        desc: "Technology should make life easier, not more complicated.",
+                                        footer: "* Clarity over complexity",
+                                        featured: false,
+                                    },
+                                    {
+                                        span: "md:col-span-2",
+                                        num: "PRINCIPLE 03",
+                                        Icon: FiCheckCircle,
+                                        title: "Be honest and clear",
+                                        desc: "Clear communication and realistic expectations matter.",
+                                        footer: "* Realistic commitments",
+                                        featured: false,
+                                    },
+                                    {
+                                        span: "md:col-span-2",
+                                        num: "PRINCIPLE 04",
+                                        Icon: FiTool,
+                                        title: "Build with purpose",
+                                        desc: "Focus on solutions that address real business needs.",
+                                        footer: "* Tangible business outcomes",
+                                        featured: false,
+                                    },
+                                    {
+                                        span: "md:col-span-4",
+                                        num: "PRINCIPLE 05 · LONG-TERM HORIZON",
+                                        Icon: FiTrendingUp,
+                                        title: "Keep improving",
+                                        desc: "Look for better ways to make the work more useful over time.",
+                                        footer: "* Practical compounding value",
+                                        tag: "MANIFESTO",
+                                        featured: true,
+                                    },
+                                ].map(({ span, num, Icon, title, desc, footer, tag, featured }) => (
+                                    <div
+                                        key={num}
+                                        className={`${span} rounded-[26px] border border-slate-200/90 ${featured ? "bg-gradient-to-br from-[#EFF6FF] via-white to-white" : "bg-white"} p-7 sm:p-8 flex flex-col justify-between shadow-[0_8px_30px_rgba(7,20,47,0.04)] hover:border-[#075BFA]/35 transition-colors duration-300`}
                                     >
-                                        <motion.path
-                                            d="M 3 10 C 80 4, 200 4, 277 9"
-                                            stroke="currentColor"
-                                            strokeWidth="3.5"
-                                            strokeLinecap="round"
-                                            initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
-                                            whileInView={{ pathLength: 1 }}
-                                            viewport={{ once: true }}
-                                            transition={{ duration: 0.85, delay: 0.2, ease: "easeOut" }}
-                                        />
-                                    </svg>
-                                </span>
-                            </motion.h2>
+                                        <div>
+                                            <div className="flex items-center justify-between gap-3 mb-6">
+                                                <div className="flex items-center gap-3">
+                                                    <span className="w-10 h-10 rounded-xl bg-[#EFF6FF] border border-[#075BFA]/15 flex items-center justify-center shrink-0 text-[#075BFA]">
+                                                        <Icon className="w-5 h-5" />
+                                                    </span>
+                                                    <span className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#075BFA]">
+                                                        {num}
+                                                    </span>
+                                                </div>
+                                                {tag && (
+                                                    <span className="px-3 py-1 rounded-full bg-[#075BFA]/10 text-[#075BFA] text-[10px] font-bold tracking-[0.18em] uppercase">
+                                                        {tag}
+                                                    </span>
+                                                )}
+                                            </div>
+
+                                            <h3 className="text-xl sm:text-2xl font-bold font-sans tracking-[-0.02em] text-[#07142F] mb-3 leading-snug">
+                                                {title}
+                                            </h3>
+                                            <p className="text-[15px] sm:text-base text-slate-600 leading-relaxed">
+                                                {desc}
+                                            </p>
+                                        </div>
+
+                                        <div className="mt-7 pt-4 border-t border-slate-100 flex items-center justify-between">
+                                            <span className="text-xs font-semibold tracking-wide text-[#075BFA]">
+                                                {footer}
+                                            </span>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
-
-                        {/* Staggered Studio Manifesto Notes (Realistic Pastel Sticky Notes) */}
-                        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-start">
-
-                            {/* Principle 01: Understand before building (Pastel Soft Blue) */}
-                            <motion.div
-                                {...fadeInProps(0.1)}
-                                className="group relative w-full h-full transform -rotate-[0.9deg] hover:rotate-0 hover:-translate-y-1.5 transition-all duration-300 ease-out origin-top select-none"
-                            >
-                                {/* Hanging Paper Drop Shadow */}
-                                <div 
-                                    className="absolute inset-x-2 -bottom-2 h-8 bg-[#07142f]/[0.08] blur-[8px] rounded-[50%] pointer-events-none group-hover:bg-[#07142f]/[0.14] group-hover:blur-[12px] group-hover:-bottom-3 transition-all duration-300"
-                                    aria-hidden="true"
-                                />
-
-                                {/* Realistic Kraft Masking Tape */}
-                                <TopMaskingTape angle={-0.8} />
-
-                                {/* Sticky Note Sheet (Pastel Soft Blue) */}
-                                <div
-                                    className="relative flex flex-col justify-between w-full h-full min-h-[250px] bg-gradient-to-br from-[#EEF6FF] via-[#E0EFFE] to-[#CFE5FD] border border-[#B8DCFE] rounded-[2px] p-6 sm:p-7 shadow-[0_2px_6px_rgba(7,20,47,0.04),0_8px_18px_-3px_rgba(7,20,47,0.07)] group-hover:shadow-[0_4px_12px_rgba(7,20,47,0.06),0_18px_30px_-5px_rgba(7,20,47,0.12)] transition-shadow duration-300 overflow-hidden"
-                                    style={{
-                                        clipPath: "polygon(0% 0%, 100% 0%, 100% calc(100% - 38px), calc(100% - 38px) 100%, 0% 100%)",
-                                    }}
-                                >
-                                    {/* Paper Grain Texture */}
-                                    <div 
-                                        className="absolute inset-0 pointer-events-none opacity-[0.06] mix-blend-multiply z-0"
-                                        style={{
-                                            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperGrainB1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrainB1)'/%3E%3C/svg%3E")`,
-                                            backgroundRepeat: "repeat",
-                                        }}
-                                        aria-hidden="true"
-                                    />
-
-                                    {/* Organic Paper Wrinkles & Soft Folds */}
-                                    <div 
-                                        className="absolute inset-0 pointer-events-none z-0 opacity-60"
-                                        style={{
-                                            background: "linear-gradient(125deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 24%, rgba(0,0,0,0.02) 28%, rgba(255,255,255,0.3) 34%, rgba(255,255,255,0) 48%, rgba(0,0,0,0.025) 58%, rgba(255,255,255,0.35) 66%, rgba(255,255,255,0) 85%, rgba(0,0,0,0.02) 100%)",
-                                        }}
-                                        aria-hidden="true" 
-                                    />
-
-                                    {/* Playful Doodled Ray Burst in Top Right */}
-                                    <svg 
-                                        className="absolute top-3.5 right-4 w-4 h-4 text-[#0057fe] pointer-events-none opacity-70 z-10" 
-                                        viewBox="0 0 16 16" 
-                                        fill="none" 
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M3 3 L5.5 5.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                        <path d="M8 1 L8 4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                        <path d="M13 3 L10.5 5.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                    </svg>
-
-                                    {/* 3D Corner Dog-Ear Roll */}
-                                    <RealisticCornerCurl undersideColor="#BCDDFC" />
-
-                                    <div className="relative z-10">
-                                        <div className="flex items-center justify-between mb-4">
-                                            <span className="text-xs font-mono font-bold tracking-widest text-[#0057fe] uppercase">
-                                                PRINCIPLE 01
-                                            </span>
-                                            <FiCompass className="text-[#0057fe]" size={18} />
-                                        </div>
-                                        <h3 className="text-lg sm:text-xl font-bold text-[#000c24] mb-2 font-sans">
-                                            Understand before building
-                                        </h3>
-                                        <p className="text-sm sm:text-base text-[#000c24]/80 leading-relaxed font-sans">
-                                            Good solutions begin with listening and asking the right questions.
-                                        </p>
-                                    </div>
-                                    <div className="relative z-10 mt-5 pt-3.5 border-t border-[#B8DCFE]/90 flex items-center justify-between">
-                                        <span className={`${caveat.className} text-base text-[#0057fe] font-bold`}>
-                                            * Listen first, design second
-                                        </span>
-                                    </div>
-                                </div>
-                            </motion.div>
-
-                            {/* Principle 02: Keep things simple (Pastel Warm Canary Yellow) */}
-                            <motion.div
-                                {...fadeInProps(0.2)}
-                                className="group relative w-full h-full transform rotate-[0.8deg] hover:rotate-0 hover:-translate-y-1.5 transition-all duration-300 ease-out origin-top select-none"
-                            >
-                                {/* Hanging Paper Drop Shadow */}
-                                <div 
-                                    className="absolute inset-x-2 -bottom-2 h-8 bg-[#07142f]/[0.08] blur-[8px] rounded-[50%] pointer-events-none group-hover:bg-[#07142f]/[0.14] group-hover:blur-[12px] group-hover:-bottom-3 transition-all duration-300"
-                                    aria-hidden="true"
-                                />
-
-                                {/* Realistic Kraft Masking Tape */}
-                                <TopMaskingTape angle={0.6} />
-
-                                {/* Sticky Note Sheet (Pastel Warm Canary Yellow) */}
-                                <div
-                                    className="relative flex flex-col justify-between w-full h-full min-h-[250px] bg-gradient-to-br from-[#FFFEEA] via-[#FFF6C8] to-[#FEEA9A] border border-[#F8E285] rounded-[2px] p-6 sm:p-7 shadow-[0_2px_6px_rgba(7,20,47,0.04),0_8px_18px_-3px_rgba(7,20,47,0.07)] group-hover:shadow-[0_4px_12px_rgba(7,20,47,0.06),0_18px_30px_-5px_rgba(7,20,47,0.12)] transition-shadow duration-300 overflow-hidden"
-                                    style={{
-                                        clipPath: "polygon(0% 0%, 100% 0%, 100% calc(100% - 38px), calc(100% - 38px) 100%, 0% 100%)",
-                                    }}
-                                >
-                                    {/* Paper Grain Texture */}
-                                    <div 
-                                        className="absolute inset-0 pointer-events-none opacity-[0.06] mix-blend-multiply z-0"
-                                        style={{
-                                            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperGrainB2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrainB2)'/%3E%3C/svg%3E")`,
-                                            backgroundRepeat: "repeat",
-                                        }}
-                                        aria-hidden="true"
-                                    />
-
-                                    {/* Organic Paper Wrinkles & Soft Folds */}
-                                    <div 
-                                        className="absolute inset-0 pointer-events-none z-0 opacity-60"
-                                        style={{
-                                            background: "linear-gradient(125deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 24%, rgba(0,0,0,0.02) 28%, rgba(255,255,255,0.3) 34%, rgba(255,255,255,0) 48%, rgba(0,0,0,0.025) 58%, rgba(255,255,255,0.35) 66%, rgba(255,255,255,0) 85%, rgba(0,0,0,0.02) 100%)",
-                                        }}
-                                        aria-hidden="true" 
-                                    />
-
-
-
-                                    {/* Playful Doodled Ray Burst in Top Right */}
-                                    <svg 
-                                        className="absolute top-3.5 right-4 w-4 h-4 text-[#b45309] pointer-events-none opacity-60 z-10" 
-                                        viewBox="0 0 16 16" 
-                                        fill="none" 
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M3 3 L5.5 5.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                        <path d="M8 1 L8 4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                        <path d="M13 3 L10.5 5.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                    </svg>
-
-                                    {/* 3D Corner Dog-Ear Roll */}
-                                    <RealisticCornerCurl undersideColor="#F7DF7C" />
-
-                                    <div className="relative z-10">
-                                        <div className="flex items-center justify-between mb-4">
-                                            <span className="text-xs font-mono font-bold tracking-widest text-[#b45309] uppercase">
-                                                PRINCIPLE 02
-                                            </span>
-                                            <FiFeather className="text-[#b45309]" size={18} />
-                                        </div>
-                                        <h3 className="text-lg sm:text-xl font-bold text-[#000c24] mb-2 font-sans">
-                                            Keep things simple
-                                        </h3>
-                                        <p className="text-sm sm:text-base text-[#000c24]/80 leading-relaxed font-sans">
-                                            Technology should make life easier, not more complicated.
-                                        </p>
-                                    </div>
-                                    <div className="relative z-10 mt-5 pt-3.5 border-t border-[#F8E285]/90 flex items-center justify-between">
-                                        <span className={`${caveat.className} text-base text-[#0057fe] font-bold`}>
-                                            * Clarity over complexity
-                                        </span>
-                                    </div>
-                                </div>
-                            </motion.div>
-
-                            {/* Principle 03: Be honest and clear (Pastel Soft Peach / Warm Coral) */}
-                            <motion.div
-                                {...fadeInProps(0.3)}
-                                className="group relative w-full h-full transform -rotate-[0.6deg] hover:rotate-0 hover:-translate-y-1.5 transition-all duration-300 ease-out origin-top select-none"
-                            >
-                                {/* Hanging Paper Drop Shadow */}
-                                <div 
-                                    className="absolute inset-x-2 -bottom-2 h-8 bg-[#07142f]/[0.08] blur-[8px] rounded-[50%] pointer-events-none group-hover:bg-[#07142f]/[0.14] group-hover:blur-[12px] group-hover:-bottom-3 transition-all duration-300"
-                                    aria-hidden="true"
-                                />
-
-                                {/* Realistic Kraft Masking Tape */}
-                                <TopMaskingTape angle={-0.5} />
-
-                                {/* Sticky Note Sheet (Pastel Soft Peach) */}
-                                <div
-                                    className="relative flex flex-col justify-between w-full h-full min-h-[250px] bg-gradient-to-br from-[#FFF2EB] via-[#FEDDCB] to-[#FECBBA] border border-[#F9BAA5] rounded-[2px] p-6 sm:p-7 shadow-[0_2px_6px_rgba(7,20,47,0.04),0_8px_18px_-3px_rgba(7,20,47,0.07)] group-hover:shadow-[0_4px_12px_rgba(7,20,47,0.06),0_18px_30px_-5px_rgba(7,20,47,0.12)] transition-shadow duration-300 overflow-hidden"
-                                    style={{
-                                        clipPath: "polygon(0% 0%, 100% 0%, 100% calc(100% - 38px), calc(100% - 38px) 100%, 0% 100%)",
-                                    }}
-                                >
-                                    {/* Paper Grain Texture */}
-                                    <div 
-                                        className="absolute inset-0 pointer-events-none opacity-[0.06] mix-blend-multiply z-0"
-                                        style={{
-                                            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperGrainB3'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrainB3)'/%3E%3C/svg%3E")`,
-                                            backgroundRepeat: "repeat",
-                                        }}
-                                        aria-hidden="true"
-                                    />
-
-                                    {/* Organic Paper Wrinkles & Soft Folds */}
-                                    <div 
-                                        className="absolute inset-0 pointer-events-none z-0 opacity-60"
-                                        style={{
-                                            background: "linear-gradient(125deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 24%, rgba(0,0,0,0.02) 28%, rgba(255,255,255,0.3) 34%, rgba(255,255,255,0.48) 48%, rgba(0,0,0,0.025) 58%, rgba(255,255,255,0.35) 66%, rgba(255,255,255,0) 85%, rgba(0,0,0,0.02) 100%)",
-                                        }}
-                                        aria-hidden="true" 
-                                    />
-
-                                    {/* Playful Doodled Ray Burst in Top Right */}
-                                    <svg 
-                                        className="absolute top-3.5 right-4 w-4 h-4 text-[#ea580c] pointer-events-none opacity-60 z-10" 
-                                        viewBox="0 0 16 16" 
-                                        fill="none" 
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M3 3 L5.5 5.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                        <path d="M8 1 L8 4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                        <path d="M13 3 L10.5 5.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                    </svg>
-
-                                    {/* 3D Corner Dog-Ear Roll */}
-                                    <RealisticCornerCurl undersideColor="#F7B59E" />
-
-                                    <div className="relative z-10">
-                                        <div className="flex items-center justify-between mb-4">
-                                            <span className="text-xs font-mono font-bold tracking-widest text-[#ea580c] uppercase">
-                                                PRINCIPLE 03
-                                            </span>
-                                            <FiCheckCircle className="text-[#ea580c]" size={18} />
-                                        </div>
-                                        <h3 className="text-lg sm:text-xl font-bold text-[#000c24] mb-2 font-sans">
-                                            Be honest and clear
-                                        </h3>
-                                        <p className="text-sm sm:text-base text-[#000c24]/80 leading-relaxed font-sans">
-                                            Clear communication and realistic expectations matter.
-                                        </p>
-                                    </div>
-                                    <div className="relative z-10 mt-5 pt-3.5 border-t border-[#F9BAA5]/90 flex items-center justify-between">
-                                        <span className={`${caveat.className} text-base text-[#0057fe] font-bold`}>
-                                            * Realistic commitments
-                                        </span>
-                                    </div>
-                                </div>
-                            </motion.div>
-
-                            {/* Principle 04: Build with purpose (Pastel Light Lavender) */}
-                            <motion.div
-                                {...fadeInProps(0.4)}
-                                className="group relative w-full h-full transform rotate-[0.7deg] hover:rotate-0 hover:-translate-y-1.5 transition-all duration-300 ease-out origin-top select-none md:col-span-1 lg:col-span-1"
-                            >
-                                {/* Hanging Paper Drop Shadow */}
-                                <div 
-                                    className="absolute inset-x-2 -bottom-2 h-8 bg-[#07142f]/[0.08] blur-[8px] rounded-[50%] pointer-events-none group-hover:bg-[#07142f]/[0.14] group-hover:blur-[12px] group-hover:-bottom-3 transition-all duration-300"
-                                    aria-hidden="true"
-                                />
-
-                                {/* Realistic Kraft Masking Tape */}
-                                <TopMaskingTape angle={0.7} />
-
-                                {/* Sticky Note Sheet (Pastel Light Lavender) */}
-                                <div
-                                    className="relative flex flex-col justify-between w-full h-full min-h-[250px] bg-gradient-to-br from-[#F7F1FE] via-[#EDE0FC] to-[#DFCEFB] border border-[#D2B6F8] rounded-[2px] p-6 sm:p-7 shadow-[0_2px_6px_rgba(7,20,47,0.04),0_8px_18px_-3px_rgba(7,20,47,0.07)] group-hover:shadow-[0_4px_12px_rgba(7,20,47,0.06),0_18px_30px_-5px_rgba(7,20,47,0.12)] transition-shadow duration-300 overflow-hidden"
-                                    style={{
-                                        clipPath: "polygon(0% 0%, 100% 0%, 100% calc(100% - 38px), calc(100% - 38px) 100%, 0% 100%)",
-                                    }}
-                                >
-                                    {/* Paper Grain Texture */}
-                                    <div 
-                                        className="absolute inset-0 pointer-events-none opacity-[0.06] mix-blend-multiply z-0"
-                                        style={{
-                                            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperGrainB4'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrainB4)'/%3E%3C/svg%3E")`,
-                                            backgroundRepeat: "repeat",
-                                        }}
-                                        aria-hidden="true"
-                                    />
-
-                                    {/* Organic Paper Wrinkles & Soft Folds */}
-                                    <div 
-                                        className="absolute inset-0 pointer-events-none z-0 opacity-60"
-                                        style={{
-                                            background: "linear-gradient(125deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 24%, rgba(0,0,0,0.02) 28%, rgba(255,255,255,0.3) 34%, rgba(255,255,255,0.48) 48%, rgba(0,0,0,0.025) 58%, rgba(255,255,255,0.35) 66%, rgba(255,255,255,0) 85%, rgba(0,0,0,0.02) 100%)",
-                                        }}
-                                        aria-hidden="true" 
-                                    />
-
-                                    {/* Playful Doodled Ray Burst in Top Right */}
-                                    <svg 
-                                        className="absolute top-3.5 right-4 w-4 h-4 text-[#7c3aed] pointer-events-none opacity-60 z-10" 
-                                        viewBox="0 0 16 16" 
-                                        fill="none" 
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M3 3 L5.5 5.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                        <path d="M8 1 L8 4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                        <path d="M13 3 L10.5 5.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                    </svg>
-
-                                    {/* 3D Corner Dog-Ear Roll */}
-                                    <RealisticCornerCurl undersideColor="#CBACF6" />
-
-                                    <div className="relative z-10">
-                                        <div className="flex items-center justify-between mb-4">
-                                            <span className="text-xs font-mono font-bold tracking-widest text-[#7c3aed] uppercase">
-                                                PRINCIPLE 04
-                                            </span>
-                                            <FiTool className="text-[#7c3aed]" size={18} />
-                                        </div>
-                                        <h3 className="text-lg sm:text-xl font-bold text-[#000c24] mb-2 font-sans">
-                                            Build with purpose
-                                        </h3>
-                                        <p className="text-sm sm:text-base text-[#000c24]/80 leading-relaxed font-sans">
-                                            Focus on solutions that address real business needs.
-                                        </p>
-                                    </div>
-                                    <div className="relative z-10 mt-5 pt-3.5 border-t border-[#D2B6F8]/90 flex items-center justify-between">
-                                        <span className={`${caveat.className} text-base text-[#0057fe] font-bold`}>
-                                            * Tangible business outcomes
-                                        </span>
-                                    </div>
-                                </div>
-                            </motion.div>
-
-                            {/* Principle 05: Keep improving (Pastel Pale Mint / Fresh Green) */}
-                            <motion.div
-                                {...fadeInProps(0.5)}
-                                className="group relative w-full h-full transform -rotate-[0.8deg] hover:rotate-0 hover:-translate-y-1.5 transition-all duration-300 ease-out origin-top select-none md:col-span-2 lg:col-span-2"
-                            >
-                                {/* Hanging Paper Drop Shadow */}
-                                <div 
-                                    className="absolute inset-x-2 -bottom-2 h-8 bg-[#07142f]/[0.08] blur-[8px] rounded-[50%] pointer-events-none group-hover:bg-[#07142f]/[0.14] group-hover:blur-[12px] group-hover:-bottom-3 transition-all duration-300"
-                                    aria-hidden="true"
-                                />
-
-                                {/* Realistic Kraft Masking Tape */}
-                                <TopMaskingTape angle={-0.4} />
-
-                                {/* Sticky Note Sheet (Pastel Pale Mint / Fresh Green) */}
-                                <div
-                                    className="relative flex flex-col justify-between w-full h-full min-h-[250px] bg-gradient-to-br from-[#EDFAF2] via-[#DBF4E2] to-[#C4EED1] border border-[#B2E2C4] rounded-[2px] p-6 sm:p-7 shadow-[0_2px_6px_rgba(7,20,47,0.04),0_8px_18px_-3px_rgba(7,20,47,0.07)] group-hover:shadow-[0_4px_12px_rgba(7,20,47,0.06),0_18px_30px_-5px_rgba(7,20,47,0.12)] transition-shadow duration-300 overflow-hidden"
-                                    style={{
-                                        clipPath: "polygon(0% 0%, 100% 0%, 100% calc(100% - 38px), calc(100% - 38px) 100%, 0% 100%)",
-                                    }}
-                                >
-                                    {/* Paper Grain Texture */}
-                                    <div 
-                                        className="absolute inset-0 pointer-events-none opacity-[0.06] mix-blend-multiply z-0"
-                                        style={{
-                                            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperGrainB5'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrainB5)'/%3E%3C/svg%3E")`,
-                                            backgroundRepeat: "repeat",
-                                        }}
-                                        aria-hidden="true"
-                                    />
-
-                                    {/* Organic Paper Wrinkles & Soft Folds */}
-                                    <div 
-                                        className="absolute inset-0 pointer-events-none z-0 opacity-60"
-                                        style={{
-                                            background: "linear-gradient(125deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 24%, rgba(0,0,0,0.02) 28%, rgba(255,255,255,0.3) 34%, rgba(255,255,255,0.48) 48%, rgba(0,0,0,0.025) 58%, rgba(255,255,255,0.35) 66%, rgba(255,255,255,0) 85%, rgba(0,0,0,0.02) 100%)",
-                                        }}
-                                        aria-hidden="true" 
-                                    />
-
-                                    {/* Playful Doodled Ray Burst in Top Right */}
-                                    <svg 
-                                        className="absolute top-3.5 right-4 w-4 h-4 text-[#059669] pointer-events-none opacity-60 z-10" 
-                                        viewBox="0 0 16 16" 
-                                        fill="none" 
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M3 3 L5.5 5.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                        <path d="M8 1 L8 4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                        <path d="M13 3 L10.5 5.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                                    </svg>
-
-                                    {/* 3D Corner Dog-Ear Roll */}
-                                    <RealisticCornerCurl undersideColor="#A7DDC0" />
-
-                                    <div className="relative z-10">
-                                        <div className="flex items-center justify-between mb-4">
-                                            <span className="text-xs font-mono font-bold tracking-widest text-[#059669] uppercase">
-                                                PRINCIPLE 05 · LONG-TERM HORIZON
-                                            </span>
-                                            <FiTrendingUp className="text-[#059669]" size={18} />
-                                        </div>
-                                        <h3 className="text-lg sm:text-xl font-bold text-[#000c24] mb-2 font-sans">
-                                            Keep improving
-                                        </h3>
-                                        <p className="text-sm sm:text-base text-[#000c24]/80 leading-relaxed max-w-2xl font-sans">
-                                            Look for better ways to make the work more useful over time.
-                                        </p>
-                                    </div>
-                                    <div className="relative z-10 mt-5 pt-3.5 border-t border-[#B2E2C4]/90 flex items-center justify-between">
-                                        <span className={`${caveat.className} text-base text-[#0057fe] font-bold`}>
-                                            * Practical compounding value
-                                        </span>
-                                        <span className="text-[10px] font-mono tracking-widest text-[#059669]/70 font-bold uppercase">
-                                            MANIFESTO
-                                        </span>
-                                    </div>
-                                </div>
-                            </motion.div>
-
-                        </div>
-                    </div>
+                    </ScrollRevealSection>
 
                     {/* ========================================================
-                        FINAL SECTION — A NOTE TO THE READER
-                        (Studio Letter & Call to Action)
+                        FINAL SECTION — CTA BANNER
+                        (Single-Colour Hero-Matched Editorial Banner)
                     ======================================================== */}
-                    <div className="w-full">
-                        <motion.div
-                            {...fadeInProps(0.2)}
-                            className="relative max-w-3xl mx-auto bg-slate-50/80 border border-slate-200/90 rounded-2xl p-8 sm:p-12 md:p-14 text-center shadow-[0_16px_36px_rgba(7,20,47,0.06)]"
-                        >
-                            {/* Top Center Masking Tape */}
-                            <ScrapbookTape className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-36 sm:w-48 h-6 sm:h-7" />
-
-                            <ChapterEyebrow label="A NOTE TO THE READER" />
-
-                            {/* Handwritten Main Heading */}
-                            <h2 className={`${caveat.className} text-4xl sm:text-5xl md:text-6xl font-bold text-[#075BFA] mt-6 mb-4 leading-tight`}>
-                                Every good idea starts somewhere.
-                            </h2>
-
-                            {/* Supporting Text */}
-                            <div className="text-slate-700 text-base sm:text-lg md:text-xl leading-relaxed max-w-xl mx-auto mb-8 font-sans space-y-2">
-                                <p>
-                                    Maybe you have a new idea, a business challenge or something you want to improve.
-                                </p>
-                                <p>
-                                    Whatever the starting point, let&apos;s talk about what you need and explore the right way forward.
-                                </p>
+                    <ScrollRevealSection direction="right">
+                        <div className="relative w-full rounded-[28px] sm:rounded-[32px] bg-[#075BFA] px-7 py-10 sm:px-12 sm:py-14 lg:px-14 lg:py-16 overflow-hidden shadow-[0_24px_60px_rgba(7,91,250,0.22)]">
+                            {/* Subtle single-hue depth glow */}
+                            <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute -top-28 -right-20 w-[380px] h-[380px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0)_70%)]"
+                            />
+                            {/* Subtle architectural watermark */}
+                            <div
+                                aria-hidden="true"
+                                className="pointer-events-none select-none absolute -bottom-2 right-6 sm:right-10"
+                            >
+                                <span className="block text-[88px] sm:text-[130px] lg:text-[150px] leading-[0.85] font-extrabold tracking-[-0.04em] text-white/[0.08]">
+                                    nisschay
+                                </span>
                             </div>
 
-                            {/* Call to Action Buttons */}
-                            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-                                <Link
-                                    href="/contact"
-                                    className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#075BFA] hover:bg-[#0047d6] text-white text-sm font-bold font-sans rounded-full transition-all duration-200 shadow-sm hover:shadow-md active:scale-95"
-                                >
-                                    <span>Start a Project</span>
-                                    <FiArrowRight size={15} />
-                                </Link>
-                                {showLearnMore && (
-                                    <Link
-                                        href="/services"
-                                        className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center px-8 py-3.5 bg-white text-[#07142F] hover:text-black text-sm font-semibold font-sans rounded-full border border-slate-200 hover:bg-slate-50 transition-all duration-200 active:scale-95"
-                                    >
-                                        Explore Our Services
-                                    </Link>
-                                )}
-                            </div>
-
-                            {/* Closing Signature Block */}
-                            <div className="mt-10 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-                                <div className="text-center sm:text-left">
-                                    <span className="text-[10px] font-mono tracking-widest text-slate-500 uppercase block">
-                                        STUDIO DISPATCH
-                                    </span>
-                                    <span className={`${caveat.className} text-2xl sm:text-3xl text-[#07142F] font-bold block mt-0.5`}>
-                                        Nisschay — A decision to build better.
+                            <div className="relative z-10 max-w-3xl">
+                                <div className="inline-flex items-center gap-3 mb-5 sm:mb-6">
+                                    <span className="w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_0_4px_rgba(255,255,255,0.2)]" />
+                                    <span className="h-px w-8 bg-white/45" />
+                                    <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] uppercase text-white/95">
+                                        START YOUR PROJECT
                                     </span>
                                 </div>
-                                <AtelierStamp className="scale-90" />
+
+                                <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold font-sans tracking-[-0.03em] leading-[1.08] text-white mb-5 text-balance">
+                                    Let&apos;s build your next website, web app, or AI tool.
+                                </h2>
+
+                                <p className="text-base sm:text-lg leading-relaxed text-white/90 max-w-2xl mb-8">
+                                    Tell us what your business needs, and we will build fast, reliable software to help you grow.
+                                </p>
+
+                                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                                    <Link
+                                        href="/contact"
+                                        className="min-h-[46px] inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-white hover:bg-blue-50 text-[#075BFA] text-sm font-bold font-sans rounded-full transition-all duration-200 shadow-sm hover:shadow-md active:scale-95"
+                                    >
+                                        <span>Start a Project</span>
+                                        <FiArrowRight size={15} />
+                                    </Link>
+                                    {showLearnMore && (
+                                        <Link
+                                            href="/services"
+                                            className="min-h-[46px] inline-flex items-center justify-center px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white text-sm font-semibold font-sans rounded-full border border-white/35 transition-all duration-200 active:scale-95"
+                                        >
+                                            Explore Our Services
+                                        </Link>
+                                    )}
+                                </div>
                             </div>
-                        </motion.div>
-                    </div>
+                        </div>
+                    </ScrollRevealSection>
 
                 </div>
 

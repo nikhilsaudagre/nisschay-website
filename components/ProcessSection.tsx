@@ -62,7 +62,7 @@ const calendarPages: CalendarPage[] = [
  */
 function RefinedTwinWireBinding() {
     return (
-        <div className="relative w-full bg-[#FAF8F5]/80 pt-2.5 pb-2 select-none overflow-hidden border-b border-slate-100">
+        <div className="relative w-full bg-white pt-2.5 pb-2 select-none overflow-hidden border-b border-slate-100">
             {/* 6 Refined Twin-Wire Silver Spiral Rings */}
             <div
                 className="w-full flex items-center justify-between px-7 sm:px-11 relative z-10"
@@ -182,7 +182,7 @@ function CalendarPageContent({
     total: number;
 }) {
     return (
-        <div className="w-full h-full bg-[#FAF8F5] rounded-3xl border border-slate-200/90 shadow-[inset_0_1px_1px_0_rgba(255,255,255,1),inset_1px_0_0_0_rgba(255,255,255,0.9),inset_0_-1px_0_0_rgba(226,232,240,0.5),0_2px_6px_rgba(0,14,40,0.03),0_16px_40px_rgba(0,14,40,0.06)] flex flex-col justify-between overflow-hidden relative">
+        <div className="w-full h-full bg-white rounded-3xl border border-slate-200/90 shadow-[inset_0_1px_1px_0_rgba(255,255,255,1),inset_1px_0_0_0_rgba(255,255,255,0.9),inset_0_-1px_0_0_rgba(226,232,240,0.5),0_2px_6px_rgba(0,14,40,0.03),0_16px_40px_rgba(0,14,40,0.06)] flex flex-col justify-between overflow-hidden relative">
             {/* Realistic Tactile Paper Fiber Texture */}
             <PaperTextureOverlay />
 
@@ -196,10 +196,10 @@ function CalendarPageContent({
             />
 
             {/* Calendar Stage Header Bar */}
-            <div className="pt-3 pb-4 px-6 sm:px-9 flex items-center justify-between border-b border-slate-100/90 bg-[#FAF8F5]/90 backdrop-blur-[1px] relative z-20">
+            <div className="pt-3 pb-4 px-6 sm:px-9 flex items-center justify-between border-b border-slate-100 bg-gradient-to-b from-[#EFF6FF]/60 to-white relative z-20">
                 <div className="flex items-center gap-3">
                     {/* Compact Date/Stage Stamp */}
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-b from-[#0057fe] to-[#003db3] text-white flex flex-col items-center justify-center shadow-xs border border-blue-400/30 shrink-0 select-none">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-b from-[#075BFA] to-[#0044CC] text-white flex flex-col items-center justify-center shadow-xs border border-blue-400/30 shrink-0 select-none">
                         <span className="text-[7px] font-mono font-bold tracking-widest text-blue-100 uppercase leading-none">
                             STAGE
                         </span>
@@ -220,7 +220,7 @@ function CalendarPageContent({
 
                 {/* Understated Stage Progress Indicator */}
                 <div className="flex items-center gap-1.5 font-mono text-xs font-semibold text-slate-400 select-none">
-                    <span className="text-[#0057fe] font-bold">{page.pageNumber}</span>
+                    <span className="text-[#075BFA] font-bold">{page.pageNumber}</span>
                     <span>/</span>
                     <span>{String(total).padStart(2, "0")}</span>
                 </div>
@@ -228,18 +228,10 @@ function CalendarPageContent({
 
             {/* Editorial Body */}
             <div className="p-7 sm:p-9 lg:p-10 flex-1 flex flex-col justify-between relative z-20">
-                {/* Subtle debossed watermark stage number in the background */}
-                <div
-                    className="absolute right-6 top-8 text-slate-900/[0.035] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] font-display font-black text-8xl sm:text-9xl select-none pointer-events-none -z-0"
-                    aria-hidden="true"
-                >
-                    {page.pageNumber}
-                </div>
-
                 <div className="relative z-10">
                     {/* Calendar Micro Tag */}
                     <div className="flex items-center gap-2 text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-3">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#0057fe]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#075BFA]" />
                         <span>NISSCHAY DELIVERY CALENDAR</span>
                     </div>
 
@@ -423,7 +415,10 @@ export default function ProcessSection() {
     };
 
     return (
-        <section className="relative w-full bg-transparent" id="process">
+        <section
+            className="relative w-full bg-gradient-to-b from-[#F8FAFC] via-[#E8F1FF] to-[#F8FAFC]"
+            id="process"
+        >
             {/* ============================================================
                 DESKTOP VIEW: Desk Calendar 3D Page-Roll Two-Column Interaction
             ============================================================ */}
@@ -438,46 +433,30 @@ export default function ProcessSection() {
                             {/* Left Sticky Header Panel */}
                             <div className="col-span-12 lg:col-span-5 flex flex-col items-start text-left">
                                 {/* Eyebrow: OUR PROCESS */}
-                                <div className="inline-flex items-center gap-2 mb-4">
-                                    <span className="relative flex h-2 w-2">
-                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0057fe] opacity-75" />
-                                        <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0057fe]" />
-                                    </span>
-                                    <span className="w-5 h-[2px] bg-[#0057fe]" aria-hidden="true" />
-                                    <span className="text-xs font-mono font-bold tracking-[0.22em] text-[#0057fe] uppercase">
+                                <div className="inline-flex items-center gap-3 mb-5">
+                                    <span
+                                        className="w-2.5 h-2.5 rounded-full bg-[#075BFA] shadow-[0_0_0_4px_rgba(7,91,250,0.14)]"
+                                        aria-hidden="true"
+                                    />
+                                    <span className="h-px w-8 bg-[#075BFA]/40" aria-hidden="true" />
+                                    <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-[#075BFA] uppercase">
                                         OUR PROCESS
                                     </span>
                                 </div>
 
-                                {/* Headline with Subtle Handwritten Underline Swoop */}
-                                <h2 className="text-3xl sm:text-4xl md:text-[38px] lg:text-[40px] font-extrabold text-[#000c24] tracking-tight leading-[1.18] font-display">
+                                {/* Headline */}
+                                <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold font-sans text-[#0047E8] tracking-[-0.03em] leading-[1.1]">
                                     From Idea to Launch, We Build Your Digital Solution{" "}
-                                    <span className="relative inline-block text-[#0057fe]">
-                                        Step by Step.
-                                        <svg
-                                            className="absolute -bottom-1 sm:-bottom-1.5 left-0 w-full h-[6px] text-[#93c5fd] pointer-events-none"
-                                            viewBox="0 0 200 8"
-                                            fill="none"
-                                            preserveAspectRatio="none"
-                                            aria-hidden="true"
-                                        >
-                                            <path
-                                                d="M 2 5.5 C 50 1.5, 150 1.5, 198 6.5"
-                                                stroke="currentColor"
-                                                strokeWidth="3.2"
-                                                strokeLinecap="round"
-                                            />
-                                        </svg>
-                                    </span>
+                                    <span>Step by Step.</span>
                                 </h2>
 
                                 {/* Supporting Text */}
-                                <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal mt-5 max-w-md">
+                                <p className="border-l-2 border-[#075BFA] pl-4.5 text-slate-600 text-sm sm:text-base leading-relaxed font-normal mt-5 max-w-md">
                                     At Nisschay, we follow a clear development process to turn your ideas into practical digital solutions. From website development and custom software to AI-powered automation, we work closely with you at every stage, from planning and development to launch and ongoing improvements.
                                 </p>
 
                                 {/* Understated Interactive Progress Tracker */}
-                                <div className="mt-6 w-full max-w-xs p-4 rounded-2xl bg-[#FAF8F5] border border-[#EAE4DC] shadow-[0_2px_12px_rgba(7,20,47,0.03)]">
+                                <div className="mt-6 w-full max-w-xs p-4 rounded-2xl bg-white border border-blue-100 shadow-[0_8px_28px_rgba(7,20,47,0.05)]">
                                     <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-400 font-bold px-1 mb-2.5">
                                         DELIVERY STAGES
                                     </div>
@@ -549,34 +528,34 @@ export default function ProcessSection() {
                             {/* Right Column: Desk Calendar Stage Viewport with Easel Stand */}
                             <div className="col-span-12 lg:col-span-7 flex flex-col items-center justify-center">
                                 {/* Calendar Desktop Stage Backing Easel / Frame */}
-                                <div className="relative w-full max-w-lg h-[475px]">
+                                <div className="relative w-full max-w-lg h-[475px] drop-shadow-[0_28px_42px_rgba(7,20,47,0.14)]">
                                     {/* Architectural desk easel base / shadow plate */}
                                     <div
-                                        className="absolute -bottom-3 inset-x-8 h-3 bg-gradient-to-b from-slate-400/20 via-slate-300/10 to-transparent blur-sm -z-40 pointer-events-none"
+                                        className="absolute -bottom-3 inset-x-8 h-3 bg-gradient-to-b from-slate-500/25 via-slate-400/10 to-transparent blur-sm -z-40 pointer-events-none"
                                         aria-hidden="true"
                                     />
 
                                     {/* Deep Navy Architectural Easel Backboard Frame */}
                                     <div
-                                        className="absolute -inset-1.5 bg-gradient-to-b from-[#000f2e] via-[#001744] to-[#000b20] rounded-[28px] border border-blue-900/30 -z-40 shadow-lg"
+                                        className="absolute -inset-1.5 bg-gradient-to-b from-[#07142F] via-[#0B1E45] to-[#050E22] rounded-[28px] border border-blue-900/30 -z-40 shadow-lg"
                                         aria-hidden="true"
                                     />
 
                                     {/* Layer 2 (deepest backing sheet): tactile paper caliper & tilt */}
                                     <div
-                                        className="absolute inset-0 translate-y-2.5 translate-x-1.5 rotate-[0.7deg] bg-[#F2EDE5] rounded-3xl border border-slate-200/80 -z-30 shadow-[0_1px_3px_rgba(0,12,36,0.04)]"
+                                        className="absolute inset-0 translate-y-2.5 translate-x-1.5 rotate-[0.7deg] bg-[#F1F5F9] rounded-3xl border border-slate-200/80 -z-30 shadow-[0_1px_3px_rgba(0,12,36,0.04)]"
                                         aria-hidden="true"
                                     />
 
                                     {/* Layer 1 (middle underlay sheet): subtle counter tilt & caliper */}
                                     <div
-                                        className="absolute inset-0 translate-y-1.5 -translate-x-1 rotate-[-0.4deg] bg-[#F7F3EB] rounded-3xl border border-slate-200/80 -z-20 shadow-[0_1px_3px_rgba(0,12,36,0.03)]"
+                                        className="absolute inset-0 translate-y-1.5 -translate-x-1 rotate-[-0.4deg] bg-[#F8FAFC] rounded-3xl border border-slate-200/80 -z-20 shadow-[0_1px_3px_rgba(0,12,36,0.03)]"
                                         aria-hidden="true"
                                     />
 
                                     {/* Front paper pad underlay */}
                                     <div
-                                        className="absolute inset-0 translate-y-0.5 bg-[#FAF8F5] rounded-3xl border border-slate-200 -z-10 shadow-2xs"
+                                        className="absolute inset-0 translate-y-0.5 bg-white rounded-3xl border border-slate-200 -z-10 shadow-2xs"
                                         aria-hidden="true"
                                     />
 
@@ -616,39 +595,23 @@ export default function ProcessSection() {
                 <div className="max-w-xl mx-auto space-y-8">
                     {/* Header Panel */}
                     <div className="flex flex-col items-start text-left">
-                        <div className="inline-flex items-center gap-2 mb-3">
-                            <span className="relative flex h-2 w-2">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0057fe] opacity-75" />
-                                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0057fe]" />
-                            </span>
-                            <span className="w-5 h-[2px] bg-[#0057fe]" aria-hidden="true" />
-                            <span className="text-xs font-mono font-bold tracking-[0.22em] text-[#0057fe] uppercase">
+                        <div className="inline-flex items-center gap-3 mb-4">
+                            <span
+                                className="w-2.5 h-2.5 rounded-full bg-[#075BFA] shadow-[0_0_0_4px_rgba(7,91,250,0.14)]"
+                                aria-hidden="true"
+                            />
+                            <span className="h-px w-8 bg-[#075BFA]/40" aria-hidden="true" />
+                            <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-[#075BFA] uppercase">
                                 OUR PROCESS
                             </span>
                         </div>
 
-                        <h2 className="text-3xl sm:text-4xl font-extrabold text-[#000c24] tracking-tight leading-[1.16] font-display mb-4">
+                        <h2 className="text-3xl sm:text-4xl font-bold font-sans text-[#0047E8] tracking-[-0.03em] leading-[1.1] mb-4">
                             From Idea to Launch, We Build Your Digital Solution{" "}
-                            <span className="relative inline-block text-[#0057fe]">
-                                Step by Step.
-                                <svg
-                                    className="absolute -bottom-1 left-0 w-full h-[5px] text-[#93c5fd] pointer-events-none"
-                                    viewBox="0 0 200 8"
-                                    fill="none"
-                                    preserveAspectRatio="none"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        d="M 2 5.5 C 50 1.5, 150 1.5, 198 6.5"
-                                        stroke="currentColor"
-                                        strokeWidth="3.2"
-                                        strokeLinecap="round"
-                                    />
-                                </svg>
-                            </span>
+                            <span>Step by Step.</span>
                         </h2>
 
-                        <p className="text-slate-600 text-base leading-relaxed font-normal">
+                        <p className="border-l-2 border-[#075BFA] pl-4 text-slate-600 text-base leading-relaxed font-normal">
                             At Nisschay, we follow a clear development process to turn your ideas into practical digital solutions. From website development and custom software to AI-powered automation, we work closely with you at every stage, from planning and development to launch and ongoing improvements.
                         </p>
                     </div>

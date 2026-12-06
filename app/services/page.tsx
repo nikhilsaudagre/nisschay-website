@@ -1,7 +1,6 @@
 import ITServicesSection from "@/components/ITServicesSection";
 import WhatWeCanBuildSection from "@/components/WhatWeCanBuildSection";
 import ServiceDetailsSection from "@/components/ServiceDetailsSection";
-import TechStackSection from "@/components/TechStackSection";
 import ServicesFAQSection from "@/components/ServicesFAQSection";
 
 export const metadata = {
@@ -15,7 +14,6 @@ export default function ServicesPage() {
             <ITServicesSection />
             <WhatWeCanBuildSection />
             <ServiceDetailsSection />
-            <TechStackSection />
             <ServicesFAQSection />
         </main>
     );

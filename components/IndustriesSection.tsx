@@ -1,13 +1,11 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
 // =========================================================================
-// INDUSTRIES DATA (EXACTLY 5 INDUSTRIES)
-// Styled in Nisschay's Warm Off-White / Pastel Brand Palette
+// INDUSTRIES DATA (EXACT ORIGINAL CONTENT PRESERVED)
 // =========================================================================
 export interface IndustryItem {
     id: string;
@@ -18,12 +16,6 @@ export interface IndustryItem {
     href: string;
     image: string;
     imageAlt: string;
-    cardGradient: string;
-    cardBorder: string;
-    badgeBg: string;
-    badgeText: string;
-    accentColor: string;
-    shadowGlow: string;
 }
 
 export const INDUSTRIES_DATA: IndustryItem[] = [
@@ -38,12 +30,6 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
         image: "/images/industries/healthcare_light.webp",
         imageAlt:
             "Modern 3D healthcare clinic building with glowing medical cross and stethoscope",
-        cardGradient: "from-[#F3F8FE] via-[#FFFFFF] to-[#F7FAFD]",
-        cardBorder: "border-[#D6EAFE]",
-        badgeBg: "bg-[#EBF5FE]",
-        badgeText: "text-[#075BFA]",
-        accentColor: "#075BFA",
-        shadowGlow: "hover:shadow-[0_16px_36px_rgba(7,91,250,0.12)]",
     },
     {
         id: "education",
@@ -56,12 +42,6 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
         image: "/images/industries/education_light.webp",
         imageAlt:
             "3D graduation cap resting on books next to a glowing e-learning laptop screen",
-        cardGradient: "from-[#FFFDF2] via-[#FFFFFF] to-[#FFFDE8]",
-        cardBorder: "border-[#FEEA9A]",
-        badgeBg: "bg-[#FEF9C3]",
-        badgeText: "text-[#a16207]",
-        accentColor: "#a16207",
-        shadowGlow: "hover:shadow-[0_16px_36px_rgba(234,179,8,0.14)]",
     },
     {
         id: "retail",
@@ -74,12 +54,6 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
         image: "/images/industries/retail_light.webp",
         imageAlt:
             "3D wire shopping cart with packages, shopping bag, and online retail elements",
-        cardGradient: "from-[#FFF6F2] via-[#FFFFFF] to-[#FFF1EB]",
-        cardBorder: "border-[#FEDDCB]",
-        badgeBg: "bg-[#FFEDD5]",
-        badgeText: "text-[#c2410c]",
-        accentColor: "#c2410c",
-        shadowGlow: "hover:shadow-[0_16px_36px_rgba(249,115,22,0.12)]",
     },
     {
         id: "startups",
@@ -92,12 +66,6 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
         image: "/images/industries/startups_light.webp",
         imageAlt:
             "3D space rocket launching into the sky with cloud exhaust plumes",
-        cardGradient: "from-[#F8F5FE] via-[#FFFFFF] to-[#F3EFFF]",
-        cardBorder: "border-[#DFCEFB]",
-        badgeBg: "bg-[#EDE9FE]",
-        badgeText: "text-[#7c3aed]",
-        accentColor: "#7c3aed",
-        shadowGlow: "hover:shadow-[0_16px_36px_rgba(124,58,237,0.12)]",
     },
     {
         id: "professional-services",
@@ -110,365 +78,142 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
         image: "/images/industries/professional_services_light.webp",
         imageAlt:
             "3D executive briefcase, digital dashboard tablet with analytics and bar chart",
-        cardGradient: "from-[#F1FAF5] via-[#FFFFFF] to-[#E9F8EE]",
-        cardBorder: "border-[#C4EED1]",
-        badgeBg: "bg-[#CCFBF1]",
-        badgeText: "text-[#0f766e]",
-        accentColor: "#0f766e",
-        shadowGlow: "hover:shadow-[0_16px_36px_rgba(13,148,136,0.12)]",
     },
 ];
 
-const AUTOPLAY_INTERVAL = 4500; // 4.5 seconds
-
-export default function IndustriesSection() {
-    // 3x duplicated array for infinite seamless looping
-    const displayCards = [
-        ...INDUSTRIES_DATA,
-        ...INDUSTRIES_DATA,
-        ...INDUSTRIES_DATA,
-    ];
-    const initialIndex = INDUSTRIES_DATA.length; // Start at middle set (index 5)
-
-    const [trackIndex, setTrackIndex] = useState(initialIndex);
-    const [isTransitioning, setIsTransitioning] = useState(true);
-    const [isHovered, setIsHovered] = useState(false);
-    const [cardStep, setCardStep] = useState(354); // card width + gap in px
-
-    const trackRef = useRef<HTMLDivElement>(null);
-    const firstCardRef = useRef<HTMLDivElement>(null);
-    const dragStartX = useRef<number | null>(null);
-    const isDragging = useRef(false);
-
-    // Calculate active index (0 to 4) for pagination indicators
-    const activeIndex =
-        ((trackIndex % INDUSTRIES_DATA.length) + INDUSTRIES_DATA.length) %
-        INDUSTRIES_DATA.length;
-
-    // Dynamically measure card step width (card width + gap)
-    const updateCardStep = useCallback(() => {
-        if (firstCardRef.current) {
-            const cardWidth = firstCardRef.current.offsetWidth;
-            const gap = window.innerWidth < 640 ? 16 : 24;
-            setCardStep(cardWidth + gap);
-        }
-    }, []);
-
-    useEffect(() => {
-        updateCardStep();
-        window.addEventListener("resize", updateCardStep);
-        return () => window.removeEventListener("resize", updateCardStep);
-    }, [updateCardStep]);
-
-    // Handle seamless loop normalization when transitioning ends
-    const handleTransitionEnd = () => {
-        if (trackIndex >= INDUSTRIES_DATA.length * 2) {
-            setIsTransitioning(false);
-            setTrackIndex(trackIndex - INDUSTRIES_DATA.length);
-        } else if (trackIndex < INDUSTRIES_DATA.length) {
-            setIsTransitioning(false);
-            setTrackIndex(trackIndex + INDUSTRIES_DATA.length);
-        }
-    };
-
-    // Re-enable transition on the next frame after an instant jump
-    useEffect(() => {
-        if (!isTransitioning) {
-            const raf = requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                    setIsTransitioning(true);
-                });
-            });
-            return () => cancelAnimationFrame(raf);
-        }
-    }, [isTransitioning]);
-
-    // Navigation functions
-    const nextSlide = useCallback(() => {
-        setIsTransitioning(true);
-        setTrackIndex((prev) => prev + 1);
-    }, []);
-
-    const prevSlide = useCallback(() => {
-        setIsTransitioning(true);
-        setTrackIndex((prev) => prev - 1);
-    }, []);
-
-    const goToSlide = (targetIndex: number) => {
-        setIsTransitioning(true);
-        setTrackIndex(INDUSTRIES_DATA.length + targetIndex);
-    };
-
-    // Autoplay Timer (Pauses on hover, tab blur, or prefers-reduced-motion)
-    useEffect(() => {
-        const prefersReduced = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        ).matches;
-        if (prefersReduced) return;
-
-        let interval: NodeJS.Timeout | null = null;
-
-        const startAutoplay = () => {
-            if (!interval && !isHovered && !document.hidden) {
-                interval = setInterval(() => {
-                    nextSlide();
-                }, AUTOPLAY_INTERVAL);
-            }
-        };
-
-        const stopAutoplay = () => {
-            if (interval) {
-                clearInterval(interval);
-                interval = null;
-            }
-        };
-
-        const handleVisibilityChange = () => {
-            if (document.hidden) {
-                stopAutoplay();
-            } else {
-                startAutoplay();
-            }
-        };
-
-        startAutoplay();
-        document.addEventListener("visibilitychange", handleVisibilityChange);
-
-        return () => {
-            stopAutoplay();
-            document.removeEventListener(
-                "visibilitychange",
-                handleVisibilityChange
-            );
-        };
-    }, [isHovered, nextSlide]);
-
-    // Touch & Mouse Drag Handlers
-    const handleTouchStart = (e: React.TouchEvent) => {
-        dragStartX.current = e.touches[0].clientX;
-    };
-
-    const handleTouchEnd = (e: React.TouchEvent) => {
-        if (dragStartX.current === null) return;
-        const diff = dragStartX.current - e.changedTouches[0].clientX;
-        if (diff > 45) {
-            nextSlide();
-        } else if (diff < -45) {
-            prevSlide();
-        }
-        dragStartX.current = null;
-    };
-
-    const handleMouseDown = (e: React.MouseEvent) => {
-        dragStartX.current = e.clientX;
-        isDragging.current = true;
-    };
-
-    const handleMouseUp = (e: React.MouseEvent) => {
-        if (!isDragging.current || dragStartX.current === null) return;
-        const diff = dragStartX.current - e.clientX;
-        if (diff > 50) {
-            nextSlide();
-        } else if (diff < -50) {
-            prevSlide();
-        }
-        dragStartX.current = null;
-        isDragging.current = false;
-    };
-
+// =========================================================================
+// INDUSTRY CARD (MATCHED TO SERVICE CARD STYLE)
+// =========================================================================
+function IndustryCard({ item }: { item: IndustryItem }) {
     return (
-        <section
-            id="industries"
-            className="relative w-full overflow-x-clip bg-transparent py-16 sm:py-20 lg:py-24 scroll-mt-20 sm:scroll-mt-24"
-            aria-roledescription="carousel"
-            aria-label="Industries We Build For"
+        <Link
+            href={item.href}
+            aria-label={`${item.title}: ${item.description}`}
+            className="group shrink-0 w-[290px] sm:w-[330px] lg:w-[345px] bg-white rounded-[26px] border border-slate-200 hover:border-slate-300 shadow-[0_4px_20px_rgba(0,0,0,0.035)] hover:shadow-[0_14px_32px_rgba(0,0,0,0.07)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden cursor-pointer select-none"
         >
-            <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
-
-                {/* ========================================================
-                    TOP ROW: HEADLINE & PARAGRAPH LIFTED ON TOP
-                    Eyebrow, Main Heading with Signature Brand Stroke & Paragraph
-                ======================================================== */}
-                <div className="max-w-2xl sm:max-w-3xl space-y-3.5 sm:space-y-4">
-                    {/* Eyebrow: — INDUSTRIES WE SERVE */}
-                    <div className="inline-flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#075BFA]" aria-hidden="true" />
-                        <span className="w-4 h-[2px] bg-[#075BFA]" aria-hidden="true" />
-                        <span className="text-xs font-mono font-bold tracking-[0.22em] text-[#075BFA] uppercase">
-                            INDUSTRIES WE SERVE
-                        </span>
-                    </div>
-
-                    {/* Semantic H2 Heading with Signature Brand Underline Stroke */}
-                    <h2 className="text-3xl sm:text-4xl md:text-[42px] lg:text-[46px] font-black text-[#07142F] tracking-tight leading-[1.14] text-balance">
-                        Industries We{" "}
-                        <span className="relative inline-block text-[#075BFA] whitespace-nowrap">
-                            Build For
-                            <svg
-                                className="absolute -bottom-1.5 sm:-bottom-2 left-0 w-full h-2.5 sm:h-3 text-[#075BFA] pointer-events-none"
-                                viewBox="0 0 160 12"
-                                fill="none"
-                                preserveAspectRatio="none"
-                                aria-hidden="true"
-                            >
-                                <path
-                                    d="M2 9C40 2 120 2 158 9"
-                                    stroke="currentColor"
-                                    strokeWidth="3.5"
-                                    strokeLinecap="round"
-                                />
-                            </svg>
-                        </span>
-                    </h2>
-
-                    {/* Supporting Paragraph */}
-                    <p className="text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed font-normal">
-                        Nisschay delivers technology solutions that address real business challenges across different industries. From custom software and web applications to AI-powered automation, we build solutions around the way businesses work.
-                    </p>
+            {/* Immersed Top Artwork Area: Brand-blue gradient fading into white */}
+            <div className="relative w-full h-[195px] sm:h-[205px] bg-gradient-to-b from-[#DBEAFE]/92 via-[#EFF6FF]/65 to-white flex items-center justify-center overflow-hidden">
+                <div className="relative w-[82%] h-[82%] flex items-center justify-center group-hover:scale-105 transition-transform duration-500 ease-out">
+                    <Image
+                        src={item.image}
+                        alt={item.imageAlt}
+                        fill
+                        sizes="(max-width: 640px) 290px, 345px"
+                        className="object-contain mix-blend-multiply opacity-95 [mask-image:linear-gradient(to_bottom,black_68%,transparent_100%)] pointer-events-none"
+                    />
                 </div>
-
-                {/* ========================================================
-                    BOTTOM ROW: FULL-WIDTH HORIZONTAL CAROUSEL UNDERNEATH
-                    Spans horizontally across the screen with smooth translation
-                ======================================================== */}
+                {/* Smooth bottom white dissolve */}
                 <div
-                    className="w-full overflow-hidden relative cursor-grab active:cursor-grabbing select-none py-2"
-                    onMouseEnter={() => setIsHovered(true)}
-                    onMouseLeave={(e) => {
-                        setIsHovered(false);
-                        handleMouseUp(e);
-                    }}
-                    onTouchStart={handleTouchStart}
-                    onTouchEnd={handleTouchEnd}
-                    onMouseDown={handleMouseDown}
-                    onMouseUp={handleMouseUp}
-                >
-                    <div
-                        ref={trackRef}
-                        className="flex items-stretch gap-5 sm:gap-6"
-                        style={{
-                            transform: `translateX(-${trackIndex * cardStep}px)`,
-                            transition: isTransitioning
-                                ? "transform 600ms cubic-bezier(0.25, 1, 0.5, 1)"
-                                : "none",
-                        }}
-                        onTransitionEnd={handleTransitionEnd}
-                    >
-                        {displayCards.map((industry, i) => {
-                            const isFirst = i === 0;
-                            return (
-                                <div
-                                    key={`${industry.id}-${i}`}
-                                    ref={isFirst ? firstCardRef : undefined}
-                                    className="w-[280px] sm:w-[310px] md:w-[330px] lg:w-[340px] shrink-0"
-                                    role="group"
-                                    aria-roledescription="slide"
-                                    aria-label={`${industry.title} (${(i % 5) + 1} of 5)`}
-                                >
-                                    <IndustryCard industry={industry} />
-                                </div>
-                            );
-                        })}
-                    </div>
-                </div>
-
-                {/* ========================================================
-                    BOTTOM ROW: SCROLLER DIAL & NAV BUTTONS UNDER IMAGES
-                    Centered underneath the carousel track for intuitive navigation
-                ======================================================== */}
-                <div className="flex items-center justify-center gap-5 sm:gap-7 pt-2 sm:pt-4">
-                    {/* Clickable Pagination Indicators (Scroller Dial) */}
-                    <div
-                        className="flex items-center gap-2"
-                        role="tablist"
-                        aria-label="Select industry card"
-                    >
-                        {INDUSTRIES_DATA.map((ind, idx) => {
-                            const isActive = activeIndex === idx;
-                            return (
-                                <button
-                                    key={ind.id}
-                                    onClick={() => goToSlide(idx)}
-                                    role="tab"
-                                    aria-selected={isActive}
-                                    aria-label={`Show ${ind.title}`}
-                                    className={`transition-all duration-300 rounded-full h-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#075BFA] cursor-pointer ${
-                                        isActive
-                                            ? "w-8 bg-[#075BFA]"
-                                            : "w-2.5 bg-slate-300 hover:bg-slate-400"
-                                    }`}
-                                />
-                            );
-                        })}
-                    </div>
-
-                    {/* Prev & Next Buttons */}
-                    <div className="flex items-center gap-2">
-                        <button
-                            onClick={prevSlide}
-                            aria-label="Previous industry card"
-                            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-slate-200 bg-white hover:border-[#075BFA] hover:text-[#075BFA] text-slate-700 shadow-sm flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#075BFA] cursor-pointer"
-                        >
-                            <FiChevronLeft size={19} aria-hidden="true" />
-                        </button>
-                        <button
-                            onClick={nextSlide}
-                            aria-label="Next industry card"
-                            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-slate-200 bg-white hover:border-[#075BFA] hover:text-[#075BFA] text-slate-700 shadow-sm flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#075BFA] cursor-pointer"
-                        >
-                            <FiChevronRight size={19} aria-hidden="true" />
-                        </button>
-                    </div>
-                </div>
-
+                    className="absolute bottom-0 inset-x-0 h-11 bg-gradient-to-t from-white via-white/30 to-transparent pointer-events-none"
+                    aria-hidden="true"
+                />
             </div>
-        </section>
+
+            {/* Card Details */}
+            <div className="px-6 pt-1 pb-7 flex-1 flex flex-col">
+                {/* Category Pill */}
+                <div className="inline-flex items-center gap-1.5 self-start bg-[#F8FAFC] border border-slate-200 rounded-full px-3 py-1 mb-3">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#075BFA]" />
+                    <span className="font-mono text-[10.5px] font-bold tracking-[0.14em] text-[#075BFA] uppercase">
+                        {item.category}
+                    </span>
+                </div>
+
+                {/* Industry Title */}
+                <h3 className="text-[18px] sm:text-[19px] font-bold text-[#07142F] tracking-[-0.02em] leading-snug mb-2 group-hover:text-[#075BFA] transition-colors duration-200">
+                    {item.title}
+                </h3>
+
+                {/* Exact Description */}
+                <p className="text-slate-600 text-sm leading-relaxed font-normal">
+                    {item.description}
+                </p>
+            </div>
+        </Link>
     );
 }
 
 // =========================================================================
-// INDIVIDUAL WARM WHITE / PASTEL INDUSTRY CARD COMPONENT
-// Consistent with Nisschay's warm off-white brand palette
+// MAIN INDUSTRIES SECTION
 // =========================================================================
-function IndustryCard({ industry }: { industry: IndustryItem }) {
+export default function IndustriesSection() {
+    // 2x duplicated array for seamless continuous CSS marquee loop
+    const marqueeCards = [...INDUSTRIES_DATA, ...INDUSTRIES_DATA];
+
     return (
-        <Link
-            href={industry.href}
-            aria-label={`${industry.title}: ${industry.description}`}
-            className={`group relative flex flex-col justify-between w-full h-[370px] sm:h-[390px] rounded-[24px] sm:rounded-[28px] p-5 sm:p-6 bg-gradient-to-b ${industry.cardGradient} ${industry.cardBorder} border shadow-[0_4px_16px_rgba(7,20,47,0.04),0_12px_28px_-4px_rgba(7,20,47,0.06)] ${industry.shadowGlow} hover:-translate-y-2 hover:border-[#075BFA]/40 transition-all duration-300 overflow-hidden`}
+        <section
+            id="industries"
+            className="relative w-full overflow-hidden bg-transparent py-16 sm:py-20 lg:py-24"
         >
-            {/* Top Area: Category Badge, Heading & Description */}
-            <div className="relative z-10">
-                {/* Category Badge */}
-                <span
-                    className={`inline-block text-[11px] font-mono font-bold tracking-[0.16em] uppercase px-2.5 py-1 rounded-full ${industry.badgeBg} ${industry.badgeText} mb-2.5`}
-                >
-                    {industry.category}
-                </span>
+            {/* Section Header Container (2-Column Editorial) */}
+            <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-12">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
+                    <div className="lg:col-span-7">
+                        {/* Signature Original Eyebrow Badge */}
+                        <div className="inline-flex items-center gap-3 mb-5">
+                            <span
+                                className="w-2.5 h-2.5 rounded-full bg-[#075BFA] shadow-[0_0_0_4px_rgba(7,91,250,0.14)]"
+                                aria-hidden="true"
+                            />
+                            <span
+                                className="h-px w-8 bg-[#075BFA]/40"
+                                aria-hidden="true"
+                            />
+                            <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-[#075BFA] uppercase">
+                                INDUSTRIES WE SERVE
+                            </span>
+                        </div>
 
-                {/* Card Title (Semantic H3) */}
-                <h3 className="text-lg sm:text-xl font-bold text-[#07142F] tracking-tight leading-snug group-hover:text-[#075BFA] transition-colors mb-1.5">
-                    {industry.title}
-                </h3>
+                        {/* Semantic H2 Heading */}
+                        <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-bold font-sans text-[#0047E8] tracking-[-0.03em] leading-[1.08] text-balance">
+                            Industries We Build For
+                        </h2>
+                    </div>
 
-                {/* Concise Description */}
-                <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed font-normal line-clamp-3">
-                    {industry.description}
-                </p>
-            </div>
-
-            {/* Bottom Area: Compact 3D Industry Illustration on Warm White Background */}
-            <div className="relative z-10 w-full h-36 sm:h-40 mt-auto flex items-end justify-center overflow-hidden">
-                <div className="relative w-full h-full flex items-end justify-center transform group-hover:scale-105 transition-transform duration-500 ease-out">
-                    <Image
-                        src={industry.image}
-                        alt={industry.imageAlt}
-                        width={360}
-                        height={360}
-                        className="w-full h-full object-contain object-bottom filter drop-shadow-[0_8px_18px_rgba(7,20,47,0.07)] pointer-events-none select-none"
-                    />
+                    <div className="lg:col-span-5">
+                        {/* Supporting Paragraph */}
+                        <p className="border-l-2 border-[#075BFA] pl-5 text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
+                            Nisschay delivers technology solutions that address real business challenges across different industries. From custom software and web applications to AI-powered automation, we build solutions around the way businesses work.
+                        </p>
+                    </div>
                 </div>
             </div>
-        </Link>
+
+            {/* ================================================================
+                CONTINUOUS AUTOMATIC SCROLL MARQUEE (DESKTOP & MOBILE)
+                No manual navigator — smooth infinite loop, pauses on hover
+            ================================================================ */}
+            <div className="relative w-full overflow-hidden py-3">
+                <div
+                    className="flex gap-5 sm:gap-6 pr-5 sm:pr-6 w-max animate-[industries-marquee_32s_linear_infinite] hover:[animation-play-state:paused] will-change-transform"
+                >
+                    {marqueeCards.map((item, idx) => (
+                        <IndustryCard key={`${item.id}-${idx}`} item={item} />
+                    ))}
+                </div>
+
+                {/* Soft Left & Right Edge Fades */}
+                <div
+                    className="hidden sm:block absolute inset-y-0 left-0 w-16 md:w-24 bg-gradient-to-r from-[var(--site-bg,#FFFFFF)] to-transparent pointer-events-none z-10"
+                    aria-hidden="true"
+                />
+                <div
+                    className="hidden sm:block absolute inset-y-0 right-0 w-16 md:w-24 bg-gradient-to-l from-[var(--site-bg,#FFFFFF)] to-transparent pointer-events-none z-10"
+                    aria-hidden="true"
+                />
+            </div>
+
+            {/* Keyframes for seamless 50% infinite loop */}
+            <style jsx>{`
+                @keyframes industries-marquee {
+                    0% {
+                        transform: translate3d(0, 0, 0);
+                    }
+                    100% {
+                        transform: translate3d(-50%, 0, 0);
+                    }
+                }
+            `}</style>
+        </section>
     );
 }

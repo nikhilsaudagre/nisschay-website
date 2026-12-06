@@ -1,310 +1,88 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { FiArrowRight } from "react-icons/fi";
-import {
-    LuCalendar,
-    LuMessageSquare,
-    LuLayers,
-    LuRocket,
-    LuShieldCheck,
-} from "react-icons/lu";
+import { LuCalendar, LuShieldCheck } from "react-icons/lu";
 
 export default function CTASection() {
     return (
         <section
             id="cta"
-            className="relative w-full py-16 sm:py-20 lg:py-24 bg-transparent overflow-hidden select-none"
+            className="relative w-full py-10 sm:py-14 lg:py-16 bg-transparent overflow-hidden select-none"
         >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-                {/* ============================================================
-                    DESKTOP VIEW (lg+): Wide Landscape Physical Paper Sheet
-                ============================================================ */}
-                <div className="hidden lg:block relative w-full max-w-[1140px] xl:max-w-[1180px] mx-auto">
-                    {/* Landscape Paper Canvas Container (2048x872 aspect ratio = ~2.348:1) */}
-                    <div className="relative w-full aspect-[2048/872] overflow-visible">
-                        {/* High-Resolution Paper Sheet Artwork with Transparent Background, Tapes, Grain & Curled Corner */}
-                        <Image
-                            src="/images/cta/nisschay_paper_cta_banner.webp"
-                            alt="Nisschay physical paper banner"
-                            fill
-                            priority
-                            unoptimized
-                            className="object-contain pointer-events-none select-none"
-                        />
+            {/* Full End-to-End Single-Colour Editorial Banner */}
+            <div className="relative w-full bg-[#075BFA] py-16 sm:py-20 lg:py-24 overflow-hidden">
+                {/* Subtle single-hue depth glow */}
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-32 -right-24 w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0)_70%)]"
+                />
 
-                        {/* Live HTML Content Layer perfectly positioned on left half */}
-                        <div className="absolute inset-0 z-10 grid grid-cols-12 h-full items-center">
-                            <div className="col-span-7 flex flex-col justify-center pl-8 lg:pl-10 xl:pl-14 pr-2 py-6 lg:py-8 text-left max-w-[430px] xl:max-w-[500px]">
-                                {/* Eyebrow - Matching Reference */}
-                                <div className="inline-flex items-center gap-2 mb-2 xl:mb-3">
-                                    <span className="relative flex h-2 w-2">
-                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#075BFA] opacity-75" />
-                                        <span className="relative inline-flex rounded-full h-2 w-2 bg-[#075BFA]" />
-                                    </span>
-                                    <span className="w-5 h-[2px] bg-[#075BFA]" aria-hidden="true" />
-                                    <span className="text-[10px] xl:text-[11px] font-mono font-bold tracking-[0.22em] text-[#075BFA] uppercase">
-                                        LET&apos;S BUILD TOGETHER
-                                    </span>
-                                </div>
-
-                                {/* Main Heading with Signature Electric-Blue Underline */}
-                                <h2 className="text-[26px] lg:text-[29px] xl:text-[36px] font-extrabold text-[#07142F] tracking-tight leading-[1.14] font-display mb-2 xl:mb-3">
-                                    Build, Launch &amp; Grow{" "}
-                                    <br />
-                                    Your Business{" "}
-                                    <span className="relative inline-block text-[#075BFA]">
-                                        Online.
-                                        <svg
-                                            className="absolute -bottom-1 left-0 w-full h-[5px] xl:h-[6px] text-[#075BFA] pointer-events-none"
-                                            viewBox="0 0 200 8"
-                                            fill="none"
-                                            preserveAspectRatio="none"
-                                            aria-hidden="true"
-                                        >
-                                            <path
-                                                d="M 2 5.5 C 50 1.5, 150 1.5, 198 6.5"
-                                                stroke="currentColor"
-                                                strokeWidth="3.6"
-                                                strokeLinecap="round"
-                                            />
-                                        </svg>
-                                    </span>
-                                </h2>
-
-                                {/* Supporting Paragraph */}
-                                <p className="text-slate-600 text-xs xl:text-[14px] leading-relaxed font-normal mb-4 xl:mb-5 max-w-[360px] xl:max-w-[440px]">
-                                    Get expert guidance, the right technology, and a clear plan to turn your ideas into a scalable, real-world solution.
-                                </p>
-
-                                {/* Three Supporting Points */}
-                                <div className="flex items-center gap-3.5 xl:gap-6 mb-5 xl:mb-6">
-                                    {/* Point 1 */}
-                                    <div className="flex items-center gap-2">
-                                        <div className="w-6 h-6 xl:w-7 xl:h-7 rounded-lg bg-blue-50/90 border border-blue-100/80 flex items-center justify-center text-[#075BFA] shrink-0 text-xs shadow-2xs">
-                                            <LuMessageSquare className="w-3 xl:w-3.5 h-3 xl:h-3.5" />
-                                        </div>
-                                        <span className="text-[10px] xl:text-xs font-bold text-[#07142F] leading-tight">
-                                            Discuss<br />Your Requirements
-                                        </span>
-                                    </div>
-                                    {/* Point 2 */}
-                                    <div className="flex items-center gap-2">
-                                        <div className="w-6 h-6 xl:w-7 xl:h-7 rounded-lg bg-blue-50/90 border border-blue-100/80 flex items-center justify-center text-[#075BFA] shrink-0 text-xs shadow-2xs">
-                                            <LuLayers className="w-3 xl:w-3.5 h-3 xl:h-3.5" />
-                                        </div>
-                                        <span className="text-[10px] xl:text-xs font-bold text-[#07142F] leading-tight">
-                                            Get a<br />Tailored Plan
-                                        </span>
-                                    </div>
-                                    {/* Point 3 */}
-                                    <div className="flex items-center gap-2">
-                                        <div className="w-6 h-6 xl:w-7 xl:h-7 rounded-lg bg-blue-50/90 border border-blue-100/80 flex items-center justify-center text-[#075BFA] shrink-0 text-xs shadow-2xs">
-                                            <LuRocket className="w-3 xl:w-3.5 h-3 xl:h-3.5" />
-                                        </div>
-                                        <span className="text-[10px] xl:text-xs font-bold text-[#07142F] leading-tight">
-                                            Launch<br />with Confidence
-                                        </span>
-                                    </div>
-                                </div>
-
-                                {/* CTA Action Buttons */}
-                                <div className="flex items-center gap-3 xl:gap-3.5 mb-3.5 xl:mb-4">
-                                    <Link
-                                        href="/contact"
-                                        className="inline-flex items-center justify-center gap-2 px-5 xl:px-6 py-2.5 xl:py-3 bg-[#075BFA] hover:bg-[#0047d6] text-white font-bold font-outfit text-xs xl:text-sm rounded-full shadow-xs hover:shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 select-none group"
-                                    >
-                                        <LuCalendar className="w-3.5 xl:w-4 h-3.5 xl:h-4" />
-                                        <span>Free Consultation</span>
-                                        <FiArrowRight className="w-3 xl:w-3.5 h-3 xl:h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                                    </Link>
-
-                                    <Link
-                                        href="/services"
-                                        className="inline-flex items-center justify-center px-4 xl:px-5 py-2.5 xl:py-3 bg-white/95 hover:bg-white text-[#07142F] hover:text-[#075BFA] font-bold font-outfit text-xs xl:text-sm rounded-full border border-slate-300/80 hover:border-[#075BFA]/40 shadow-2xs hover:shadow-xs transition-all duration-200 select-none"
-                                    >
-                                        <span>Explore Our Services</span>
-                                    </Link>
-                                </div>
-
-                                {/* Reassurance Text */}
-                                <div className="inline-flex items-center gap-1.5 xl:gap-2 text-[10px] xl:text-[11px] text-slate-500 font-medium select-none">
-                                    <LuShieldCheck className="w-3 xl:w-3.5 h-3 xl:h-3.5 text-[#075BFA] shrink-0" />
-                                    <span>No obligation</span>
-                                    <span className="text-slate-300">|</span>
-                                    <span>Expert advice</span>
-                                    <span className="text-slate-300">|</span>
-                                    <span>Solution fit for your business</span>
-                                </div>
-                            </div>
-
-                            {/* Right side spacer (allows the high-res laptop illustration & floating cards to display) */}
-                            <div className="col-span-5 h-full pointer-events-none" />
-                        </div>
-                    </div>
+                {/* Subtle architectural watermark */}
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none select-none absolute -bottom-3 right-4 sm:right-10 lg:right-16"
+                >
+                    <span className="block text-[96px] sm:text-[150px] lg:text-[185px] leading-[0.82] font-extrabold tracking-[-0.04em] text-white/[0.08]">
+                        nisschay
+                    </span>
                 </div>
 
-                {/* ============================================================
-                    MOBILE & TABLET VIEW (<lg): Fully Responsive Stacked Card
-                ============================================================ */}
-                <div className="lg:hidden relative w-full max-w-xl mx-auto">
-                    {/* Paper Sheet Card with Soft Contact Shadow */}
-                    <div className="relative w-full rounded-[28px] sm:rounded-[36px] bg-[#FAF8F5] border border-[#EAE4DC] shadow-[0_2px_10px_rgba(7,20,47,0.04),0_1px_3px_rgba(7,20,47,0.02)] p-6 sm:p-9 overflow-hidden">
-                        {/* Realistic Paper Texture Overlay */}
-                        <div
-                            className="absolute inset-0 pointer-events-none opacity-[0.09] mix-blend-multiply"
-                            style={{
-                                backgroundImage: "url('/images/cta/paper_fiber_texture.webp')",
-                                backgroundRepeat: "repeat",
-                                backgroundSize: "280px 280px",
-                            }}
-                            aria-hidden="true"
-                        />
-                        {/* Realistic Translucent Masking Tape: Top-Left */}
-                        <div className="absolute -top-3 -left-3 sm:-top-4 sm:-left-4 w-20 sm:w-24 pointer-events-none z-20">
-                            <Image
-                                src="/images/cta/cta_tape_left.webp"
-                                alt=""
-                                width={120}
-                                height={100}
-                                className="w-full h-auto object-contain select-none"
+                {/* Centered Content Container */}
+                <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+                    <div className="max-w-3xl">
+                        {/* Signature Eyebrow */}
+                        <div className="inline-flex items-center gap-3 mb-5 sm:mb-6">
+                            <span
+                                className="w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_0_4px_rgba(255,255,255,0.2)]"
+                                aria-hidden="true"
                             />
+                            <span className="h-px w-8 bg-white/45" aria-hidden="true" />
+                            <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] uppercase text-white/95">
+                                LET&apos;S BUILD TOGETHER
+                            </span>
                         </div>
 
-                        {/* Realistic Translucent Masking Tape: Top-Right */}
-                        <div className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 w-20 sm:w-24 pointer-events-none z-20">
-                            <Image
-                                src="/images/cta/cta_tape_right.webp"
-                                alt=""
-                                width={120}
-                                height={100}
-                                className="w-full h-auto object-contain select-none"
-                            />
+                        {/* Display Heading */}
+                        <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-bold font-sans tracking-[-0.03em] leading-[1.08] text-white mb-5 text-balance">
+                            Build, Launch &amp; Grow{" "}
+                            <br className="hidden sm:inline" />
+                            Your Business Online.
+                        </h2>
+
+                        {/* Supporting Copy */}
+                        <p className="text-base sm:text-lg leading-relaxed text-white/90 max-w-2xl mb-8">
+                            Get expert guidance, the right technology, and a clear plan to turn your ideas into a scalable, real-world solution.
+                        </p>
+
+                        {/* CTA Buttons */}
+                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-6">
+                            <Link
+                                href="/contact"
+                                className="min-h-[48px] inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-white hover:bg-blue-50 text-[#075BFA] text-sm font-bold font-sans rounded-full transition-all duration-200 shadow-sm hover:shadow-md active:scale-95"
+                            >
+                                <LuCalendar className="w-4 h-4 shrink-0" />
+                                <span>Free Consultation</span>
+                                <FiArrowRight className="w-4 h-4 shrink-0" />
+                            </Link>
+
+                            <Link
+                                href="/services"
+                                className="min-h-[48px] inline-flex items-center justify-center px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white text-sm font-semibold font-sans rounded-full border border-white/35 transition-all duration-200 active:scale-95"
+                            >
+                                Explore Our Services
+                            </Link>
                         </div>
 
-                        {/* Realistic Curled Blue Paper Corner: Bottom-Right */}
-                        <div className="absolute -bottom-1 -right-1 w-24 sm:w-32 pointer-events-none z-10">
-                            <Image
-                                src="/images/cta/cta_corner_curl.webp"
-                                alt=""
-                                width={180}
-                                height={150}
-                                className="w-full h-auto object-contain select-none"
-                            />
-                        </div>
-
-                        {/* Stacked Content */}
-                        <div className="relative z-10 flex flex-col items-start text-left">
-                            {/* Eyebrow */}
-                            <div className="inline-flex items-center gap-2 mb-3">
-                                <span className="relative flex h-2 w-2">
-                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#075BFA] opacity-75" />
-                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#075BFA]" />
-                                </span>
-                                <span className="w-5 h-[2px] bg-[#075BFA]" aria-hidden="true" />
-                                <span className="text-[11px] sm:text-xs font-mono font-bold tracking-[0.22em] text-[#075BFA] uppercase">
-                                    LET&apos;S BUILD TOGETHER
-                                </span>
-                            </div>
-
-                            {/* Headline */}
-                            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#07142F] tracking-tight leading-[1.16] font-display mb-3">
-                                Build, Launch &amp; Grow{" "}
-                                <br />
-                                Your Business{" "}
-                                <span className="relative inline-block text-[#075BFA]">
-                                    Online.
-                                    <svg
-                                        className="absolute -bottom-1 left-0 w-full h-[5px] text-[#075BFA] pointer-events-none"
-                                        viewBox="0 0 200 8"
-                                        fill="none"
-                                        preserveAspectRatio="none"
-                                        aria-hidden="true"
-                                    >
-                                        <path
-                                            d="M 2 5.5 C 50 1.5, 150 1.5, 198 6.5"
-                                            stroke="currentColor"
-                                            strokeWidth="3.6"
-                                            strokeLinecap="round"
-                                        />
-                                    </svg>
-                                </span>
-                            </h2>
-
-                            {/* Supporting Paragraph */}
-                            <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-normal mb-5">
-                                Get expert guidance, the right technology, and a clear plan to turn your ideas into a scalable, real-world solution.
-                            </p>
-
-                            {/* Three Supporting Points */}
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full mb-6">
-                                <div className="flex items-center gap-2.5 p-2 rounded-xl bg-white/80 border border-[#EAE4DC]/80 shadow-2xs">
-                                    <div className="w-7 h-7 rounded-lg bg-blue-50/90 border border-blue-100/80 flex items-center justify-center text-[#075BFA] shrink-0 text-xs shadow-2xs">
-                                        <LuMessageSquare className="w-3.5 h-3.5" />
-                                    </div>
-                                    <span className="text-xs font-bold text-[#07142F] leading-tight">
-                                        Discuss Your Requirements
-                                    </span>
-                                </div>
-                                <div className="flex items-center gap-2.5 p-2 rounded-xl bg-white/80 border border-[#EAE4DC]/80 shadow-2xs">
-                                    <div className="w-7 h-7 rounded-lg bg-blue-50/90 border border-blue-100/80 flex items-center justify-center text-[#075BFA] shrink-0 text-xs shadow-2xs">
-                                        <LuLayers className="w-3.5 h-3.5" />
-                                    </div>
-                                    <span className="text-xs font-bold text-[#07142F] leading-tight">
-                                        Get a Tailored Plan
-                                    </span>
-                                </div>
-                                <div className="flex items-center gap-2.5 p-2 rounded-xl bg-white/80 border border-[#EAE4DC]/80 shadow-2xs">
-                                    <div className="w-7 h-7 rounded-lg bg-blue-50/90 border border-blue-100/80 flex items-center justify-center text-[#075BFA] shrink-0 text-xs shadow-2xs">
-                                        <LuRocket className="w-3.5 h-3.5" />
-                                    </div>
-                                    <span className="text-xs font-bold text-[#07142F] leading-tight">
-                                        Launch with Confidence
-                                    </span>
-                                </div>
-                            </div>
-
-                            {/* CTA Buttons */}
-                            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full mb-4">
-                                <Link
-                                    href="/contact"
-                                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#075BFA] hover:bg-[#0047d6] text-white font-bold font-outfit text-sm rounded-full shadow-xs active:scale-[0.98] transition-all duration-200 select-none group text-center"
-                                >
-                                    <LuCalendar className="w-4 h-4" />
-                                    <span>Free Consultation</span>
-                                    <FiArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                                </Link>
-
-                                <Link
-                                    href="/services"
-                                    className="inline-flex items-center justify-center px-5 py-3.5 bg-white hover:bg-slate-50 text-[#07142F] hover:text-[#075BFA] font-bold font-outfit text-sm rounded-full border border-slate-300/80 shadow-2xs transition-all duration-200 select-none text-center"
-                                >
-                                    <span>Explore Our Services</span>
-                                </Link>
-                            </div>
-
-                            {/* Reassurance Commitments */}
-                            <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 font-medium select-none mb-6">
-                                <LuShieldCheck className="w-3.5 h-3.5 text-[#075BFA] shrink-0" />
-                                <span>No obligation</span>
-                                <span className="text-slate-300">|</span>
-                                <span>Expert advice</span>
-                                <span className="text-slate-300">|</span>
-                                <span>Solution fit for your business</span>
-                            </div>
-
-                            {/* Technology Laptop Illustration */}
-                            <div className="w-full flex justify-center pt-2">
-                                <Image
-                                    src="/images/cta/cta_laptop_art.webp"
-                                    alt="Nisschay digital technology illustration"
-                                    width={500}
-                                    height={380}
-                                    className="w-full max-w-[340px] sm:max-w-[400px] h-auto object-contain select-none"
-                                />
-                            </div>
+                        {/* Reassurance Line */}
+                        <div className="inline-flex flex-wrap items-center gap-2.5 text-xs font-medium text-white/85">
+                            <LuShieldCheck className="w-3.5 h-3.5 text-white shrink-0" />
+                            <span>No obligation</span>
+                            <span className="opacity-45">·</span>
+                            <span>Practical guidance</span>
+                            <span className="opacity-45">·</span>
+                            <span>Clear next steps</span>
                         </div>
                     </div>
                 </div>
