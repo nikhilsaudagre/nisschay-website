@@ -22,7 +22,7 @@ export default function HeroSection() {
     return (
         <section 
             id="home" 
-            className="sticky top-0 z-0 min-h-screen flex flex-col items-center justify-between overflow-hidden pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-20 lg:pb-24"
+            className="sticky top-0 z-0 min-h-screen flex flex-col items-center justify-between overflow-hidden pt-24 sm:pt-26 lg:pt-28 pb-6 sm:pb-8 lg:pb-10"
             style={{
                 background: "linear-gradient(180deg, rgb(3, 10, 26) 0%, rgb(5, 22, 60) 24%, rgb(8, 48, 136) 48%, rgb(7, 91, 250) 68%, rgb(56, 189, 248) 79%, rgb(186, 230, 253) 89%, rgb(224, 242, 254) 95%, var(--site-bg) 100%)",
             }}
@@ -61,7 +61,7 @@ export default function HeroSection() {
             <div className="relative z-10 w-full max-w-6xl mx-auto px-4 xs:px-5 sm:px-8 md:px-10 lg:px-12 flex flex-col items-center text-center my-auto">
 
                 {/* 1. Main H1 Headline */}
-                <h1 className="font-display font-bold tracking-[-0.035em] text-center text-[32px] xs:text-[36px] sm:text-[46px] md:text-[58px] lg:text-[68px] leading-[1.08] sm:leading-[1.05] max-w-[1040px] mx-auto mb-5 sm:mb-6 drop-shadow-[0_2px_16px_rgba(0,0,0,0.35)]">
+                <h1 className="font-display font-bold tracking-[-0.035em] text-center text-[32px] xs:text-[36px] sm:text-[44px] md:text-[52px] lg:text-[clamp(44px,4.4vw,64px)] leading-[1.08] sm:leading-[1.05] max-w-[1000px] mx-auto mb-4 sm:mb-5 drop-shadow-[0_2px_16px_rgba(0,0,0,0.35)]">
                     {/* Mobile Line Structure */}
                     <span className="sm:hidden block">
                         <span className="block text-white">Grow Your Business with</span>
@@ -88,7 +88,7 @@ export default function HeroSection() {
                 </h1>
 
                 {/* 2. Supporting Paragraph */}
-                <p className="text-blue-50/90 font-sans text-center text-[14px] xs:text-[14.5px] sm:text-[15.5px] md:text-[16px] lg:text-[16.5px] leading-relaxed sm:leading-[1.62] max-w-[650px] mx-auto mb-7 sm:mb-8 drop-shadow-[0_1px_4px_rgba(0,0,0,0.3)] font-normal">
+                <p className="text-blue-50/90 font-sans text-center text-[14px] xs:text-[14.5px] sm:text-[15.5px] md:text-[16px] leading-relaxed sm:leading-[1.6] max-w-[650px] mx-auto mb-6 sm:mb-7 drop-shadow-[0_1px_4px_rgba(0,0,0,0.3)] font-normal">
                     <strong className="text-white font-semibold">Nisschay</strong> is a technology partner helping businesses build practical custom software, modern websites and AI automation that save daily work and help your business grow.
                 </p>
 
@@ -117,7 +117,7 @@ export default function HeroSection() {
             {/* 4. Capability Highlights: Wide 5-Column Partitioned Strip Directly on Screen */}
             <motion.div
                 style={{ opacity: capsuleOpacity }}
-                className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 mt-10 sm:mt-12 lg:mt-14"
+                className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 mt-6 sm:mt-8 lg:mt-8"
             >
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y divide-[#07142F]/10 sm:divide-y-0 lg:divide-x lg:divide-[#07142F]/15">
                     {/* Highlight 1: Website Development -> Website & Web Development */}
