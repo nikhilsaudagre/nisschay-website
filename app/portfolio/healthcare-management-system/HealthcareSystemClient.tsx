@@ -30,13 +30,6 @@ import {
   HiOutlineSparkles,
   HiOutlineBuildingOffice2,
 } from "react-icons/hi2";
-import { Caveat } from "next/font/google";
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
-});
 
 // =========================================================================
 // SECTION DATA
@@ -892,39 +885,30 @@ function ProductExperienceStage() {
 
 export default function HealthcareSystemClient() {
   return (
-    <div className="bg-[var(--site-bg)] text-[#07142F] min-h-screen selection:bg-[#075BFA]/10 selection:text-[#075BFA]">
+    <div className="bg-white text-[#07142F] min-h-screen selection:bg-[#075BFA]/10 selection:text-[#075BFA]">
       
       {/* =============================================================
-          SECTION 01: PRODUCT HERO (FOLLOWING EXACT REFERENCE LAYOUT)
+          SECTION 01: PRODUCT HERO (HERO-MATCHED EDITORIAL SYSTEM)
       ============================================================= */}
       <section id="overview" className="relative pt-28 sm:pt-36 lg:pt-40 pb-16 lg:pb-24 px-5 sm:px-8 max-w-7xl mx-auto overflow-hidden">
         <div className="text-center max-w-4xl mx-auto relative z-10 mb-10 sm:mb-14">
-          {/* Eyebrow Badge matching reference */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#075BFA]/[0.08] border border-[#075BFA]/25 mb-5 sm:mb-6 shadow-[0_2px_8px_rgba(7,91,250,0.06)]">
-            <span className="w-2 h-2 rounded-full bg-[#075BFA] animate-pulse" />
-            <span className="text-[11px] sm:text-xs font-mono font-bold tracking-[0.20em] text-[#075BFA] uppercase">
+          {/* Signature Editorial Eyebrow */}
+          <div className="inline-flex items-center gap-3 mb-5 sm:mb-6">
+            <span
+              className="w-2.5 h-2.5 rounded-full bg-[#075BFA] shadow-[0_0_0_4px_rgba(7,91,250,0.14)]"
+              aria-hidden="true"
+            />
+            <span className="h-px w-8 bg-[#075BFA]/40" aria-hidden="true" />
+            <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-[#075BFA] uppercase">
               HEALTHCARE MANAGEMENT SYSTEM
             </span>
           </div>
 
           {/* Main Headline */}
           <h1
-            className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#07142F] tracking-tight leading-[1.12] mb-5 sm:mb-6 font-[family-name:var(--font-outfit)]"
+            className="text-3xl sm:text-5xl lg:text-[54px] font-black text-[#0047E8] tracking-tight leading-[1.08] mb-5 sm:mb-6 font-[family-name:var(--font-outfit)]"
           >
-            A Connected Healthcare Platform for{" "}
-            <span className="text-[#075BFA] relative inline-block whitespace-nowrap">
-              Clinics and Hospitals.
-              {/* Handcrafted curve accent */}
-              <svg
-                className="absolute -bottom-1.5 sm:-bottom-2 left-0 w-full h-2.5 sm:h-3 text-[#075BFA] pointer-events-none"
-                viewBox="0 0 200 12"
-                fill="none"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path d="M2 9C50 2 150 2 198 9" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" />
-              </svg>
-            </span>
+            A Connected Healthcare Platform for Clinics and Hospitals.
           </h1>
 
           {/* Supporting Text */}
@@ -932,11 +916,11 @@ export default function HealthcareSystemClient() {
             Manage appointments, patients, billing, reports and more — with live slot booking, token tracking, AI assistance and WhatsApp communication.
           </p>
 
-          {/* CTA Buttons */}
+          {/* Clean Editorial CTA Buttons (No Blue Glow) */}
           <div className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
             <Link
               href="/contact?service=healthcare-management-system"
-              className="group inline-flex items-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#075BFA] hover:bg-[#0047D6] text-white font-bold text-sm tracking-wide transition-all shadow-[0_6px_22px_rgba(7,91,250,0.38)] hover:shadow-[0_8px_28px_rgba(7,91,250,0.48)] cursor-pointer active:scale-[0.98]"
+              className="group inline-flex items-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#075BFA] hover:bg-[#0047E8] text-white font-bold text-sm tracking-wide transition-colors cursor-pointer active:scale-[0.98]"
             >
               <span>Book a Demo</span>
               <FiArrowUpRight className="w-4 h-4 stroke-[2.5] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -944,7 +928,7 @@ export default function HealthcareSystemClient() {
 
             <a
               href="#features"
-              className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white hover:bg-slate-50 text-[#07142F] hover:text-[#075BFA] font-bold text-sm tracking-wide transition-all border border-slate-200 hover:border-[#075BFA]/40 shadow-[0_2px_10px_rgba(7,20,47,0.05)] cursor-pointer active:scale-[0.98]"
+              className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white hover:bg-slate-50 text-[#07142F] hover:text-[#075BFA] font-bold text-sm tracking-wide transition-colors border border-slate-300 hover:border-[#075BFA]/40 cursor-pointer active:scale-[0.98]"
             >
               <span>Explore Features</span>
               <FiArrowRight className="w-4 h-4 stroke-[2.5]" />
@@ -952,68 +936,54 @@ export default function HealthcareSystemClient() {
           </div>
         </div>
 
-        {/* Hero Product Device Showcase with Live Interactive Mockup & 3D Hospital Badge */}
+        {/* Hero Product Device Showcase inside Cool Ice-Blue Glass Bezel */}
         <div className="relative max-w-6xl mx-auto mt-6 sm:mt-8">
-          {/* Decorative 3D hospital clinic clay graphic badge (matching reference composition) */}
-          <div className="absolute -left-3 sm:-left-6 bottom-4 sm:bottom-8 z-30 pointer-events-none hidden md:flex items-center gap-3 p-3.5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-[0_16px_36px_rgba(7,20,47,0.12)] max-w-xs">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-[#075BFA] to-blue-400 flex items-center justify-center text-white text-2xl shadow-md shrink-0">
-              🏥
-            </div>
-            <div>
-              <div className="text-xs font-bold text-[#07142F] leading-tight">Nisschay Healthcare</div>
-              <div className="text-[11px] text-[#52647E]">Multi-Specialty & Clinic Ready</div>
-              <div className="flex items-center gap-1.5 mt-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-[10px] font-mono text-emerald-600 font-semibold">Live System</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Device Mockup Frame - High-Precision Clinical Teal Frame */}
-          <div 
-            className="relative rounded-[1.75rem] sm:rounded-[2.25rem] p-2 sm:p-3 shadow-[0_32px_80px_rgba(4,47,46,0.30)] border overflow-hidden"
-            style={{ backgroundColor: "#022423", borderColor: "rgba(20, 184, 166, 0.45)" }}
-          >
-            {/* Top Device Bar */}
+          <div className="rounded-[28px] sm:rounded-[34px] p-2.5 sm:p-3 bg-gradient-to-br from-white via-[#EFF6FF] to-[#DBEAFE] border border-[#075BFA]/20 shadow-[0_18px_46px_rgba(7,20,47,0.08)]">
             <div 
-              className="flex items-center justify-between px-4 py-2.5 border-b mb-1 rounded-t-xl"
-              style={{ backgroundColor: "#021A19", borderColor: "rgba(20, 184, 166, 0.25)" }}
+              className="relative rounded-[20px] sm:rounded-[24px] p-2 sm:p-3 border overflow-hidden"
+              style={{ backgroundColor: "#022423", borderColor: "rgba(20, 184, 166, 0.45)" }}
             >
-              <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-[#FF5F56] inline-block shadow-xs" />
-                <span className="w-3 h-3 rounded-full bg-[#FFBD2E] inline-block shadow-xs" />
-                <span className="w-3 h-3 rounded-full bg-[#27C93F] inline-block shadow-xs" />
-              </div>
+              {/* Top Device Bar */}
               <div 
-                className="text-[11px] font-mono text-teal-200 flex items-center gap-1.5 px-3.5 py-1 rounded-full border shadow-2xs font-medium"
-                style={{ backgroundColor: "#053330", borderColor: "rgba(20, 184, 166, 0.45)" }}
+                className="flex items-center justify-between px-4 py-2.5 border-b mb-1 rounded-t-xl"
+                style={{ backgroundColor: "#021A19", borderColor: "rgba(20, 184, 166, 0.25)" }}
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
-                <span>nisschay.health/clinic/dashboard</span>
+                <div className="flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full bg-[#FF5F56] inline-block" />
+                  <span className="w-3 h-3 rounded-full bg-[#FFBD2E] inline-block" />
+                  <span className="w-3 h-3 rounded-full bg-[#27C93F] inline-block" />
+                </div>
+                <div 
+                  className="text-[11px] font-mono text-teal-200 flex items-center gap-1.5 px-3.5 py-1 rounded-full border font-medium"
+                  style={{ backgroundColor: "#053330", borderColor: "rgba(20, 184, 166, 0.45)" }}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
+                  <span>nisschay.health/clinic/dashboard</span>
+                </div>
+                <div className="text-[10px] font-mono font-semibold text-teal-300 hidden sm:block">
+                  Clinic Admin Console
+                </div>
               </div>
-              <div className="text-[10px] font-mono font-semibold text-teal-300 hidden sm:block">
-                Clinic Admin Console
-              </div>
-            </div>
 
-            {/* Dashboard Display inside device */}
-            <div 
-              className="relative min-h-[380px] sm:min-h-[440px] w-full rounded-xl sm:rounded-2xl overflow-hidden"
-              style={{ backgroundColor: "#042F2E" }}
-            >
-              <HeroClinicDashboard />
+              {/* Dashboard Display inside device */}
+              <div 
+                className="relative min-h-[380px] sm:min-h-[440px] w-full rounded-xl sm:rounded-2xl overflow-hidden"
+                style={{ backgroundColor: "#042F2E" }}
+              >
+                <HeroClinicDashboard />
+              </div>
             </div>
           </div>
         </div>
 
-        {/* 4 Value Pills Bar below device (Exactly matching reference) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 max-w-6xl mx-auto mt-8 sm:mt-12 relative z-10">
+        {/* 4 Value Pills Bar below device */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 max-w-6xl mx-auto mt-8 sm:mt-10 relative z-10">
           {VALUE_PILLS.map((pill, idx) => {
             const Icon = pill.icon;
             return (
               <div
                 key={idx}
-                className="p-4 sm:p-5 rounded-2xl bg-white/90 backdrop-blur-md border border-slate-200 shadow-[0_4px_16px_rgba(7,20,47,0.03)] flex items-start gap-3.5 hover:border-[#075BFA]/30 hover:shadow-[0_8px_24px_rgba(7,91,250,0.08)] transition-all"
+                className="p-4 sm:p-5 rounded-[20px] bg-white border border-slate-200 flex items-start gap-3.5 hover:border-[#075BFA]/40 transition-colors"
               >
                 <div className="w-9 h-9 rounded-xl bg-[#075BFA]/[0.08] text-[#075BFA] flex items-center justify-center shrink-0 mt-0.5 border border-[#075BFA]/15">
                   <Icon className="w-5 h-5 stroke-[2.2]" />
@@ -1035,43 +1005,36 @@ export default function HealthcareSystemClient() {
       {/* =============================================================
           SECTION 02: THE BIGGER PICTURE (THE CHALLENGE & OUR SOLUTION)
       ============================================================= */}
-      <section id="challenge" className="py-16 sm:py-20 lg:py-28 px-5 sm:px-8 max-w-6xl mx-auto relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 mb-3">
-            <span className="w-4 h-[2px] bg-[#075BFA]" />
-            <span className="text-xs font-mono font-bold tracking-[0.20em] text-[#075BFA] uppercase">
-              THE BIGGER PICTURE
-            </span>
-            <span className="w-4 h-[2px] bg-[#075BFA]" />
+      <section id="challenge" className="py-16 sm:py-20 lg:py-24 px-5 sm:px-8 max-w-6xl mx-auto relative z-10 border-t border-slate-200/70">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12 sm:mb-14">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-3 mb-4">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#075BFA] shadow-[0_0_0_4px_rgba(7,91,250,0.14)]" aria-hidden="true" />
+              <span className="h-px w-8 bg-[#075BFA]/40" aria-hidden="true" />
+              <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-[#075BFA] uppercase">
+                THE BIGGER PICTURE
+              </span>
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-black text-[#0047E8] tracking-tight leading-[1.08] font-[family-name:var(--font-outfit)]">
+              Healthcare operations can be complex.
+            </h2>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#07142F] tracking-tight leading-[1.14] font-[family-name:var(--font-outfit)]">
-            Healthcare operations{" "}
-            <span className="relative inline-block text-[#075BFA]">
-              can be complex.
-              <svg
-                className="absolute -bottom-1 left-0 w-full h-2 text-[#075BFA] pointer-events-none"
-                viewBox="0 0 160 10"
-                fill="none"
-                preserveAspectRatio="none"
-              >
-                <path d="M2 7C40 2 120 2 158 7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-              </svg>
-            </span>
-          </h2>
-
-          <p className="text-[#52647E] text-base sm:text-lg mt-4 leading-relaxed">
-            Disconnected systems between reception, doctors, and accounts waste precious clinical hours and create patient dissatisfaction.
-          </p>
+          <div className="lg:col-span-5">
+            <p className="border-l-2 border-[#075BFA] pl-4 sm:pl-5 text-[#52647E] text-sm sm:text-base lg:text-[17px] leading-relaxed">
+              Disconnected systems between reception, doctors, and accounts waste precious clinical hours and create patient dissatisfaction.
+            </p>
+          </div>
         </div>
 
-        {/* Side-by-Side Comparison with Connected Center Arrow (as in reference image) */}
+        {/* Side-by-Side Comparison with Connected Center Arrow */}
         <div className="grid grid-cols-1 lg:grid-cols-11 gap-6 sm:gap-8 items-center">
           
           {/* Card 1: The Challenge */}
-          <div className="lg:col-span-5 p-7 sm:p-9 rounded-[2rem] bg-white border border-[#EADFCF] shadow-[0_12px_36px_rgba(7,20,47,0.05)] relative overflow-hidden">
+          <div className="lg:col-span-5 p-7 sm:p-9 rounded-[26px] bg-white border border-slate-200 relative overflow-hidden">
             <div className="flex items-center gap-3.5 mb-5">
-              <div className="w-11 h-11 rounded-2xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center shrink-0 shadow-sm">
+              <div className="w-11 h-11 rounded-2xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center shrink-0">
                 <FiHelpCircle className="w-6 h-6 stroke-[2.2]" />
               </div>
               <div>
@@ -1102,15 +1065,15 @@ export default function HealthcareSystemClient() {
 
           {/* Center Connected Arrow */}
           <div className="lg:col-span-1 flex items-center justify-center py-2 lg:py-0">
-            <div className="w-12 h-12 rounded-full bg-[#075BFA] text-white flex items-center justify-center shadow-[0_6px_20px_rgba(7,91,250,0.40)]">
+            <div className="w-12 h-12 rounded-full bg-[#075BFA] text-white flex items-center justify-center">
               <FiArrowRight className="w-6 h-6 stroke-[2.5]" />
             </div>
           </div>
 
           {/* Card 2: The Nisschay Solution */}
-          <div className="lg:col-span-5 p-7 sm:p-9 rounded-[2rem] bg-gradient-to-b from-[#FFFFFF] to-[#F5F8FF] border-2 border-[#075BFA]/30 shadow-[0_20px_48px_rgba(7,91,250,0.10)] relative overflow-hidden">
+          <div className="lg:col-span-5 p-7 sm:p-9 rounded-[26px] bg-gradient-to-b from-[#FFFFFF] to-[#F4F8FF] border border-[#075BFA]/30 relative overflow-hidden">
             <div className="flex items-center gap-3.5 mb-5">
-              <div className="w-11 h-11 rounded-2xl bg-[#075BFA] text-white flex items-center justify-center shrink-0 shadow-md">
+              <div className="w-11 h-11 rounded-2xl bg-[#075BFA] text-white flex items-center justify-center shrink-0">
                 <HiOutlineSparkles className="w-6 h-6" />
               </div>
               <div>
@@ -1144,37 +1107,41 @@ export default function HealthcareSystemClient() {
       {/* =============================================================
           SECTION 03: KEY FEATURES (9 CARDS IN 3X3 GRID)
       ============================================================= */}
-      <section id="features" className="py-16 sm:py-20 lg:py-28 px-5 sm:px-8 max-w-7xl mx-auto relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 mb-3">
-            <span className="w-4 h-[2px] bg-[#075BFA]" />
-            <span className="text-xs font-mono font-bold tracking-[0.20em] text-[#075BFA] uppercase">
-              KEY FEATURES
-            </span>
-            <span className="w-4 h-[2px] bg-[#075BFA]" />
+      <section id="features" className="py-16 sm:py-20 lg:py-24 px-5 sm:px-8 max-w-7xl mx-auto relative z-10 border-t border-slate-200/70">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12 sm:mb-14">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-3 mb-4">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#075BFA] shadow-[0_0_0_4px_rgba(7,91,250,0.14)]" aria-hidden="true" />
+              <span className="h-px w-8 bg-[#075BFA]/40" aria-hidden="true" />
+              <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-[#075BFA] uppercase">
+                KEY FEATURES
+              </span>
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-black text-[#0047E8] tracking-tight leading-[1.08] font-[family-name:var(--font-outfit)]">
+              Everything you need to run a modern healthcare setup.
+            </h2>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#07142F] tracking-tight leading-[1.14] font-[family-name:var(--font-outfit)]">
-            Everything you need to run a modern healthcare setup.
-          </h2>
-          <p className="text-[#52647E] text-base sm:text-lg mt-4 leading-relaxed">
-            Engineered modularly so clinics, diagnostic centers, and multi-specialty hospitals can activate exactly what they need.
-          </p>
+          <div className="lg:col-span-5">
+            <p className="border-l-2 border-[#075BFA] pl-4 sm:pl-5 text-[#52647E] text-sm sm:text-base lg:text-[17px] leading-relaxed">
+              Engineered modularly so clinics, diagnostic centers, and multi-specialty hospitals can activate exactly what they need.
+            </p>
+          </div>
         </div>
 
-        {/* 3x3 Grid of 9 Cards matching design reference */}
+        {/* 3x3 Grid of 9 Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
           {FEATURES.map((feat) => {
             const Icon = feat.icon;
             return (
               <div
                 key={feat.id}
-                className="group p-6 sm:p-7 rounded-[1.75rem] bg-white border border-slate-200 hover:border-[#075BFA]/40 shadow-[0_4px_20px_rgba(7,20,47,0.03)] hover:shadow-[0_16px_36px_rgba(7,91,250,0.10)] transition-all duration-300 flex flex-col justify-between"
+                className="group p-6 sm:p-7 rounded-[26px] bg-white border border-slate-200 hover:border-[#075BFA]/40 transition-colors duration-200 flex flex-col justify-between"
               >
                 <div>
-                  {/* Top Bar with Icon & Tag */}
                   <div className="flex items-center justify-between mb-5">
-                    <div className="w-12 h-12 rounded-2xl bg-[#075BFA]/[0.08] group-hover:bg-[#075BFA] text-[#075BFA] group-hover:text-white flex items-center justify-center transition-all duration-300 border border-[#075BFA]/20 group-hover:scale-105">
+                    <div className="w-12 h-12 rounded-2xl bg-[#075BFA]/[0.08] group-hover:bg-[#075BFA] text-[#075BFA] group-hover:text-white flex items-center justify-center transition-colors duration-200 border border-[#075BFA]/20">
                       <Icon className="w-6 h-6 stroke-[2.2]" />
                     </div>
 
@@ -1190,18 +1157,15 @@ export default function HealthcareSystemClient() {
                     </div>
                   </div>
 
-                  {/* Feature Title */}
                   <h3 className="text-lg sm:text-xl font-bold text-[#07142F] group-hover:text-[#075BFA] transition-colors mb-2.5">
                     {feat.title}
                   </h3>
 
-                  {/* Feature Description */}
                   <p className="text-[#52647E] text-sm leading-relaxed mb-4">
                     {feat.description}
                   </p>
                 </div>
 
-                {/* Micro Detail */}
                 <div className="pt-3.5 border-t border-slate-100 flex items-center gap-2 text-xs text-[#07142F]/75 font-medium">
                   <FiCheck className="w-3.5 h-3.5 text-[#075BFA] shrink-0" />
                   <span>{feat.detail}</span>
@@ -1215,35 +1179,39 @@ export default function HealthcareSystemClient() {
       {/* =============================================================
           SECTION 04: HOW IT WORKS (5-STEP WORKFLOW FROM BOOKING TO FOLLOW-UP)
       ============================================================= */}
-      <section id="how-it-works" className="py-16 sm:py-20 lg:py-28 px-5 sm:px-8 max-w-7xl mx-auto relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 mb-3">
-            <span className="w-4 h-[2px] bg-[#075BFA]" />
-            <span className="text-xs font-mono font-bold tracking-[0.20em] text-[#075BFA] uppercase">
-              HOW IT WORKS
-            </span>
-            <span className="w-4 h-[2px] bg-[#075BFA]" />
+      <section id="how-it-works" className="py-16 sm:py-20 lg:py-24 px-5 sm:px-8 max-w-7xl mx-auto relative z-10 border-t border-slate-200/70">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12 sm:mb-14">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-3 mb-4">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#075BFA] shadow-[0_0_0_4px_rgba(7,91,250,0.14)]" aria-hidden="true" />
+              <span className="h-px w-8 bg-[#075BFA]/40" aria-hidden="true" />
+              <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-[#075BFA] uppercase">
+                HOW IT WORKS
+              </span>
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-black text-[#0047E8] tracking-tight leading-[1.08] font-[family-name:var(--font-outfit)]">
+              A simple and connected workflow from booking to follow-up.
+            </h2>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#07142F] tracking-tight leading-[1.14] font-[family-name:var(--font-outfit)]">
-            A simple and connected workflow from booking to follow-up.
-          </h2>
-          <p className="text-[#52647E] text-base sm:text-lg mt-4 leading-relaxed">
-            Every step is linked in real-time so your patients enjoy zero waiting frustration and your staff avoids manual chaos.
-          </p>
+          <div className="lg:col-span-5">
+            <p className="border-l-2 border-[#075BFA] pl-4 sm:pl-5 text-[#52647E] text-sm sm:text-base lg:text-[17px] leading-relaxed">
+              Every step is linked in real-time so your patients enjoy zero waiting frustration and your staff avoids manual chaos.
+            </p>
+          </div>
         </div>
 
-        {/* 5 Connected Steps Horizontal Scroll / Grid */}
+        {/* 5 Connected Steps */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 relative">
           {WORKFLOW_STEPS.map((step, idx) => {
             const Icon = step.icon;
             return (
               <div
                 key={step.step}
-                className="relative p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-[0_4px_16px_rgba(7,20,47,0.03)] flex flex-col justify-between hover:border-[#075BFA]/40 transition-all group"
+                className="relative p-5 sm:p-6 rounded-[22px] bg-white border border-slate-200 flex flex-col justify-between hover:border-[#075BFA]/40 transition-colors group"
               >
                 <div>
-                  {/* Step Number & Icon */}
                   <div className="flex items-center justify-between mb-4">
                     <span className="w-8 h-8 rounded-full bg-[#075BFA]/[0.08] text-[#075BFA] font-mono font-bold text-xs flex items-center justify-center border border-[#075BFA]/20">
                       {step.step}
@@ -1264,7 +1232,6 @@ export default function HealthcareSystemClient() {
                   </p>
                 </div>
 
-                {/* Arrow indicator for desktop steps */}
                 {idx < WORKFLOW_STEPS.length - 1 && (
                   <div className="hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 z-20 text-[#075BFA]">
                     <FiChevronRight className="w-5 h-5 stroke-[2.5]" />
@@ -1277,49 +1244,58 @@ export default function HealthcareSystemClient() {
       </section>
 
       {/* =============================================================
-          SECTION 05: PRODUCT EXPERIENCE (EXACT 4-CARD STAGE FROM REFERENCE)
+          SECTION 05: PRODUCT EXPERIENCE
       ============================================================= */}
-      <section id="experience" className="py-16 sm:py-20 lg:py-28 px-5 sm:px-8 max-w-7xl mx-auto relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 mb-3">
-            <span className="w-4 h-[2px] bg-[#075BFA]" />
-            <span className="text-xs font-mono font-bold tracking-[0.20em] text-[#075BFA] uppercase">
-              PRODUCT EXPERIENCE
-            </span>
-            <span className="w-4 h-[2px] bg-[#075BFA]" />
+      <section id="experience" className="py-16 sm:py-20 lg:py-24 px-5 sm:px-8 max-w-7xl mx-auto relative z-10 border-t border-slate-200/70">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10 sm:mb-14">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-3 mb-4">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#075BFA] shadow-[0_0_0_4px_rgba(7,91,250,0.14)]" aria-hidden="true" />
+              <span className="h-px w-8 bg-[#075BFA]/40" aria-hidden="true" />
+              <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-[#075BFA] uppercase">
+                PRODUCT EXPERIENCE
+              </span>
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-black text-[#0047E8] tracking-tight leading-[1.08] font-[family-name:var(--font-outfit)]">
+              Explore the platform in action.
+            </h2>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#07142F] tracking-tight leading-[1.14] font-[family-name:var(--font-outfit)]">
-            Explore the platform in action.
-          </h2>
-          <p className="text-[#52647E] text-base sm:text-lg mt-4 leading-relaxed">
-            A unified operating system covering online patient booking, real-time waiting tokens, clinic dashboards, and daily automated reports.
-          </p>
+          <div className="lg:col-span-5">
+            <p className="border-l-2 border-[#075BFA] pl-4 sm:pl-5 text-[#52647E] text-sm sm:text-base lg:text-[17px] leading-relaxed">
+              A unified operating system covering online patient booking, real-time waiting tokens, clinic dashboards, and daily automated reports.
+            </p>
+          </div>
         </div>
 
-        {/* 4-Card Stage Matching Reference Image */}
         <ProductExperienceStage />
       </section>
 
       {/* =============================================================
           SECTION 06: BUILT FOR YOUR TEAM (3 ROLES)
       ============================================================= */}
-      <section id="team" className="py-16 sm:py-20 lg:py-28 px-5 sm:px-8 max-w-7xl mx-auto relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 mb-3">
-            <span className="w-4 h-[2px] bg-[#075BFA]" />
-            <span className="text-xs font-mono font-bold tracking-[0.20em] text-[#075BFA] uppercase">
-              BUILT FOR YOUR TEAM
-            </span>
-            <span className="w-4 h-[2px] bg-[#075BFA]" />
+      <section id="team" className="py-16 sm:py-20 lg:py-24 px-5 sm:px-8 max-w-7xl mx-auto relative z-10 border-t border-slate-200/70">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12 sm:mb-14">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-3 mb-4">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#075BFA] shadow-[0_0_0_4px_rgba(7,91,250,0.14)]" aria-hidden="true" />
+              <span className="h-px w-8 bg-[#075BFA]/40" aria-hidden="true" />
+              <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-[#075BFA] uppercase">
+                BUILT FOR YOUR TEAM
+              </span>
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-black text-[#0047E8] tracking-tight leading-[1.08] font-[family-name:var(--font-outfit)]">
+              A complete solution for every role in your clinic.
+            </h2>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#07142F] tracking-tight leading-[1.14] font-[family-name:var(--font-outfit)]">
-            A complete solution for every role in your clinic.
-          </h2>
-          <p className="text-[#52647E] text-base sm:text-lg mt-4 leading-relaxed">
-            Tailored workspaces and permissions so doctors, receptionists, and administrators work with zero friction.
-          </p>
+          <div className="lg:col-span-5">
+            <p className="border-l-2 border-[#075BFA] pl-4 sm:pl-5 text-[#52647E] text-sm sm:text-base lg:text-[17px] leading-relaxed">
+              Tailored workspaces and permissions so doctors, receptionists, and administrators work with zero friction.
+            </p>
+          </div>
         </div>
 
         {/* 3 Role Cards */}
@@ -1329,7 +1305,7 @@ export default function HealthcareSystemClient() {
             return (
               <div
                 key={role.role}
-                className="p-7 sm:p-8 rounded-[2rem] bg-white border border-slate-200 hover:border-[#075BFA]/40 shadow-[0_4px_24px_rgba(7,20,47,0.04)] hover:shadow-[0_16px_40px_rgba(7,91,250,0.10)] transition-all flex flex-col justify-between"
+                className="p-7 sm:p-8 rounded-[26px] bg-white border border-slate-200 hover:border-[#075BFA]/40 transition-colors flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
@@ -1358,7 +1334,7 @@ export default function HealthcareSystemClient() {
                 <div className="pt-4 border-t border-slate-100">
                   <Link
                     href={`/contact?role=${encodeURIComponent(role.role)}&service=healthcare-management-system`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#075BFA] hover:text-[#0047D6] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#075BFA] hover:text-[#0047E8] transition-colors"
                   >
                     <span>Request {role.role} Walkthrough</span>
                     <FiArrowRight className="w-3.5 h-3.5" />
@@ -1371,93 +1347,61 @@ export default function HealthcareSystemClient() {
       </section>
 
       {/* =============================================================
-          SECTION 07: FINAL CTA (HIGH-CONTRAST SOLID DEEP NAVY QUALITY)
+          SECTION 07: FINAL CTA (FULL-BLEED SINGLE-COLOUR #075BFA BANNER)
       ============================================================= */}
-      <section className="py-16 sm:py-20 lg:py-24 px-5 sm:px-8 max-w-7xl mx-auto relative z-10">
-        <div 
-          className="relative rounded-[2.25rem] sm:rounded-[2.75rem] p-8 sm:p-12 lg:p-16 overflow-hidden shadow-[0_32px_80px_rgba(7,20,47,0.35)] border border-slate-700/70"
-          style={{ 
-            backgroundColor: "#07142F", 
-            color: "#FFFFFF",
-            background: "linear-gradient(135deg, #07142F 0%, #0A1C3B 55%, #07142F 100%)" 
-          }}
-        >
-          {/* Subtle electric blue & teal ambient glows */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#075BFA]/25 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-500/15 rounded-full blur-2xl pointer-events-none" />
-
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8 lg:gap-12">
-            
-            {/* Left side with Eyebrow, 3D icon & high-contrast copy */}
+      <section className="relative z-10 w-full py-10 sm:py-14 lg:py-16 bg-white select-none">
+        <div className="w-full bg-[#075BFA] text-white py-16 sm:py-20 lg:py-24 px-5 sm:px-8">
+          <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-8 lg:gap-12">
+            {/* Left side */}
             <div className="flex-1 max-w-3xl">
-              {/* Eyebrow - matching site standard */}
-              <div className="inline-flex items-center gap-2 mb-3">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#075BFA] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#075BFA]" />
-                </span>
-                <span className="w-5 h-[2px] bg-[#075BFA]" aria-hidden="true" />
-                <span className="text-[11px] font-mono font-bold tracking-[0.22em] text-[#075BFA] uppercase">
+              <div className="inline-flex items-center gap-3 mb-4">
+                <span className="w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_0_4px_rgba(255,255,255,0.2)]" aria-hidden="true" />
+                <span className="h-px w-8 bg-white/45" aria-hidden="true" />
+                <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-white/95 uppercase">
                   HEALTHCARE DIGITIZATION
                 </span>
               </div>
 
-              {/* Headline */}
-              <h2 className="text-2xl sm:text-4xl lg:text-[44px] font-black text-white tracking-tight leading-[1.14] font-[family-name:var(--font-outfit)]">
-                Ready to digitize your{" "}
-                <span className="relative inline-block text-[#075BFA]">
-                  clinic or hospital?
-                  {/* Underline Arc */}
-                  <svg
-                    className="absolute -bottom-1 left-0 w-full h-2.5 text-[#075BFA] pointer-events-none"
-                    viewBox="0 0 200 10"
-                    fill="none"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                  >
-                    <path d="M2 7C50 2 150 2 198 7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                  </svg>
-                </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-black text-white tracking-tight leading-[1.08] font-[family-name:var(--font-outfit)]">
+                Ready to digitize your clinic or hospital?
               </h2>
 
-              {/* Supporting Paragraph */}
-              <p className="text-slate-200 text-sm sm:text-base lg:text-lg mt-3 max-w-2xl leading-relaxed font-normal">
+              <p className="border-l-2 border-white/45 pl-4 sm:pl-5 text-white/90 text-sm sm:text-base lg:text-lg mt-4 max-w-2xl leading-relaxed font-normal">
                 See how Nisschay&apos;s connected Healthcare Platform can streamline appointments, eliminate waiting lines, and automate daily records.
               </p>
 
-              {/* Three Supporting Points (matching previous CTA standard) */}
-              <div className="flex flex-wrap items-center gap-3 sm:gap-6 mt-6 pt-5 border-t border-slate-700/60">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-6 mt-6 pt-5 border-t border-white/20">
                 <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-400 text-xs shadow-2xs">
+                  <div className="w-7 h-7 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center text-white text-xs">
                     <FiDatabase className="w-3.5 h-3.5" />
                   </div>
-                  <span className="text-xs font-semibold text-slate-200">100% Dedicated Database</span>
+                  <span className="text-xs font-semibold text-white">100% Dedicated Database</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg bg-teal-500/15 border border-teal-400/30 flex items-center justify-center text-teal-400 text-xs shadow-2xs">
+                  <div className="w-7 h-7 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center text-white text-xs">
                     <FiActivity className="w-3.5 h-3.5" />
                   </div>
-                  <span className="text-xs font-semibold text-slate-200">Live WhatsApp &amp; Queue Sync</span>
+                  <span className="text-xs font-semibold text-white">Live WhatsApp &amp; Queue Sync</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-xs shadow-2xs">
+                  <div className="w-7 h-7 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center text-white text-xs">
                     <FiCheck className="w-3.5 h-3.5" />
                   </div>
-                  <span className="text-xs font-semibold text-slate-200">Deployment in 48 Hours</span>
+                  <span className="text-xs font-semibold text-white">Deployment in 48 Hours</span>
                 </div>
               </div>
             </div>
 
-            {/* Right side CTA Button with High Contrast & Hover Elevation */}
+            {/* Right side CTA Button */}
             <div className="shrink-0 flex flex-col items-start lg:items-end gap-2">
               <Link
                 href="/contact?service=healthcare-management-system"
-                className="group inline-flex items-center gap-3 px-8 sm:px-9 py-4 rounded-full bg-[#075BFA] hover:bg-[#0047D6] text-white font-bold text-sm sm:text-base tracking-wide transition-all shadow-[0_8px_24px_rgba(7,91,250,0.40)] hover:shadow-[0_12px_32px_rgba(7,91,250,0.50)] hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer whitespace-nowrap"
+                className="group inline-flex items-center gap-3 px-8 sm:px-9 py-4 rounded-full bg-white hover:bg-slate-50 text-[#075BFA] font-bold text-sm sm:text-base tracking-wide transition-colors active:scale-[0.98] cursor-pointer whitespace-nowrap"
               >
                 <span>Book a Demo</span>
                 <FiArrowUpRight className="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform stroke-[2.5]" />
               </Link>
-              <span className="text-[11px] text-slate-400 font-medium">
+              <span className="text-[11px] text-white/80 font-medium">
                 No credit card required • Personalized walkthrough
               </span>
             </div>

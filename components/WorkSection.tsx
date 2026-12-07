@@ -10,21 +10,7 @@ import {
     FiFileText, 
     FiPrinter
 } from "react-icons/fi";
-import { Caveat } from "next/font/google";
 import { useReducedMotion } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-
-if (typeof window !== "undefined") {
-    gsap.registerPlugin(ScrollTrigger, useGSAP);
-}
-
-const caveat = Caveat({
-    subsets: ["latin"],
-    weight: ["400", "700"],
-    display: "swap",
-});
 
 // =========================================================================
 // PROJECT DATA (EXACTLY 3 PROJECTS AS SPECIFIED)
@@ -679,7 +665,7 @@ export default function WorkSection() {
     const scrollToProject = useCallback((index: number) => {
         const el = cardWrapperRefs.current[index];
         if (el) {
-            const offset = 100;
+            const offset = 92;
             const bodyRect = document.body.getBoundingClientRect().top;
             const elementRect = el.getBoundingClientRect().top;
             const elementPosition = elementRect - bodyRect;
@@ -691,91 +677,25 @@ export default function WorkSection() {
         }
     }, []);
 
-    useGSAP(
-        () => {
-            const cards = cardRefs.current;
-            const wrappers = cardWrapperRefs.current;
-            if (!cards || cards.length === 0) return;
+    useEffect(() => {
+        const wrappers = cardWrapperRefs.current.filter(Boolean) as HTMLDivElement[];
+        if (wrappers.length === 0) return;
 
-            cards.forEach((card, idx) => {
-                if (!card) return;
-                const wrapper = wrappers[idx];
-
-                // Update active index on scroll
-                if (wrapper) {
-                    ScrollTrigger.create({
-                        trigger: wrapper,
-                        start: "top 60%",
-                        end: "bottom 40%",
-                        onEnter: () => setActiveIdx(idx),
-                        onEnterBack: () => setActiveIdx(idx),
-                    });
-                }
-
-                // 1. ZOOM-IN EFFECT: As card scrolls in, it zooms up from 0.90 to 1.0 (gets big)
-                if (idx > 0) {
-                    gsap.fromTo(
-                        card,
-                        {
-                            scale: 0.90,
-                            opacity: 0.85,
-                            y: 35,
-                        },
-                        {
-                            scale: 1,
-                            opacity: 1,
-                            y: 0,
-                            ease: "power2.out",
-                            scrollTrigger: {
-                                trigger: card,
-                                start: "top 85%",
-                                end: "top 35%",
-                                scrub: true,
-                            },
-                        }
-                    );
-                }
-
-                // 2. SCALE-DOWN EFFECT: As user scrolls to next card, this card shrinks to 0.93 (1st gets small, 2nd gets big)
-                if (idx < cards.length - 1) {
-                    const nextWrapper = wrappers[idx + 1];
-                    if (nextWrapper) {
-                        gsap.to(card, {
-                            scale: 0.93,
-                            opacity: 0.70,
-                            transformOrigin: "center center",
-                            ease: "power1.inOut",
-                            scrollTrigger: {
-                                trigger: nextWrapper,
-                                start: "top 75%",
-                                end: "top 25%",
-                                scrub: true,
-                            },
-                        });
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const idx = wrappers.indexOf(entry.target as HTMLDivElement);
+                        if (idx !== -1) setActiveIdx(idx);
                     }
-                }
+                });
+            },
+            { threshold: 0.55 }
+        );
 
-                // 3. FADE DEEP BACKGROUND: When 3rd card arrives, fade 1st card out so text never clashes
-                if (idx < cards.length - 2) {
-                    const thirdWrapper = wrappers[idx + 2];
-                    if (thirdWrapper) {
-                        gsap.to(card, {
-                            opacity: 0,
-                            scale: 0.88,
-                            ease: "power1.inOut",
-                            scrollTrigger: {
-                                trigger: thirdWrapper,
-                                start: "top 70%",
-                                end: "top 30%",
-                                scrub: true,
-                            },
-                        });
-                    }
-                }
-            });
-        },
-        { scope: sectionRef }
-    );
+        wrappers.forEach((el) => observer.observe(el));
+        return () => observer.disconnect();
+    }, []);
 
     const mockups = [
         <HealthcareDashboardMockup key="mockup-1" />,
@@ -783,72 +703,42 @@ export default function WorkSection() {
         <AIAutomationDashboardMockup key="mockup-3" />
     ];
 
+    const renderEditorialTitle = (title: string) => {
+        const words = title.split(" ");
+        if (words.length <= 1) return title;
+        const splitAt = words[1] === "&" ? 2 : 1;
+        const lead = words.slice(0, splitAt).join(" ");
+        const accent = words.slice(splitAt).join(" ");
+        return (
+            <>
+                {lead} <span className="text-[#0047E8]">{accent}</span>
+            </>
+        );
+    };
+
     return (
         <section 
             ref={sectionRef}
             id="selected-work" 
-            className="relative w-full bg-transparent text-[#07142F] scroll-mt-20 selection:bg-[#075BFA]/10 selection:text-[#075BFA]"
+            className="relative w-full bg-[#F5F8FF] text-[#07142F] scroll-mt-20 selection:bg-[#075BFA]/10 selection:text-[#075BFA]"
         >
-            {/* Background Texture & Ambient Warmth */}
-            <div 
-                className="absolute inset-0 pointer-events-none opacity-[0.035] mix-blend-multiply"
-                style={{
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='portfolioGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23portfolioGrain)'/%3E%3C/svg%3E")`,
-                    backgroundRepeat: "repeat",
-                }}
-                aria-hidden="true" 
-            />
-
             {/* =============================================================
-                1. SECTION INTRODUCTION (MATCHING WEBSITE BRAND CONSISTENCY)
+                1. PROJECT NAVIGATION BAR (PORTFOLIO EDITORIAL SYSTEM)
             ============================================================= */}
-            <div className="pt-24 sm:pt-28 md:pt-32 pb-10 sm:pb-14 px-5 sm:px-8 max-w-5xl mx-auto text-center relative z-10">
-                {/* Eyebrow Label with Dual Electric-Blue Lines matching site standard */}
-                <div className="inline-flex items-center justify-center gap-2.5 mb-3.5 sm:mb-4">
-                    <span className="w-5 sm:w-6 h-[2px] bg-[#075BFA]" aria-hidden="true" />
-                    <span className="text-xs sm:text-[13px] font-mono font-bold tracking-[0.22em] text-[#075BFA] uppercase">
-                        SELECTED PROJECTS
+            <div className="pt-8 sm:pt-10 pb-5 sm:pb-6 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto relative z-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-slate-200/80">
+                <div className="inline-flex items-center gap-3">
+                    <span
+                        className="w-2.5 h-2.5 rounded-full bg-[#075BFA] shadow-[0_0_0_4px_rgba(7,91,250,0.14)]"
+                        aria-hidden="true"
+                    />
+                    <span className="h-px w-8 bg-[#075BFA]/40" aria-hidden="true" />
+                    <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-[#075BFA] uppercase">
+                        CASE STUDIES · 01–03
                     </span>
-                    <span className="w-5 sm:w-6 h-[2px] bg-[#075BFA]" aria-hidden="true" />
                 </div>
 
-                {/* Simple, High-Impact Semantic H2 with Nisschay curved underline accent */}
-                <h2 
-                    className="font-display font-black text-2xl sm:text-4xl md:text-[42px] lg:text-[46px] text-[#07142F] tracking-tight leading-[1.14] mb-3 sm:mb-3.5"
-                >
-                    Software built to{" "}
-                    <span className="relative inline-block text-[#075BFA] whitespace-nowrap">
-                        power your business.
-                        {/* Curved Underline Brush Stroke matching brand */}
-                        <svg
-                            className="absolute -bottom-1 sm:-bottom-1.5 left-0 w-full h-2 sm:h-2.5 text-[#075BFA] pointer-events-none"
-                            viewBox="0 0 160 12"
-                            fill="none"
-                            preserveAspectRatio="none"
-                            aria-hidden="true"
-                        >
-                            <path
-                                d="M2 9C40 2 120 2 158 9"
-                                stroke="currentColor"
-                                strokeWidth="3.6"
-                                strokeLinecap="round"
-                            />
-                        </svg>
-                    </span>
-                </h2>
-
-                {/* Subline featuring the word 'Nisschay' in handcrafted Caveat script */}
-                <p className={`${caveat.className} text-xl sm:text-2xl md:text-[26px] font-bold text-[#075BFA] mb-3 sm:mb-4 leading-tight`}>
-                    Engineered with purpose by Nisschay.
-                </p>
-
-                {/* Section Description */}
-                <p className="text-slate-600 font-sans text-[14.5px] sm:text-[16px] max-w-2xl mx-auto leading-relaxed font-normal mb-8">
-                    Explore selected healthcare, education, and AI automation systems designed and delivered to solve real operational bottlenecks.
-                </p>
-
-                {/* Interactive Progress Indicator Tabs Floating Bar (Premium Glassmorphism Effect) */}
-                <div className="inline-flex items-center justify-center gap-1.5 p-1.5 rounded-full bg-white/55 backdrop-blur-xl border border-white/80 shadow-[0_8px_32px_rgba(7,20,47,0.08),inset_0_1.5px_1px_rgba(255,255,255,0.95),inset_0_-1px_1px_rgba(0,0,0,0.03)] z-40 relative">
+                {/* Interactive Progress Indicator Tabs Floating Bar */}
+                <div className="inline-flex flex-wrap items-center justify-start sm:justify-center gap-1.5 p-1.5 rounded-full bg-white/85 backdrop-blur-md border border-slate-200/90 shadow-[0_8px_28px_rgba(7,20,47,0.05)] z-40 relative">
                     {PROJECTS.map((proj, idx) => {
                         const isActive = activeIdx === idx;
                         const isCompleted = activeIdx > idx;
@@ -860,10 +750,10 @@ export default function WorkSection() {
                                 onClick={() => scrollToProject(idx)}
                                 className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-semibold transition-all duration-300 cursor-pointer ${
                                     isActive 
-                                        ? "bg-[#075BFA] text-white shadow-[0_4px_16px_rgba(7,91,250,0.40),inset_0_1px_1px_rgba(255,255,255,0.4)] scale-105" 
+                                        ? "bg-[#075BFA] text-white" 
                                         : isCompleted 
-                                            ? "bg-white/75 backdrop-blur-md text-[#075BFA] border border-[#075BFA]/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)] hover:bg-white/95" 
-                                            : "bg-transparent text-[#52647E] hover:text-[#07142F] hover:bg-white/45 backdrop-blur-sm"
+                                            ? "bg-[#EFF6FF] text-[#075BFA] border border-[#075BFA]/20" 
+                                            : "bg-transparent text-[#52647E] hover:text-[#07142F] hover:bg-slate-50"
                                 }`}
                             >
                                 {isCompleted ? (
@@ -879,115 +769,124 @@ export default function WorkSection() {
             </div>
 
             {/* =============================================================
-                2. SEPARATE CARDS WITH SCROLL ZOOM-IN & SCALE-DOWN (TASTESKILL STYLE)
-                Each card placed one by one down the scroll with sticky zoom choreography
+                2. FULL-SCREEN CARD SECTIONS (SECTION-OVER-SECTION CURTAIN)
+                Each card acts like a full-screen sticky section that cleanly
+                covers the previous card on scroll, matching Hero -> Services.
             ============================================================= */}
-            <div className="max-w-6xl mx-auto px-5 sm:px-8 xl:px-10 pb-28 sm:pb-36 relative z-10 space-y-12 sm:space-y-16 lg:space-y-24">
+            <div className="relative w-full">
                 {PROJECTS.map((project, idx) => (
-                    <div
-                        key={project.number}
-                        ref={(el) => { cardWrapperRefs.current[idx] = el; }}
-                        className="sticky top-24 sm:top-28 lg:top-32 w-full"
-                        style={{
-                            top: `calc(5.5rem + ${idx * 16}px)`,
-                            zIndex: 10 + idx * 10,
-                        }}
-                    >
-                        <article
-                            ref={(el) => { cardRefs.current[idx] = el; }}
-                            className="w-full rounded-[2rem] sm:rounded-[2.25rem] bg-gradient-to-b from-[#FFFFFF] via-[#FAF9F5] to-[#F7F5EE] border border-[#E2D9CC] shadow-[0_20px_50px_-10px_rgba(7,20,47,0.08),0_4px_16px_rgba(7,20,47,0.03)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 p-6 sm:p-9 xl:p-11 gap-8 xl:gap-10 items-center select-none"
+                    <React.Fragment key={project.number}>
+                        <div
+                            ref={(el) => { cardWrapperRefs.current[idx] = el; }}
+                            className="md:sticky md:top-0 w-full min-h-screen flex flex-col justify-center bg-gradient-to-b from-[#FFFFFF] via-[#F8FAFF] to-[#F1F6FF] rounded-t-[32px] sm:rounded-t-[44px] border-t border-slate-200/70 shadow-[0_-10px_30px_rgba(7,20,47,0.06)] pt-[88px] sm:pt-[96px] pb-6 sm:pb-8 px-4 sm:px-6 lg:px-8 transform-gpu will-change-transform"
                             style={{
-                                transformOrigin: "center top",
-                                willChange: "transform, opacity",
+                                zIndex: 10 + idx * 10,
                             }}
                         >
-                            {/* Subtle top specular glass rim */}
-                            <span className="absolute inset-x-8 top-0 h-[1px] bg-gradient-to-r from-transparent via-white to-transparent pointer-events-none z-20" aria-hidden="true" />
+                            {/* OUTER FROSTED GLASS BORDER BEZEL (CRISP COOL ICE-BLUE) */}
+                            <div
+                                ref={(el) => { cardRefs.current[idx] = el; }}
+                                className="max-w-[1440px] mx-auto w-full lg:h-[calc(100vh-8rem)] lg:min-h-[540px] lg:max-h-[780px] rounded-[28px] sm:rounded-[34px] p-2.5 sm:p-3 bg-gradient-to-br from-white via-[#EFF6FF] to-[#DBEAFE] border border-[#075BFA]/20 shadow-[0_14px_38px_-12px_rgba(7,20,47,0.09),0_0_0_1px_rgba(7,91,250,0.14),inset_0_1px_1px_rgba(255,255,255,1)] flex"
+                            >
+                            {/* INNER FULL EDITORIAL CARD (SOLID #FFFFFF) */}
+                            <article className="w-full h-full rounded-[20px] sm:rounded-[24px] bg-white border border-slate-200/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12 p-6 sm:p-8 lg:px-10 lg:py-8 gap-6 lg:gap-10 items-center select-none relative">
+                                {/* Subtle top specular rim */}
+                                <span
+                                    className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#075BFA]/30 to-transparent pointer-events-none z-20"
+                                    aria-hidden="true"
+                                />
 
-                            {/* Left Column: Clean Project Details */}
-                            <div className="lg:col-span-5 flex flex-col justify-between h-full pr-0 lg:pr-2 py-1 sm:py-2 relative z-10 space-y-6">
-                                <div className="space-y-4">
-                                    {/* Category Eyebrow: Matches Image 1 */}
-                                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#075BFA]/[0.08] border border-[#075BFA]/20">
-                                        <span className="w-1.5 h-1.5 rounded-full bg-[#075BFA] animate-pulse" aria-hidden="true" />
-                                        <span className="text-[11px] font-mono font-bold tracking-[0.18em] text-[#075BFA] uppercase">
-                                            {project.number} &nbsp;•&nbsp; {project.category}
-                                        </span>
+                                {/* Left Column: Hero-Matched Editorial Details */}
+                                <div className="lg:col-span-5 flex flex-col justify-between h-full py-1 sm:py-2 relative z-10 space-y-6">
+                                    <div className="space-y-5">
+                                        {/* Signature Editorial Eyebrow */}
+                                        <div className="inline-flex items-center gap-2.5">
+                                            <span
+                                                className="w-2 h-2 rounded-full bg-[#075BFA] shadow-[0_0_0_4px_rgba(7,91,250,0.12)]"
+                                                aria-hidden="true"
+                                            />
+                                            <span className="h-px w-6 bg-[#075BFA]/40" aria-hidden="true" />
+                                            <span className="text-[11px] font-bold tracking-[0.2em] text-[#075BFA] uppercase">
+                                                {project.number} · {project.category}
+                                            </span>
+                                        </div>
+
+                                        {/* Editorial Display Heading */}
+                                        <h3 className="text-3xl sm:text-4xl xl:text-[44px] font-black text-[#07142F] tracking-tight leading-[1.07] font-display font-[family-name:var(--font-outfit)]">
+                                            {renderEditorialTitle(project.title)}
+                                        </h3>
+
+                                        {/* Vertical Accent Copy Block */}
+                                        <div className="border-l-2 border-[#075BFA] pl-4 space-y-2 max-w-lg">
+                                            {project.subheading && (
+                                                <p className="text-[#07142F] font-semibold text-base sm:text-[17px] leading-snug">
+                                                    {project.subheading}
+                                                </p>
+                                            )}
+                                            <p className="text-[#52647E] text-sm sm:text-[15px] leading-relaxed font-normal">
+                                                {project.description}
+                                            </p>
+                                        </div>
+
+                                        {/* Clean Tech Stack Tags */}
+                                        <div className="flex flex-wrap gap-2 pt-1">
+                                            {project.tech.map((item) => (
+                                                <span
+                                                    key={item}
+                                                    className="px-3 py-1 rounded-full bg-[#F8FAFC] border border-slate-200/90 text-xs font-medium text-[#52647E]"
+                                                >
+                                                    {item}
+                                                </span>
+                                            ))}
+                                        </div>
                                     </div>
 
-                                    {/* Project Title: Clean, Bold, Authoritative */}
-                                    <h3 
-                                        className="text-2xl sm:text-3xl lg:text-4xl xl:text-[40px] font-black text-[#07142F] tracking-tight leading-[1.10] font-display font-[family-name:var(--font-outfit)]"
-                                    >
-                                        {project.title}
-                                    </h3>
-
-                                    {/* Subheading: Signature Blue Handwritten Script (as shown in Image 1) */}
-                                    {project.subheading && (
-                                        <p className={`${caveat.className} text-xl sm:text-2xl text-[#075BFA] font-bold tracking-wide -mt-1`}>
-                                            {project.subheading}
-                                        </p>
-                                    )}
-
-                                    {/* Small, Concise Plain-English Explanation */}
-                                    <p className="text-[#52647E] text-sm sm:text-base leading-relaxed font-normal max-w-md">
-                                        {project.description}
-                                    </p>
-                                </div>
-
-                                {/* Compact Premium CTA Buttons */}
-                                <div className="pt-4 sm:pt-6 border-t border-[#EAE3D6] flex flex-wrap items-center gap-3">
-                                    {idx === 0 ? (
-                                        <>
-                                            <Link
-                                                href="/portfolio/healthcare-management-system"
-                                                className="group relative inline-flex items-center gap-2 pl-4 pr-3 py-2.5 rounded-full bg-[#075BFA] hover:bg-[#0047D6] text-white transition-all duration-300 shadow-[0_4px_14px_rgba(7,91,250,0.32)] hover:shadow-[0_6px_20px_rgba(7,91,250,0.44)] cursor-pointer overflow-hidden border border-white/20 active:scale-[0.98]"
-                                            >
-                                                <span className="text-xs font-bold tracking-[0.05em] uppercase">
-                                                    Read More
-                                                </span>
-                                                <span className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-white group-hover:bg-white group-hover:text-[#075BFA] transition-all duration-300 group-hover:translate-x-0.5">
-                                                    <FiArrowRight className="w-3 h-3" />
-                                                </span>
-                                            </Link>
-                                            <Link
-                                                href="/contact"
-                                                className="group relative inline-flex items-center gap-2 pl-4 pr-3 py-2.5 rounded-full bg-white/90 hover:bg-white text-[#07142F] hover:text-[#075BFA] transition-all duration-300 border border-[#D5CDBC] hover:border-[#075BFA]/40 shadow-[0_2px_8px_rgba(7,20,47,0.04)] cursor-pointer overflow-hidden active:scale-[0.98]"
-                                            >
-                                                <span className="text-xs font-bold tracking-[0.05em] uppercase">
-                                                    Book a Demo
-                                                </span>
-                                                <span className="w-5 h-5 rounded-full bg-[#07142F]/5 flex items-center justify-center text-[#52647E] group-hover:text-[#075BFA] transition-all duration-300 group-hover:translate-x-0.5">
-                                                    <FiArrowRight className="w-3 h-3" />
-                                                </span>
-                                            </Link>
-                                        </>
-                                    ) : (
+                                    {/* Clean Editorial CTA Buttons (No Blue Glow) */}
+                                    <div className="pt-5 border-t border-slate-200/80 flex flex-wrap items-center gap-3">
                                         <Link
-                                            href="/contact"
-                                            className="group relative inline-flex items-center gap-2.5 pl-5 pr-3 py-2.5 rounded-full bg-[#075BFA] hover:bg-[#0047D6] text-white transition-all duration-300 shadow-[0_4px_14px_rgba(7,91,250,0.30)] hover:shadow-[0_6px_20px_rgba(7,91,250,0.42)] cursor-pointer overflow-hidden border border-white/20 active:scale-[0.98]"
+                                            href={
+                                                idx === 0
+                                                    ? "/portfolio/healthcare-management-system"
+                                                    : idx === 1
+                                                    ? "/portfolio/school-college-management-system"
+                                                    : "/portfolio/ai-client-management-automation"
+                                            }
+                                            className="group inline-flex items-center gap-2.5 pl-5 pr-3.5 py-2.5 rounded-full bg-[#075BFA] hover:bg-[#0047E8] text-white transition-colors duration-200 cursor-pointer active:scale-[0.98]"
                                         >
-                                            <span className="text-xs font-bold tracking-[0.05em] uppercase">
-                                                Book a Demo
+                                            <span className="text-xs font-bold tracking-[0.06em] uppercase">
+                                                Read More
                                             </span>
-                                            <span className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-white group-hover:bg-white group-hover:text-[#075BFA] transition-all duration-300 group-hover:translate-x-0.5">
+                                            <span className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-white group-hover:bg-white group-hover:text-[#075BFA] transition-all duration-200 group-hover:translate-x-0.5">
                                                 <FiArrowRight className="w-3 h-3" />
                                             </span>
                                         </Link>
-                                    )}
+                                        <Link
+                                            href="/contact"
+                                            className="group inline-flex items-center gap-2.5 pl-5 pr-3.5 py-2.5 rounded-full bg-white hover:bg-slate-50 text-[#07142F] hover:text-[#075BFA] transition-colors duration-200 border border-slate-300 hover:border-[#075BFA]/40 cursor-pointer active:scale-[0.98]"
+                                        >
+                                            <span className="text-xs font-bold tracking-[0.06em] uppercase">
+                                                Book a Demo
+                                            </span>
+                                            <span className="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center text-[#52647E] group-hover:text-[#075BFA] transition-all duration-200 group-hover:translate-x-0.5">
+                                                <FiArrowRight className="w-3 h-3" />
+                                            </span>
+                                        </Link>
+                                    </div>
                                 </div>
-                            </div>
 
-                            {/* Right Column: High-Fidelity Interactive Dashboard Visual */}
-                            <div className="lg:col-span-7 h-[360px] sm:h-[420px] lg:h-full min-h-[380px] lg:min-h-[460px] relative flex items-center justify-center">
-                                <div className="w-full h-full rounded-2xl overflow-hidden bg-[#070E1B] border border-slate-700/60 shadow-[0_20px_50px_-10px_rgba(7,20,47,0.25),0_0_0_1px_rgba(255,255,255,0.06)] relative group">
-                                    {/* Subtle top gloss sheen reflection */}
-                                    <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/[0.04] to-transparent pointer-events-none z-10" />
-                                    {mockups[idx]}
+                                {/* Right Column: Interactive Dashboard Inside Glass Bezel */}
+                                <div className="lg:col-span-7 h-[360px] sm:h-[420px] lg:h-full rounded-[20px] p-2 bg-slate-900/[0.04] border border-slate-200/80 flex items-center justify-center">
+                                    <div className="w-full h-full rounded-[14px] overflow-hidden bg-[#070E1B] border border-slate-800/80 shadow-[0_24px_50px_-12px_rgba(7,20,47,0.22)] relative group">
+                                        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/[0.04] to-transparent pointer-events-none z-10" />
+                                        {mockups[idx]}
+                                    </div>
                                 </div>
+                            </article>
                             </div>
-                        </article>
-                    </div>
+                        </div>
+                        {/* Scroll dwell spacer so each pinned card stays comfortably visible before the next glides over */}
+                        <div className="hidden md:block h-[55vh] pointer-events-none" aria-hidden="true" />
+                    </React.Fragment>
                 ))}
             </div>
 

@@ -1,16 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
-import { Caveat } from "next/font/google";
 import { FiPlus, FiMinus } from "react-icons/fi";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-
-const caveat = Caveat({
-    subsets: ["latin"],
-    weight: ["400", "700"],
-    display: "swap",
-});
 
 interface FAQItem {
     id: string;
@@ -95,88 +87,57 @@ export default function PortfolioFAQSection() {
         <section
             id="faq"
             aria-label="Frequently Asked Questions"
-            className="w-full py-16 sm:py-24 lg:py-32 relative overflow-x-clip bg-transparent"
+            className="w-full py-16 sm:py-24 lg:py-28 relative z-40 overflow-x-clip bg-white border-t border-slate-200/70"
         >
             <div className="max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 
-                {/* Two-Column Layout (Left: Heading, Description & 3D Character | Right: 10 Accordion Questions) */}
+                {/* Two-Column Editorial Layout (Left: Sticky Heading & Accent Copy | Right: 10 Hairline Questions) */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-start">
                     
                     {/* ========================================================
-                        LEFT COLUMN: Intro & Supplied 3D Character Illustration
+                        LEFT COLUMN: Hero-Matched Editorial Intro
                     ======================================================== */}
                     <div className="lg:col-span-5 flex flex-col justify-start lg:sticky lg:top-28">
-                        
-                        {/* Small Eyebrow Label: FREQUENTLY ASKED QUESTIONS */}
-                        <div className="inline-flex items-center gap-2.5 mb-3.5 select-none">
-                            <span className="w-5 sm:w-6 h-[2px] bg-[#075BFA] rounded-full" aria-hidden="true" />
-                            <span className="text-xs sm:text-[13px] font-mono font-bold tracking-[0.2em] text-[#075BFA] uppercase">
+                        <div className="inline-flex items-center gap-3 mb-4 select-none">
+                            <span
+                                className="w-2.5 h-2.5 rounded-full bg-[#075BFA] shadow-[0_0_0_4px_rgba(7,91,250,0.14)]"
+                                aria-hidden="true"
+                            />
+                            <span className="h-px w-8 bg-[#075BFA]/40" aria-hidden="true" />
+                            <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-[#075BFA] uppercase">
                                 FREQUENTLY ASKED QUESTIONS
                             </span>
                         </div>
 
-                        {/* Main Heading with Brand Underline Arc */}
-                        <h2 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-[46px] font-black font-display text-[#07142F] tracking-tight leading-[1.12] mb-3">
-                            Common Questions,{" "}
-                            <span className="relative inline-block text-[#075BFA] whitespace-nowrap">
-                                Clear Answers.
-                                <svg
-                                    className="absolute -bottom-1 sm:-bottom-1.5 left-0 w-full h-2 sm:h-2.5 text-[#075BFA] pointer-events-none"
-                                    viewBox="0 0 160 12"
-                                    fill="none"
-                                    preserveAspectRatio="none"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        d="M2 9C40 2 120 2 158 9"
-                                        stroke="currentColor"
-                                        strokeWidth="3.6"
-                                        strokeLinecap="round"
-                                    />
-                                </svg>
-                            </span>
+                        <h2 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-[46px] font-black font-display text-[#0047E8] tracking-tight leading-[1.08] mb-5">
+                            Common Questions, Clear Answers.
                         </h2>
 
-                        {/* Supporting Heading in Caveat script */}
-                        <p className={`${caveat.className} text-xl sm:text-2xl md:text-[25px] font-bold text-[#075BFA] mb-3 leading-tight`}>
-                            Everything you need to know about working with Nisschay.
-                        </p>
-
-                        {/* Description */}
-                        <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-sans max-w-md mb-6 sm:mb-8">
-                            Find answers to common questions about project budgets, timelines, ownership and working with Nisschay.
-                        </p>
-
-                        {/* Supplied 3D Nisschay Character Illustration with Laptop Desk */}
-                        <div className="relative w-full max-w-[380px] sm:max-w-[420px] lg:max-w-[460px] mx-auto lg:mx-0 mt-1">
-                            <Image
-                                src="/images/portfolio/nisschay-faq-person-desk.webp"
-                                alt="Nisschay team member standing beside desk with laptop and question bubbles, ready to help."
-                                width={1024}
-                                height={935}
-                                className="w-full h-auto object-contain select-none"
-                                sizes="(max-width: 640px) 360px, (max-width: 1024px) 420px, 460px"
-                                priority
-                            />
+                        <div className="border-l-2 border-[#075BFA] pl-4 sm:pl-5 space-y-2 max-w-md">
+                            <p className="text-[#07142F] font-semibold text-base sm:text-[17px] leading-snug">
+                                Everything you need to know about working with Nisschay.
+                            </p>
+                            <p className="text-[#52647E] text-sm sm:text-[15.5px] leading-relaxed font-sans">
+                                Find answers to common questions about project budgets, timelines, ownership and working with Nisschay.
+                            </p>
                         </div>
-
                     </div>
 
                     {/* ========================================================
-                        RIGHT COLUMN: 10 Accordion Questions
+                        RIGHT COLUMN: 10 Hairline Accordion Questions
                     ======================================================== */}
-                    <div className="lg:col-span-7 flex flex-col space-y-3.5 sm:space-y-4 select-none">
+                    <div className="lg:col-span-7 border-t border-slate-200 divide-y divide-slate-200 select-none">
                         {portfolioFaqData.map((item, index) => {
                             const isOpen = openIndex === index;
 
                             return (
                                 <div
                                     key={item.id}
-                                    className={`rounded-2xl transition-all duration-300 border ${
+                                    className={`transition-colors duration-200 ${
                                         isOpen
-                                            ? "bg-[#EBF3FE] border-[#BFDBFE] shadow-[0_6px_22px_rgba(7,91,250,0.09)]"
-                                            : "bg-white/95 hover:bg-[#FAF9F5] border-[#E2D9CC] hover:border-blue-200 shadow-[0_2px_8px_rgba(7,20,47,0.02)]"
-                                    } p-4 sm:p-5`}
+                                            ? "bg-[#F8FAFF] rounded-2xl my-1.5 px-5 py-5 border border-[#DBEAFE]/80"
+                                            : "px-2 py-5 hover:bg-slate-50/70"
+                                    }`}
                                 >
                                     {/* Accordion Trigger Button */}
                                     <button
@@ -185,33 +146,25 @@ export default function PortfolioFAQSection() {
                                         aria-expanded={isOpen}
                                         aria-controls={`pfaq-answer-${item.id}`}
                                         id={`pfaq-question-${item.id}`}
-                                        className="w-full flex items-center justify-between text-left gap-3.5 sm:gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#075BFA] rounded-xl cursor-pointer"
+                                        className="w-full flex items-center justify-between text-left gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#075BFA] rounded-xl cursor-pointer group"
                                     >
-                                        {/* Number Badge & Question Text */}
-                                        <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
-                                            {/* Number Badge (01 to 10) */}
-                                            <span
-                                                className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-mono font-bold text-xs sm:text-[13px] shrink-0 transition-colors duration-200 ${
-                                                    isOpen
-                                                        ? "bg-[#D9EAFE] text-[#075BFA]"
-                                                        : "bg-slate-100 text-slate-600"
-                                                }`}
-                                            >
+                                        <div className="flex items-center gap-4 flex-1 min-w-0">
+                                            <span className="font-mono font-bold text-xs text-[#075BFA] w-6 shrink-0">
                                                 {item.number}
                                             </span>
 
-                                            {/* Question Heading */}
-                                            <h3 className="text-[15px] sm:text-base lg:text-[16.5px] font-bold font-display text-[#07142F] leading-snug">
+                                            <h3 className={`text-[15.5px] sm:text-[17px] font-bold font-display leading-snug transition-colors ${
+                                                isOpen ? "text-[#0047E8]" : "text-[#07142F] group-hover:text-[#075BFA]"
+                                            }`}>
                                                 {item.question}
                                             </h3>
                                         </div>
 
-                                        {/* Expand / Collapse Circular Icon Button */}
                                         <div
-                                            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 ${
+                                            className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors duration-200 ${
                                                 isOpen
-                                                    ? "bg-white text-[#075BFA] shadow-xs"
-                                                    : "bg-slate-50 text-slate-500 border border-slate-200/80"
+                                                    ? "bg-[#075BFA] text-white"
+                                                    : "bg-white text-[#52647E] border border-slate-300 group-hover:border-[#075BFA] group-hover:text-[#075BFA]"
                                             }`}
                                             aria-hidden="true"
                                         >
@@ -241,10 +194,10 @@ export default function PortfolioFAQSection() {
                                                         ? { opacity: 0, height: 0 }
                                                         : { opacity: 0, height: 0 }
                                                 }
-                                                transition={{ duration: 0.28, ease: "easeInOut" }}
+                                                transition={{ duration: 0.25, ease: "easeInOut" }}
                                                 className="overflow-hidden"
                                             >
-                                                <p className="text-slate-600 text-xs sm:text-[14.5px] leading-relaxed pt-3 sm:pt-3.5 pl-10 sm:pl-12">
+                                                <p className="text-[#52647E] text-sm sm:text-[15px] leading-relaxed pt-3 pl-10">
                                                     {item.answer}
                                                 </p>
                                             </motion.div>

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function CapabilitiesSection() {
     return (
-        <section className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 xl:px-10 bg-[var(--site-bg)]">
+        <section className="relative z-40 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 xl:px-10 bg-white border-t border-slate-200/70">
             <style dangerouslySetInnerHTML={{ __html: `
                 @media (min-width: 768px) {
                     #capabilities-columns {
@@ -19,23 +19,21 @@ export default function CapabilitiesSection() {
 
                 /* Interactive Hover Micro-Interactions */
                 #capabilities-columns .cap-card {
-                    transition: background-color 0.3s ease, border-color 0.3s ease;
+                    transition: background-color 0.25s ease;
                 }
                 #capabilities-columns .cap-card:hover {
-                    background-color: rgba(255, 255, 255, 0.85);
+                    background-color: rgba(255, 255, 255, 0.9);
                 }
 
                 #capabilities-columns .cap-icon-box {
-                    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                                background-color 0.3s ease,
-                                border-color 0.3s ease,
-                                box-shadow 0.35s ease;
+                    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                                background-color 0.25s ease,
+                                border-color 0.25s ease;
                 }
                 #capabilities-columns .cap-card:hover .cap-icon-box {
-                    transform: translateY(-8px);
+                    transform: translateY(-6px);
                     background-color: #075BFA !important;
                     border-color: #075BFA !important;
-                    box-shadow: 0 12px 28px -4px rgba(7, 91, 250, 0.40) !important;
                 }
 
                 #capabilities-columns .cap-card:hover .cap-svg path[fill]:not([fill="none"]),
@@ -59,91 +57,73 @@ export default function CapabilitiesSection() {
             `}} />
 
             <div className="max-w-6xl xl:max-w-7xl mx-auto">
-                {/* Section Header */}
-                <div className="text-center mb-10 sm:mb-14">
-                    {/* Eyebrow badge matching brand */}
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EBF2FE] border border-[#BFDBFE]/80 shadow-xs mb-3.5">
-                        <svg className="w-3.5 h-3.5 text-[#075BFA]" viewBox="0 0 24 24" fill="none">
-                            <path
-                                d="M12 2L2 7L12 12L22 7L12 2Z"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
+                {/* Section Header (Hero-Matched 2-Column Editorial) */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10 sm:mb-14">
+                    <div className="lg:col-span-7">
+                        <div className="inline-flex items-center gap-3 mb-4">
+                            <span
+                                className="w-2.5 h-2.5 rounded-full bg-[#075BFA] shadow-[0_0_0_4px_rgba(7,91,250,0.14)]"
+                                aria-hidden="true"
                             />
-                            <path
-                                d="M2 12L12 17L22 12"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            />
-                            <path
-                                d="M2 17L12 22L22 17"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            />
-                        </svg>
-                        <span className="text-xs font-semibold text-[#075BFA] tracking-wide">
-                            OUR CAPABILITIES
-                        </span>
+                            <span className="h-px w-8 bg-[#075BFA]/40" aria-hidden="true" />
+                            <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-[#075BFA] uppercase">
+                                OUR CAPABILITIES
+                            </span>
+                        </div>
+                        <h2 className="font-display font-black text-3xl sm:text-4xl md:text-[46px] lg:text-[48px] text-[#0047E8] tracking-tight leading-[1.08]">
+                            What We&apos;re Good At
+                        </h2>
                     </div>
 
-                    {/* Main Headline */}
-                    <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-[46px] lg:text-[48px] text-[#07142F] tracking-tight">
-                        What We&apos;re <span className="text-[#075BFA]">Good At</span>
-                    </h2>
-
-                    {/* Supporting text */}
-                    <p className="mt-2.5 text-slate-600 font-sans text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-                        The key strengths we use to build practical, reliable and scalable digital solutions.
-                    </p>
+                    <div className="lg:col-span-5">
+                        <p className="border-l-2 border-[#075BFA] pl-4 sm:pl-5 text-[#52647E] font-sans text-sm sm:text-base md:text-[17px] leading-relaxed">
+                            The key strengths we use to build practical, reliable and scalable digital solutions.
+                        </p>
+                    </div>
                 </div>
 
-                {/* Main Directory Container (Warm-White Card matching Selected Projects) */}
-                <div className="relative rounded-[2rem] sm:rounded-[2.25rem] bg-gradient-to-b from-[#FFFFFF] via-[#FAF9F5] to-[#F7F5EE] border border-[#E2D9CC] shadow-[0_20px_50px_-10px_rgba(7,20,47,0.06),0_4px_16px_rgba(7,20,47,0.02)] overflow-hidden">
+                {/* Main Directory Container (Hero Blue Header + Cool Tint Columns, No Glow Border) */}
+                <div className="relative rounded-[28px] bg-gradient-to-b from-[#EFF6FF] via-[#F8FAFF] to-white border border-slate-200 shadow-[0_8px_28px_rgba(7,20,47,0.04)] overflow-hidden">
                     {/* Top Featured Block: Nisschay Engineering */}
-                    <div className="p-7 sm:p-9 xl:p-10 flex items-start justify-between gap-5 border-b border-[#E2D9CC]/90 group hover:bg-white/50 transition-colors">
+                    <div className="p-7 sm:p-9 xl:p-10 flex items-center justify-between gap-5 bg-gradient-to-r from-[#030A1A] via-[#062875] to-[#075BFA] text-white group">
                         <div className="flex items-start sm:items-center gap-4 sm:gap-6">
-                            {/* App squircle icon with interactive lift */}
-                            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white border border-[#E2D9CC] shadow-xs flex items-center justify-center p-3 shrink-0 transition-all duration-300 group-hover:-translate-y-1.5 group-hover:border-[#075BFA]/50 group-hover:shadow-[0_10px_24px_rgba(7,91,250,0.2)]">
+                            {/* App squircle icon */}
+                            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center p-3 shrink-0 transition-transform duration-300 group-hover:-translate-y-1">
                                 <svg className="w-9 h-9 sm:w-10 sm:h-10 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 48 48" fill="none">
                                     <defs>
                                         <linearGradient id="engGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                                            <stop offset="0%" stopColor="#3B82F6" />
-                                            <stop offset="100%" stopColor="#1D4ED8" />
+                                            <stop offset="0%" stopColor="#93C5FD" />
+                                            <stop offset="100%" stopColor="#60A5FA" />
                                         </linearGradient>
                                         <linearGradient id="engGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                                            <stop offset="0%" stopColor="#60A5FA" />
-                                            <stop offset="100%" stopColor="#2563EB" />
+                                            <stop offset="0%" stopColor="#DBEAFE" />
+                                            <stop offset="100%" stopColor="#93C5FD" />
                                         </linearGradient>
                                         <linearGradient id="engGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
-                                            <stop offset="0%" stopColor="#93C5FD" />
-                                            <stop offset="100%" stopColor="#3B82F6" />
+                                            <stop offset="0%" stopColor="#FFFFFF" />
+                                            <stop offset="100%" stopColor="#EFF6FF" />
                                         </linearGradient>
                                     </defs>
                                     <path d="M24 38L8 29.5L24 21L40 29.5L24 38Z" fill="url(#engGrad1)" />
                                     <path d="M24 29L8 20.5L24 12L40 20.5L24 29Z" fill="url(#engGrad2)" />
                                     <path d="M24 20L8 11.5L24 3L40 11.5L24 20Z" fill="url(#engGrad3)" />
-                                    <path d="M24 4.5L12 11.5L24 18.5L36 11.5L24 4.5Z" fill="white" fillOpacity="0.32" />
+                                    <path d="M24 4.5L12 11.5L24 18.5L36 11.5L24 4.5Z" fill="white" fillOpacity="0.35" />
                                 </svg>
                             </div>
 
                             <div>
-                                <h3 className="font-display font-bold text-xl sm:text-2xl text-[#07142F] tracking-tight">
+                                <h3 className="font-display font-bold text-xl sm:text-2xl text-white tracking-tight">
                                     Nisschay Engineering
                                 </h3>
-                                <p className="text-slate-500 font-sans text-xs sm:text-[14.5px] mt-1 sm:mt-1.5 leading-relaxed max-w-3xl">
+                                <p className="text-white/85 font-sans text-xs sm:text-[14.5px] mt-1 sm:mt-1.5 leading-relaxed max-w-3xl">
                                     A complete engineering capability to turn business needs into practical, secure and scalable digital products.
                                 </p>
                             </div>
                         </div>
 
                         {/* Top-right subtle arrow */}
-                        <div className="text-slate-400 group-hover:text-[#075BFA] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all pt-1 shrink-0">
-                            <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <div className="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center text-white group-hover:bg-white group-hover:text-[#075BFA] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0">
+                            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <line x1="7" y1="17" x2="17" y2="7"></line>
                                 <polyline points="7 7 17 7 17 17"></polyline>
                             </svg>
@@ -153,14 +133,14 @@ export default function CapabilitiesSection() {
                     {/* 5 Equal Columns strictly in ONE Single Row on md+ */}
                     <div
                         id="capabilities-columns"
-                        className="divide-y md:divide-y-0 md:divide-x divide-[#E2D9CC]/90"
+                        className="divide-y md:divide-y-0 md:divide-x divide-slate-200/80"
                     >
                         {/* 01. Business Workflows */}
                         <div className="cap-card p-6 lg:p-7 xl:p-8 flex flex-col justify-between cursor-pointer">
                             <div>
                                 <div className="flex items-start justify-between">
                                     {/* Icon Box: Lifts and turns blue on hover */}
-                                    <div className="cap-icon-box w-12 h-12 rounded-xl bg-white border border-[#E2D9CC] shadow-xs flex items-center justify-center p-2.5">
+                                    <div className="cap-icon-box w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center p-2.5">
                                         <svg className="cap-svg w-7 h-7" viewBox="0 0 36 36" fill="none">
                                             <rect x="13" y="4" width="10" height="8" rx="2" fill="#2563EB" />
                                             <path d="M18 12V18M9 18H27M9 18V22M27 18V22" stroke="#93C5FD" strokeWidth="2" strokeLinecap="round" />
@@ -186,7 +166,7 @@ export default function CapabilitiesSection() {
                             <div>
                                 <div className="flex items-start justify-between">
                                     {/* Icon Box: Lifts and turns blue on hover */}
-                                    <div className="cap-icon-box w-12 h-12 rounded-xl bg-white border border-[#E2D9CC] shadow-xs flex items-center justify-center p-2.5">
+                                    <div className="cap-icon-box w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center p-2.5">
                                         <svg className="cap-svg w-7 h-7" viewBox="0 0 36 36" fill="none">
                                             <path
                                                 d="M7 10C7 8.5 8.5 7 10 7H15C15 8.5 16.5 10 18 10C19.5 10 21 8.5 21 7H21C22.5 7 24 8.5 24 10V15C22.5 15 21 16.5 21 18C21 19.5 22.5 21 24 21V26C24 27.5 22.5 29 21 29H15C15 27.5 13.5 26 12 26C10.5 26 9 27.5 9 29H9C7.5 29 7 27.5 7 26V10Z"
@@ -216,7 +196,7 @@ export default function CapabilitiesSection() {
                             <div>
                                 <div className="flex items-start justify-between">
                                     {/* Icon Box: Lifts and turns blue on hover */}
-                                    <div className="cap-icon-box w-12 h-12 rounded-xl bg-white border border-[#E2D9CC] shadow-xs flex items-center justify-center p-2.5">
+                                    <div className="cap-icon-box w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center p-2.5">
                                         <svg className="cap-svg w-7 h-7" viewBox="0 0 36 36" fill="none">
                                             <ellipse cx="14" cy="9" rx="9" ry="3.5" fill="#93C5FD" />
                                             <path d="M5 9V16C5 18 9 19.5 14 19.5C19 19.5 23 18 23 16V9" fill="#2563EB" />
@@ -249,7 +229,7 @@ export default function CapabilitiesSection() {
                             <div>
                                 <div className="flex items-start justify-between">
                                     {/* Icon Box: Lifts and turns blue on hover */}
-                                    <div className="cap-icon-box w-12 h-12 rounded-xl bg-white border border-[#E2D9CC] shadow-xs flex items-center justify-center p-2.5">
+                                    <div className="cap-icon-box w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center p-2.5">
                                         <svg className="cap-svg w-7 h-7" viewBox="0 0 36 36" fill="none">
                                             <path d="M12 4V7M18 4V7M24 4V7M12 29V32M18 29V32M24 29V32M4 12H7M4 18H7M4 24H7M29 12H32M29 18H32M29 24H32" stroke="#93C5FD" strokeWidth="1.8" strokeLinecap="round" />
                                             <rect x="7" y="7" width="22" height="22" rx="5" fill="#2563EB" />
@@ -277,7 +257,7 @@ export default function CapabilitiesSection() {
                             <div>
                                 <div className="flex items-start justify-between">
                                     {/* Icon Box: Lifts and turns blue on hover */}
-                                    <div className="cap-icon-box w-12 h-12 rounded-xl bg-white border border-[#E2D9CC] shadow-xs flex items-center justify-center p-2.5">
+                                    <div className="cap-icon-box w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center p-2.5">
                                         <svg className="cap-svg w-7 h-7" viewBox="0 0 36 36" fill="none">
                                             <path
                                                 d="M18 5C14.7 5 12 7.5 11.5 10.6C8.4 11 6 13.7 6 17C6 20.6 8.9 23.5 12.5 23.5H23.5C26.5 23.5 29 21 29 18C29 15.2 26.9 12.9 24.2 12.6C23.6 8.3 20.1 5 18 5Z"
@@ -307,14 +287,14 @@ export default function CapabilitiesSection() {
                     </div>
                 </div>
 
-                {/* Attached Bottom Pill (Warm White with refined borders) */}
+                {/* Attached Bottom Pill (Hero Blue Editorial) */}
                 <div className="flex flex-col items-center -mt-4 relative z-10">
                     <Link
                         href="/contact"
-                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-2xl bg-[#FAF9F5] border border-[#E2D9CC] shadow-[0_4px_16px_rgba(7,20,47,0.05)] hover:bg-white hover:border-[#075BFA]/60 hover:shadow-md transition-all duration-300 text-xs sm:text-sm group"
+                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#075BFA] hover:bg-[#0047E8] text-white border border-[#075BFA] shadow-[0_6px_18px_rgba(7,20,47,0.12)] transition-colors duration-200 text-xs sm:text-sm group"
                     >
-                        <span className="text-slate-600 font-medium">Have a project in mind?</span>
-                        <span className="text-[#075BFA] font-bold inline-flex items-center gap-1 group-hover:underline">
+                        <span className="text-white/90 font-medium">Have a project in mind?</span>
+                        <span className="text-white font-bold inline-flex items-center gap-1 group-hover:underline">
                             Let&apos;s build it together
                             <span className="group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300">↗</span>
                         </span>
