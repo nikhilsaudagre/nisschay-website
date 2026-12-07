@@ -123,9 +123,7 @@ export default function WhatWeCanBuildSection() {
         // Evenly pace all 6 slides across the full pinned scroll [0 .. 1]
         const clamped = Math.max(0, Math.min(0.999, latest));
         const nextIdx = Math.floor(clamped * solutionsData.length);
-        if (nextIdx !== activeIndex) {
-            setActiveIndex(nextIdx);
-        }
+        setActiveIndex((prev) => (prev === nextIdx ? prev : nextIdx));
     });
 
     const currentSlide = solutionsData[activeIndex];
@@ -141,14 +139,8 @@ export default function WhatWeCanBuildSection() {
                 (No sidebar, no arrow toggles; 480vh gives ~80vh per slide)
             ============================================================ */}
             <div ref={desktopTrackRef} className="hidden lg:block relative h-[480vh]">
-                <div className="sticky top-0 h-screen w-full flex items-center overflow-hidden">
-                    <motion.div
-                        initial={shouldReduceMotion ? false : { opacity: 0.4, scale: 0.92 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: false, amount: 0.25 }}
-                        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                        className="w-full max-w-7xl mx-auto px-8 lg:px-12 grid grid-cols-12 gap-12 xl:gap-16 items-center"
-                    >
+                <div className="sticky top-0 h-screen w-full flex items-center pt-20 xl:pt-24 pb-8 overflow-hidden">
+                    <div className="w-full max-w-7xl mx-auto px-8 lg:px-12 grid grid-cols-12 gap-12 xl:gap-16 items-center">
                         {/* Left Column: Active Slide Copy & Scroll Progress */}
                         <div className="col-span-5 flex flex-col justify-center">
                             <div className="inline-flex items-center gap-3 mb-5">
@@ -162,33 +154,25 @@ export default function WhatWeCanBuildSection() {
                                 </span>
                             </div>
 
-                            <AnimatePresence mode="wait">
-                                <motion.div
-                                    key={currentSlide.id}
-                                    initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={shouldReduceMotion ? undefined : { opacity: 0, y: -10 }}
-                                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                                >
-                                    <h2 className="text-4xl xl:text-[54px] font-bold font-sans text-[#0047E8] tracking-[-0.03em] leading-[1.06] mb-5">
-                                        {currentSlide.title}
-                                    </h2>
+                            <div key={currentSlide.id}>
+                                <h2 className="text-4xl xl:text-[54px] font-bold font-sans text-[#0047E8] tracking-[-0.03em] leading-[1.06] mb-5">
+                                    {currentSlide.title}
+                                </h2>
 
-                                    <p className="border-l-2 border-[#075BFA] pl-5 text-slate-600 text-lg leading-relaxed max-w-lg mb-8">
-                                        {currentSlide.description}
-                                    </p>
+                                <p className="border-l-2 border-[#075BFA] pl-5 text-slate-600 text-lg leading-relaxed max-w-lg mb-8">
+                                    {currentSlide.description}
+                                </p>
 
-                                    <div className="mb-10">
-                                        <Link
-                                            href={currentSlide.ctaHref}
-                                            className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#075BFA] hover:bg-[#0047E8] text-white text-sm font-bold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 group"
-                                        >
-                                            <span>{currentSlide.ctaText}</span>
-                                            <FiArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                                        </Link>
-                                    </div>
-                                </motion.div>
-                            </AnimatePresence>
+                                <div className="mb-10">
+                                    <Link
+                                        href={currentSlide.ctaHref}
+                                        className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#075BFA] hover:bg-[#0047E8] text-white text-sm font-bold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 group"
+                                    >
+                                        <span>{currentSlide.ctaText}</span>
+                                        <FiArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                                    </Link>
+                                </div>
+                            </div>
 
                             {/* Clean 6-Segment Scroll Progress Indicator */}
                             <div className="grid grid-cols-6 gap-2 max-w-[340px]" aria-hidden="true">
@@ -207,55 +191,47 @@ export default function WhatWeCanBuildSection() {
                             </div>
                         </div>
 
-                        {/* Right Column: Large Zoomed-In 3D Showcase Image */}
+                        {/* Right Column: All 6 Zoomed-In 3D Showcase Images Pre-Mounted for Instant Scroll Crossfade */}
                         <div className="col-span-7">
-                            <div className="relative rounded-[32px] border border-[#075BFA]/15 bg-gradient-to-br from-[#EFF6FF] via-[#F8FBFF] to-white h-[480px] xl:h-[520px] overflow-hidden shadow-[0_24px_60px_rgba(7,20,47,0.07)]">
-                                <AnimatePresence mode="wait">
-                                    <motion.div
-                                        key={currentSlide.id}
-                                        initial={
-                                            shouldReduceMotion
-                                                ? false
-                                                : { opacity: 0, scale: 1.08 }
-                                        }
-                                        animate={{ opacity: 1, scale: 1 }}
-                                        exit={
-                                            shouldReduceMotion
-                                                ? undefined
-                                                : { opacity: 0, scale: 0.98 }
-                                        }
-                                        transition={{
-                                            duration: 0.38,
-                                            ease: [0.22, 1, 0.36, 1],
-                                        }}
-                                        className="relative w-full h-full"
-                                    >
-                                        <motion.div
-                                            style={
-                                                shouldReduceMotion
-                                                    ? undefined
-                                                    : { scale: imageZoom, willChange: "transform" }
-                                            }
-                                            className="relative w-full h-full"
-                                        >
-                                            <Image
-                                                src={currentSlide.imageSrc}
-                                                alt={currentSlide.imageAlt}
-                                                fill
-                                                sizes="(max-width: 1280px) 55vw, 720px"
-                                                className="object-cover object-center mix-blend-multiply pointer-events-none"
-                                                priority
-                                            />
-                                        </motion.div>
-                                    </motion.div>
-                                </AnimatePresence>
+                            <div className="relative rounded-[32px] border border-[#075BFA]/15 bg-gradient-to-br from-[#EFF6FF] via-[#F8FBFF] to-white h-[420px] xl:h-[460px] overflow-hidden shadow-[0_24px_60px_rgba(7,20,47,0.07)]">
+                                <motion.div
+                                    style={
+                                        shouldReduceMotion
+                                            ? undefined
+                                            : { scale: imageZoom, willChange: "transform" }
+                                    }
+                                    className="relative w-full h-full"
+                                >
+                                    {solutionsData.map((slide, idx) => {
+                                        const isActive = idx === activeIndex;
+                                        return (
+                                            <div
+                                                key={slide.id}
+                                                className={`absolute inset-0 transition-all duration-500 ease-out ${
+                                                    isActive
+                                                        ? "opacity-100 scale-100 z-10"
+                                                        : "opacity-0 scale-105 z-0 pointer-events-none"
+                                                }`}
+                                            >
+                                                <Image
+                                                    src={slide.imageSrc}
+                                                    alt={slide.imageAlt}
+                                                    fill
+                                                    sizes="(max-width: 1280px) 55vw, 720px"
+                                                    className="object-cover object-center mix-blend-multiply pointer-events-none"
+                                                    priority
+                                                />
+                                            </div>
+                                        );
+                                    })}
+                                </motion.div>
 
-                                <div className="pointer-events-none absolute bottom-5 left-6 px-3.5 py-1.5 rounded-full bg-white/95 border border-[#075BFA]/15 text-[11px] font-bold tracking-[0.16em] uppercase text-[#075BFA] shadow-xs">
+                                <div className="pointer-events-none absolute bottom-5 left-6 z-20 px-3.5 py-1.5 rounded-full bg-white/95 border border-[#075BFA]/15 text-[11px] font-bold tracking-[0.16em] uppercase text-[#075BFA] shadow-xs">
                                     SCROLL TO EXPLORE · {currentSlide.numberBadge}
                                 </div>
                             </div>
                         </div>
-                    </motion.div>
+                    </div>
                 </div>
             </div>
 

@@ -69,8 +69,6 @@ export const metadata: Metadata = {
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ScrollToTop from "@/components/ScrollToTop";
-import ScrollProgress from "@/components/ScrollProgress";
 import SmoothScroll from "@/components/SmoothScroll";
 import JsonLd from "@/components/JsonLd";
 import { cn } from "@/lib/utils";
@@ -87,11 +85,9 @@ export default function RootLayout({
       >
         <JsonLd />
         <SmoothScroll>
-          <ScrollProgress />
           <Navbar />
           {children}
           <Footer />
-          <ScrollToTop />
         </SmoothScroll>
       </body>
     </html>
