@@ -25,18 +25,18 @@ export default function PortfolioHeroSection() {
         mass: 0.35,
     });
 
-    // Stage 1: Portfolio Hero fades out cleanly before the white curtains part
-    const heroContentOpacity = useTransform(smoothProgress, [0, 0.28], [1, 0]);
-    const heroContentScale = useTransform(smoothProgress, [0, 0.28], [1, 0.96]);
+    // Stage 1: Portfolio Hero fades out completely before Stage 2 begins (wide gap prevents overlap)
+    const heroContentOpacity = useTransform(smoothProgress, [0, 0.20], [1, 0]);
+    const heroContentScale = useTransform(smoothProgress, [0, 0.20], [1, 0.96]);
 
     // Stage 2: Top & bottom white curtains part horizontally from center
-    const curtainTopY = useTransform(smoothProgress, [0.2, 0.72], ["0%", "-100%"]);
-    const curtainBottomY = useTransform(smoothProgress, [0.2, 0.72], ["0%", "100%"]);
-    const curtainDividerOpacity = useTransform(smoothProgress, [0.16, 0.24, 0.65], [0, 1, 0]);
+    const curtainTopY = useTransform(smoothProgress, [0.22, 0.72], ["0%", "-100%"]);
+    const curtainBottomY = useTransform(smoothProgress, [0.22, 0.72], ["0%", "100%"]);
+    const curtainDividerOpacity = useTransform(smoothProgress, [0.20, 0.28, 0.66], [0, 1, 0]);
 
-    // Revealed in-between editorial teaser for Selected Projects
-    const revealedOpacity = useTransform(smoothProgress, [0.3, 0.62], [0, 1]);
-    const revealedScale = useTransform(smoothProgress, [0.3, 0.7], [0.94, 1]);
+    // Revealed in-between editorial teaser for Selected Projects (starts strictly after Hero is 0)
+    const revealedOpacity = useTransform(smoothProgress, [0.38, 0.66], [0, 1]);
+    const revealedScale = useTransform(smoothProgress, [0.38, 0.72], [0.95, 1]);
 
     return (
         <section
@@ -51,7 +51,7 @@ export default function PortfolioHeroSection() {
                     <motion.div
                         style={
                             prefersReducedMotion
-                                ? undefined
+                                ? { display: "none" }
                                 : {
                                       opacity: revealedOpacity,
                                       scale: revealedScale,

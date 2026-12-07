@@ -119,7 +119,7 @@ export default function HeroSection() {
                 style={{ opacity: capsuleOpacity }}
                 className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 mt-6 sm:mt-8 lg:mt-8"
             >
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y divide-[#07142F]/10 sm:divide-y-0 lg:divide-x lg:divide-[#07142F]/15">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y divide-[#07142F]/10 sm:divide-y-0 lg:divide-x lg:divide-[#07142F]/15 rounded-2xl bg-white/95 border border-white/80 px-4 shadow-sm lg:bg-transparent lg:border-0 lg:shadow-none lg:px-0 lg:rounded-none">
                     {/* Highlight 1: Website Development -> Website & Web Development */}
                     <button
                         id="hero-pill-1"

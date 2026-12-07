@@ -349,15 +349,15 @@ export default function AboutSection({
     const curtainShadowOpacity = useTransform(smoothHeroProgress, [0.01, 0.16, 0.33], [0, 1, 0]);
     const scrollHintOpacity = useTransform(smoothHeroProgress, [0, 0.08], [1, 0]);
 
-    // Stage 2 (0.10 -> 0.62): Editorial "Nisschay" Meaning section appears, holds, then fades out
-    const meaningScale = useTransform(smoothHeroProgress, [0.06, 0.34, 0.54, 0.68], [0.93, 1, 1, 0.96]);
-    const meaningOpacity = useTransform(smoothHeroProgress, [0.06, 0.28, 0.52, 0.66], [0.15, 1, 1, 0]);
-    const meaningY = useTransform(smoothHeroProgress, [0.52, 0.68], [0, -36]);
+    // Stage 2 (0.06 -> 0.54): Editorial "Nisschay" Meaning section appears, holds, then fades out cleanly
+    const meaningScale = useTransform(smoothHeroProgress, [0.06, 0.30, 0.44, 0.54], [0.94, 1, 1, 0.96]);
+    const meaningOpacity = useTransform(smoothHeroProgress, [0.06, 0.24, 0.42, 0.54], [0, 1, 1, 0]);
+    const meaningY = useTransform(smoothHeroProgress, [0.42, 0.54], [0, -32]);
 
-    // Stage 3 (0.62 -> 1.00): "Built with a purpose. Driven by determination." reveals cleanly
-    const purposeOpacity = useTransform(smoothHeroProgress, [0.6, 0.78], [0, 1]);
-    const purposeY = useTransform(smoothHeroProgress, [0.6, 0.78], [48, 0]);
-    const purposeScale = useTransform(smoothHeroProgress, [0.6, 0.78], [0.96, 1]);
+    // Stage 3 (0.64 -> 0.82): "Built with a purpose." reveals strictly after Stage 2 is completely gone
+    const purposeOpacity = useTransform(smoothHeroProgress, [0.64, 0.82], [0, 1]);
+    const purposeY = useTransform(smoothHeroProgress, [0.64, 0.82], [40, 0]);
+    const purposeScale = useTransform(smoothHeroProgress, [0.64, 0.82], [0.96, 1]);
 
     // 3D Parallax Tilt for Cover Paper
     const mouseX = useMotionValue(0);
@@ -418,7 +418,7 @@ export default function AboutSection({
                         <motion.div
                             style={
                                 shouldReduceMotion
-                                    ? undefined
+                                    ? { display: "none" }
                                     : {
                                           scale: meaningScale,
                                           opacity: meaningOpacity,

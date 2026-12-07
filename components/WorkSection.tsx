@@ -90,17 +90,17 @@ function HealthcareDashboardMockup() {
     return (
         <div className="w-full h-full bg-[#081226] text-slate-200 rounded-2xl border border-slate-800/80 shadow-2xl flex flex-col overflow-hidden text-[11px] font-sans select-none">
             {/* Window Chrome */}
-            <div className="bg-[#0b1730] px-4 py-2.5 border-b border-slate-800/80 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                    <div className="flex gap-1.5">
+            <div className="bg-[#0b1730] px-3 sm:px-4 py-2.5 border-b border-slate-800/80 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                    <div className="flex gap-1.5 shrink-0">
                         <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
                         <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
                         <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                     </div>
-                    <span className="text-[10px] font-mono text-slate-400 ml-2">nisschay.health/clinic/opd-dashboard</span>
+                    <span className="text-[10px] font-mono text-slate-400 ml-1 sm:ml-2 truncate">nisschay.health/clinic/opd-dashboard</span>
                 </div>
-                <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-400 border border-emerald-800/50 text-[10px] font-medium">
+                <div className="flex items-center gap-2 shrink-0">
+                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-400 border border-emerald-800/50 text-[10px] font-medium whitespace-nowrap">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                         Live OPD Active
                     </span>
@@ -108,7 +108,7 @@ function HealthcareDashboardMockup() {
             </div>
 
             {/* Quick Metrics Bar */}
-            <div className="grid grid-cols-4 gap-2 p-3 bg-[#0d1b38]/60 border-b border-slate-800/60">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 bg-[#0d1b38]/60 border-b border-slate-800/60">
                 <div className="bg-[#112347]/50 p-2 rounded-lg border border-slate-700/40">
                     <div className="text-[9px] text-slate-400 uppercase font-mono">Appointments</div>
                     <div className="text-base font-bold text-white leading-tight transition-all duration-300">
@@ -134,9 +134,9 @@ function HealthcareDashboardMockup() {
             </div>
 
             {/* Main Content Area */}
-            <div className="flex-1 p-3 grid grid-cols-12 gap-3 overflow-hidden">
+            <div className="flex-1 p-3 grid grid-cols-1 sm:grid-cols-12 gap-3 overflow-hidden">
                 {/* Left: Live Patient Queue & Doctor Allocation */}
-                <div className="col-span-7 flex flex-col gap-2">
+                <div className="sm:col-span-7 flex flex-col gap-2">
                     <div className="flex items-center justify-between text-[10px] text-slate-400 font-medium">
                         <span className="font-mono text-slate-300">ACTIVE OPD PATIENT QUEUE</span>
                         <span className="text-blue-400">Token #12 to #26</span>
@@ -215,7 +215,7 @@ function HealthcareDashboardMockup() {
                 </div>
 
                 {/* Right: Live Digital Doctor Prescription Notepad */}
-                <div className="col-span-5 flex flex-col bg-[#0f2142]/70 rounded-xl border border-slate-700/60 p-2.5 justify-between">
+                <div className="sm:col-span-5 flex flex-col bg-[#0f2142]/70 rounded-xl border border-slate-700/60 p-2.5 justify-between">
                     <div>
                         <div className="flex items-center justify-between border-b border-slate-700/60 pb-1.5 mb-2">
                             <div className="flex items-center gap-1.5">
@@ -294,23 +294,23 @@ function EducationDashboardMockup() {
     return (
         <div className="w-full h-full bg-[#0d1627] text-slate-200 rounded-2xl border border-slate-800/80 shadow-2xl flex flex-col overflow-hidden text-[11px] font-sans select-none">
             {/* Window Chrome */}
-            <div className="bg-[#121f36] px-4 py-2.5 border-b border-slate-800/80 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                    <div className="flex gap-1.5">
+            <div className="bg-[#121f36] px-3 sm:px-4 py-2.5 border-b border-slate-800/80 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                    <div className="flex gap-1.5 shrink-0">
                         <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
                         <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
                         <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                     </div>
-                    <span className="text-[10px] font-mono text-slate-400 ml-2">nisschay.edu/campus/academic-hub</span>
+                    <span className="text-[10px] font-mono text-slate-400 ml-1 sm:ml-2 truncate">nisschay.edu/campus/academic-hub</span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-indigo-950/80 text-indigo-300 border border-indigo-800/50 text-[10px] font-medium">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-indigo-950/80 text-indigo-300 border border-indigo-800/50 text-[10px] font-medium shrink-0 whitespace-nowrap">
                     <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
                     Academic Year 2026-27
                 </span>
             </div>
 
             {/* Metrics Header */}
-            <div className="grid grid-cols-4 gap-2 p-3 bg-[#15233d]/50 border-b border-slate-800/60">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 bg-[#15233d]/50 border-b border-slate-800/60">
                 <div className="bg-[#192b4a]/50 p-2 rounded-lg border border-slate-700/40">
                     <div className="text-[9px] text-slate-400 uppercase font-mono">Total Students</div>
                     <div className="text-base font-bold text-white leading-tight">2,840</div>
@@ -334,9 +334,9 @@ function EducationDashboardMockup() {
             </div>
 
             {/* Main Content Area */}
-            <div className="flex-1 p-3 grid grid-cols-12 gap-3 overflow-hidden">
+            <div className="flex-1 p-3 grid grid-cols-1 sm:grid-cols-12 gap-3 overflow-hidden">
                 {/* Left: Live Scanning Student Registry */}
-                <div className="col-span-7 flex flex-col gap-2">
+                <div className="sm:col-span-7 flex flex-col gap-2">
                     <div className="flex items-center justify-between text-[10px] text-slate-400 font-medium">
                         <span className="font-mono text-slate-300">STUDENT DIRECTORY &amp; ATTENDANCE</span>
                         <span className="text-indigo-400">Class 10-A (Term 2)</span>
@@ -410,7 +410,7 @@ function EducationDashboardMockup() {
                 </div>
 
                 {/* Right: Examinations & Fee Tracking */}
-                <div className="col-span-5 flex flex-col bg-[#14233e]/70 rounded-xl border border-slate-700/60 p-2.5 justify-between">
+                <div className="sm:col-span-5 flex flex-col bg-[#14233e]/70 rounded-xl border border-slate-700/60 p-2.5 justify-between">
                     <div>
                         <div className="flex items-center justify-between border-b border-slate-700/60 pb-1.5 mb-2">
                             <div className="flex items-center gap-1.5">
@@ -487,23 +487,23 @@ function AIAutomationDashboardMockup() {
     return (
         <div className="w-full h-full bg-[#0a141a] text-slate-200 rounded-2xl border border-slate-800/80 shadow-2xl flex flex-col overflow-hidden text-[11px] font-sans select-none">
             {/* Window Chrome */}
-            <div className="bg-[#121e24] px-4 py-2.5 border-b border-slate-800/80 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                    <div className="flex gap-1.5">
+            <div className="bg-[#121e24] px-3 sm:px-4 py-2.5 border-b border-slate-800/80 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                    <div className="flex gap-1.5 shrink-0">
                         <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
                         <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
                         <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                     </div>
-                    <span className="text-[10px] font-mono text-slate-400 ml-2">nisschay.ai/workspace/whatsapp-cloud</span>
+                    <span className="text-[10px] font-mono text-slate-400 ml-1 sm:ml-2 truncate">nisschay.ai/workspace/whatsapp-cloud</span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-400 border border-emerald-800/50 text-[10px] font-medium">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-400 border border-emerald-800/50 text-[10px] font-medium shrink-0 whitespace-nowrap">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     WhatsApp Cloud API v21.0
                 </span>
             </div>
 
             {/* Metrics Header */}
-            <div className="grid grid-cols-4 gap-2 p-3 bg-[#16252d]/60 border-b border-slate-800/60">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 bg-[#16252d]/60 border-b border-slate-800/60">
                 <div className="bg-[#1a2c35]/50 p-2 rounded-lg border border-slate-700/40">
                     <div className="text-[9px] text-slate-400 uppercase font-mono">Auto Quotes Sent</div>
                     <div className="text-base font-bold text-white leading-tight transition-all duration-300">
@@ -527,9 +527,9 @@ function AIAutomationDashboardMockup() {
             </div>
 
             {/* Main Content Area */}
-            <div className="flex-1 p-3 grid grid-cols-12 gap-3 overflow-hidden">
+            <div className="flex-1 p-3 grid grid-cols-1 sm:grid-cols-12 gap-3 overflow-hidden">
                 {/* Left: Live WhatsApp AI Chat Simulation */}
-                <div className="col-span-7 flex flex-col bg-[#0b141a] rounded-xl border border-slate-800 overflow-hidden">
+                <div className="sm:col-span-7 flex flex-col bg-[#0b141a] rounded-xl border border-slate-800 overflow-hidden">
                     {/* Chat Header */}
                     <div className="bg-[#202c33] px-3 py-1.5 flex items-center justify-between border-b border-slate-800">
                         <div className="flex items-center gap-2">
@@ -591,7 +591,7 @@ function AIAutomationDashboardMockup() {
                 </div>
 
                 {/* Right: Lead Pipeline & Calendar Locks */}
-                <div className="col-span-5 flex flex-col bg-[#14242c]/70 rounded-xl border border-slate-700/60 p-2.5 justify-between">
+                <div className="sm:col-span-5 flex flex-col bg-[#14242c]/70 rounded-xl border border-slate-700/60 p-2.5 justify-between">
                     <div>
                         <div className="flex items-center justify-between border-b border-slate-700/60 pb-1.5 mb-2">
                             <div className="flex items-center gap-1.5">
@@ -875,7 +875,7 @@ export default function WorkSection() {
                                 </div>
 
                                 {/* Right Column: Interactive Dashboard Inside Glass Bezel */}
-                                <div className="lg:col-span-7 h-[360px] sm:h-[420px] lg:h-full rounded-[20px] p-2 bg-slate-900/[0.04] border border-slate-200/80 flex items-center justify-center">
+                                <div className="lg:col-span-7 h-auto sm:h-[420px] lg:h-full rounded-[20px] p-2 bg-slate-900/[0.04] border border-slate-200/80 flex items-center justify-center">
                                     <div className="w-full h-full rounded-[14px] overflow-hidden bg-[#070E1B] border border-slate-800/80 shadow-[0_24px_50px_-12px_rgba(7,20,47,0.22)] relative group">
                                         <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/[0.04] to-transparent pointer-events-none z-10" />
                                         {mockups[idx]}
