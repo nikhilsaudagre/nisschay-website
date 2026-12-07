@@ -431,7 +431,7 @@ export default function AboutSection({
                                           willChange: "transform, opacity",
                                       }
                             }
-                            className={shouldReduceMotion ? "relative w-full flex flex-col justify-center items-center px-5 sm:px-8 xl:px-14" : "absolute inset-0 z-10 h-full w-full flex flex-col justify-center items-center px-5 sm:px-8 xl:px-14 overflow-hidden pointer-events-none"}
+                            className={shouldReduceMotion ? "relative w-full min-h-[62svh] flex flex-col justify-center items-center px-5 sm:px-8 xl:px-14" : "absolute inset-0 z-10 h-full w-full flex flex-col justify-center items-center px-5 sm:px-8 xl:px-14 overflow-hidden pointer-events-none"}
                         >
                             <div className="w-full max-w-[1160px] mx-auto text-left">
                                 {/* Giant Solid Blue "Nisschay" Display Title */}
@@ -462,20 +462,22 @@ export default function AboutSection({
                             </div>
 
                             {/* Subtle Fading Bottom Watermark matching reference */}
-                            <div
-                                className="absolute -bottom-5 sm:-bottom-8 lg:-bottom-10 inset-x-0 text-center font-display font-black tracking-[-0.04em] leading-[0.82] select-none pointer-events-none"
-                                style={{
-                                    fontSize: "clamp(4.5rem, 16vw, 15rem)",
-                                    background:
-                                        "linear-gradient(180deg, rgba(7, 91, 250, 0.22) 0%, rgba(255, 255, 255, 0) 92%)",
-                                    WebkitBackgroundClip: "text",
-                                    WebkitTextFillColor: "transparent",
-                                    color: "transparent",
-                                }}
-                                aria-hidden="true"
-                            >
-                                Nisschay
-                            </div>
+                            {!shouldReduceMotion && (
+                                <div
+                                    className="absolute -bottom-5 sm:-bottom-8 lg:-bottom-10 inset-x-0 text-center font-display font-black tracking-[-0.04em] leading-[0.82] select-none pointer-events-none"
+                                    style={{
+                                        fontSize: "clamp(4.5rem, 16vw, 15rem)",
+                                        background:
+                                            "linear-gradient(180deg, rgba(7, 91, 250, 0.22) 0%, rgba(255, 255, 255, 0) 92%)",
+                                        WebkitBackgroundClip: "text",
+                                        WebkitTextFillColor: "transparent",
+                                        color: "transparent",
+                                    }}
+                                    aria-hidden="true"
+                                >
+                                    Nisschay
+                                </div>
+                            )}
                         </motion.div>
 
                         {/* LAYER 0B (STAGE 3): "Built with a purpose. Driven by determination." */}
@@ -490,7 +492,7 @@ export default function AboutSection({
                                           willChange: "transform, opacity",
                                       }
                             }
-                            className={shouldReduceMotion ? "relative w-full flex flex-col justify-center items-center px-5 sm:px-8 xl:px-14" : "absolute inset-0 z-10 h-full w-full flex flex-col justify-center items-center px-5 sm:px-8 xl:px-14 overflow-hidden"}
+                            className={shouldReduceMotion ? "relative w-full min-h-[62svh] flex flex-col justify-center items-center px-5 sm:px-8 xl:px-14 border-t border-slate-200/70 pt-12" : "absolute inset-0 z-10 h-full w-full flex flex-col justify-center items-center px-5 sm:px-8 xl:px-14 overflow-hidden"}
                         >
                             <div className="w-full max-w-[1160px] mx-auto text-left">
                                 {/* Giant 2-Line Bold Blue Display Heading */}
@@ -530,20 +532,22 @@ export default function AboutSection({
                             </div>
 
                             {/* Subtle Fading Bottom Watermark matching reference */}
-                            <div
-                                className="absolute -bottom-5 sm:-bottom-8 lg:-bottom-10 inset-x-0 text-center font-display font-black tracking-[-0.04em] leading-[0.82] select-none pointer-events-none"
-                                style={{
-                                    fontSize: "clamp(4.5rem, 16vw, 15rem)",
-                                    background:
-                                        "linear-gradient(180deg, rgba(7, 91, 250, 0.22) 0%, rgba(255, 255, 255, 0) 92%)",
-                                    WebkitBackgroundClip: "text",
-                                    WebkitTextFillColor: "transparent",
-                                    color: "transparent",
-                                }}
-                                aria-hidden="true"
-                            >
-                                Nisschay
-                            </div>
+                            {!shouldReduceMotion && (
+                                <div
+                                    className="absolute -bottom-5 sm:-bottom-8 lg:-bottom-10 inset-x-0 text-center font-display font-black tracking-[-0.04em] leading-[0.82] select-none pointer-events-none"
+                                    style={{
+                                        fontSize: "clamp(4.5rem, 16vw, 15rem)",
+                                        background:
+                                            "linear-gradient(180deg, rgba(7, 91, 250, 0.22) 0%, rgba(255, 255, 255, 0) 92%)",
+                                        WebkitBackgroundClip: "text",
+                                        WebkitTextFillColor: "transparent",
+                                        color: "transparent",
+                                    }}
+                                    aria-hidden="true"
+                                >
+                                    Nisschay
+                                </div>
+                            )}
                         </motion.div>
 
                         {/* LAYER 1A: TOP HALF CURTAIN (Slides UP from middle on scroll) */}

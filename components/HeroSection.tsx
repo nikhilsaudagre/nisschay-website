@@ -22,7 +22,7 @@ export default function HeroSection() {
     return (
         <section 
             id="home" 
-            className="sticky top-0 z-0 min-h-[100svh] flex flex-col items-center justify-between overflow-x-clip pt-20 sm:pt-24 lg:pt-28 pb-5 sm:pb-7 lg:pb-10"
+            className="sticky top-0 z-0 min-h-[100svh] flex flex-col items-center justify-center lg:justify-between overflow-x-clip pt-20 sm:pt-24 lg:pt-28 pb-10 lg:pb-10"
             style={{
                 background: "linear-gradient(180deg, rgb(3, 10, 26) 0%, rgb(5, 22, 60) 24%, rgb(8, 48, 136) 48%, rgb(7, 91, 250) 68%, rgb(56, 189, 248) 79%, rgb(186, 230, 253) 89%, rgb(224, 242, 254) 95%, var(--site-bg) 100%)",
             }}
@@ -114,10 +114,10 @@ export default function HeroSection() {
 
             </div>
 
-            {/* 4. Capability Highlights: Compact 2-Col on Mobile/Tablet, 5-Col Partitioned Strip on Desktop */}
+            {/* 4. Capability Highlights: Desktop-Only 5-Column Partitioned Strip (Hidden on Mobile) */}
             <motion.div
                 style={{ opacity: capsuleOpacity }}
-                className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 mt-4 sm:mt-6 lg:mt-8"
+                className="hidden lg:block relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 mt-4 sm:mt-6 lg:mt-8"
             >
                 <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-3 gap-y-1 lg:gap-0 lg:divide-x lg:divide-[#07142F]/15 rounded-2xl bg-white/95 border border-white/80 p-3 sm:p-4 shadow-sm lg:bg-transparent lg:border-0 lg:shadow-none lg:p-0 lg:rounded-none">
                     {/* Highlight 1 */}
