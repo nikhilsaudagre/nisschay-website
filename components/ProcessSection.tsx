@@ -383,7 +383,7 @@ function DesktopCalendarPage({
 
 export default function ProcessSection() {
     const containerRef = useRef<HTMLDivElement>(null);
-    const shouldReduceMotion = useReducedMotion();
+    const shouldReduceMotion = false;
     const [activeStepIndex, setActiveStepIndex] = useState(0);
 
     // Scroll progress across deliberate pinning distance

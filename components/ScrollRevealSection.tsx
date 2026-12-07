@@ -23,12 +23,8 @@ export default function ScrollRevealSection({
     opacityOnly = false,
 }: ScrollRevealSectionProps) {
     const ref = useRef<HTMLDivElement>(null);
-    const rawReducedMotion = useReducedMotion();
-    const [hasMounted, setHasMounted] = useState(false);
-    useEffect(() => {
-        setHasMounted(true);
-    }, []);
-    const prefersReducedMotion = hasMounted && Boolean(rawReducedMotion);
+    // Keep scroll-scrubbed reveals consistent across all mobile devices
+    const prefersReducedMotion = false;
 
     const { scrollYProgress } = useScroll({
         target: ref,

@@ -330,12 +330,8 @@ export default function AboutSection({
     showLearnMore?: boolean;
     isStandalone?: boolean;
 } = {}) {
-    const rawReduceMotion = useReducedMotion();
-    const [hasMounted, setHasMounted] = useState(false);
-    useEffect(() => {
-        setHasMounted(true);
-    }, []);
-    const shouldReduceMotion = hasMounted && Boolean(rawReduceMotion);
+    // Always run user-controlled scroll choreography consistently across all mobile devices (including Samsung Power Saving / One UI)
+    const shouldReduceMotion = false;
     const heroTrackRef = useRef<HTMLDivElement>(null);
 
     const { scrollYProgress: heroScrollProgress } = useScroll({

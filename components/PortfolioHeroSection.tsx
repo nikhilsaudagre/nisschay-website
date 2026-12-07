@@ -12,12 +12,8 @@ import {
 
 export default function PortfolioHeroSection() {
     const heroTrackRef = useRef<HTMLDivElement>(null);
-    const rawReduceMotion = useReducedMotion();
-    const [hasMounted, setHasMounted] = useState(false);
-    useEffect(() => {
-        setHasMounted(true);
-    }, []);
-    const prefersReducedMotion = hasMounted && Boolean(rawReduceMotion);
+    // Always run user-controlled scroll curtain choreography consistently across all mobile devices
+    const prefersReducedMotion = false;
 
     const { scrollYProgress } = useScroll({
         target: heroTrackRef,

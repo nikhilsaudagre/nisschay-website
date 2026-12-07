@@ -102,7 +102,7 @@ const solutionsData: SolutionSlide[] = [
 
 export default function WhatWeCanBuildSection() {
     const desktopTrackRef = useRef<HTMLDivElement>(null);
-    const shouldReduceMotion = Boolean(useReducedMotion());
+    const shouldReduceMotion = false;
     const [activeIndex, setActiveIndex] = useState(0);
 
     const { scrollYProgress } = useScroll({

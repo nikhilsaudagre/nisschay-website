@@ -55,7 +55,7 @@ function ScrollRevealWord({
 
 export default function QuoteSection() {
     const sectionRef = useRef<HTMLElement>(null);
-    const prefersReducedMotion = Boolean(useReducedMotion());
+    const prefersReducedMotion = false;
 
     const { scrollYProgress } = useScroll({
         target: sectionRef,

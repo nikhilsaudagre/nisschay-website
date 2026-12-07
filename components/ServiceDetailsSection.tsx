@@ -45,7 +45,7 @@ const timelineData: TimelineNode[] = [
 ];
 
 export default function ServiceDetailsSection() {
-    const shouldReduceMotion = Boolean(useReducedMotion());
+    const shouldReduceMotion = false;
 
     return (
         <section
