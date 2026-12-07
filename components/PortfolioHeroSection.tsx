@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import {
     motion,
@@ -12,7 +12,12 @@ import {
 
 export default function PortfolioHeroSection() {
     const heroTrackRef = useRef<HTMLDivElement>(null);
-    const prefersReducedMotion = Boolean(useReducedMotion());
+    const rawReduceMotion = useReducedMotion();
+    const [hasMounted, setHasMounted] = useState(false);
+    useEffect(() => {
+        setHasMounted(true);
+    }, []);
+    const prefersReducedMotion = hasMounted && Boolean(rawReduceMotion);
 
     const { scrollYProgress } = useScroll({
         target: heroTrackRef,
@@ -117,7 +122,7 @@ export default function PortfolioHeroSection() {
                     <motion.div
                         style={
                             prefersReducedMotion
-                                ? undefined
+                                ? { opacity: 1, transform: "none" }
                                 : {
                                       opacity: heroContentOpacity,
                                       scale: heroContentScale,

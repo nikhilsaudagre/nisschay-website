@@ -22,7 +22,7 @@ export default function HeroSection() {
     return (
         <section 
             id="home" 
-            className="sticky top-0 z-0 min-h-screen flex flex-col items-center justify-between overflow-hidden pt-24 sm:pt-26 lg:pt-28 pb-6 sm:pb-8 lg:pb-10"
+            className="sticky top-0 z-0 min-h-[100svh] flex flex-col items-center justify-between overflow-x-clip pt-20 sm:pt-24 lg:pt-28 pb-5 sm:pb-7 lg:pb-10"
             style={{
                 background: "linear-gradient(180deg, rgb(3, 10, 26) 0%, rgb(5, 22, 60) 24%, rgb(8, 48, 136) 48%, rgb(7, 91, 250) 68%, rgb(56, 189, 248) 79%, rgb(186, 230, 253) 89%, rgb(224, 242, 254) 95%, var(--site-bg) 100%)",
             }}
@@ -114,86 +114,86 @@ export default function HeroSection() {
 
             </div>
 
-            {/* 4. Capability Highlights: Wide 5-Column Partitioned Strip Directly on Screen */}
+            {/* 4. Capability Highlights: Compact 2-Col on Mobile/Tablet, 5-Col Partitioned Strip on Desktop */}
             <motion.div
                 style={{ opacity: capsuleOpacity }}
-                className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 mt-6 sm:mt-8 lg:mt-8"
+                className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 mt-4 sm:mt-6 lg:mt-8"
             >
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y divide-[#07142F]/10 sm:divide-y-0 lg:divide-x lg:divide-[#07142F]/15 rounded-2xl bg-white/95 border border-white/80 px-4 shadow-sm lg:bg-transparent lg:border-0 lg:shadow-none lg:px-0 lg:rounded-none">
-                    {/* Highlight 1: Website Development -> Website & Web Development */}
+                <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-3 gap-y-1 lg:gap-0 lg:divide-x lg:divide-[#07142F]/15 rounded-2xl bg-white/95 border border-white/80 p-3 sm:p-4 shadow-sm lg:bg-transparent lg:border-0 lg:shadow-none lg:p-0 lg:rounded-none">
+                    {/* Highlight 1 */}
                     <button
                         id="hero-pill-1"
                         type="button"
                         onClick={() => scrollToServiceCard("service-card-website-development")}
-                        className="flex items-center gap-3.5 py-3.5 sm:py-3 lg:py-2 lg:px-5 lg:first:pl-1 cursor-pointer group/pill hover:opacity-85 transition-opacity text-left"
+                        className="flex items-center gap-2.5 lg:gap-3.5 py-2 lg:py-2 lg:px-5 lg:first:pl-1 cursor-pointer group/pill hover:opacity-85 transition-opacity text-left"
                     >
-                        <div className="w-11 h-11 rounded-[14px] bg-white/90 border border-[#075BFA]/15 flex items-center justify-center text-[#075BFA] shrink-0 shadow-[0_6px_18px_rgba(7,20,47,0.06)] group-hover/pill:scale-105 transition-transform">
-                            <svg className="w-5 h-5 text-[#075BFA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <div className="w-9 h-9 lg:w-11 lg:h-11 rounded-[12px] lg:rounded-[14px] bg-white/90 border border-[#075BFA]/15 flex items-center justify-center text-[#075BFA] shrink-0 shadow-[0_4px_12px_rgba(7,20,47,0.05)] group-hover/pill:scale-105 transition-transform">
+                            <svg className="w-4 h-4 lg:w-5 lg:h-5 text-[#075BFA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                 <rect x="2" y="3" width="20" height="14" rx="2" />
                                 <line x1="8" y1="21" x2="16" y2="21" />
                                 <line x1="12" y1="17" x2="12" y2="21" />
                             </svg>
                         </div>
-                        <div className="text-left leading-tight">
-                            <span className="block text-[10px] font-bold tracking-[0.18em] text-[#075BFA] mb-0.5">01</span>
-                            <span className="block font-bold text-[#07142F] text-[15px] sm:text-base font-outfit tracking-[-0.015em]">
+                        <div className="text-left leading-tight min-w-0">
+                            <span className="block text-[9px] lg:text-[10px] font-bold tracking-[0.18em] text-[#075BFA] mb-0.5">01</span>
+                            <span className="block font-bold text-[#07142F] text-[12.5px] sm:text-[14px] lg:text-base font-outfit tracking-[-0.015em]">
                                 Website Development
                             </span>
                         </div>
                     </button>
 
-                    {/* Highlight 2: Web Applications -> Web Application Development */}
+                    {/* Highlight 2 */}
                     <button
                         id="hero-pill-2"
                         type="button"
                         onClick={() => scrollToServiceCard("service-card-web-app-development")}
-                        className="flex items-center gap-3.5 py-3.5 sm:py-3 lg:py-2 lg:px-5 cursor-pointer group/pill hover:opacity-85 transition-opacity text-left"
+                        className="flex items-center gap-2.5 lg:gap-3.5 py-2 lg:py-2 lg:px-5 cursor-pointer group/pill hover:opacity-85 transition-opacity text-left"
                     >
-                        <div className="w-11 h-11 rounded-[14px] bg-white/90 border border-[#075BFA]/15 flex items-center justify-center text-[#075BFA] shrink-0 shadow-[0_6px_18px_rgba(7,20,47,0.06)] group-hover/pill:scale-105 transition-transform">
-                            <svg className="w-5 h-5 text-[#075BFA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <div className="w-9 h-9 lg:w-11 lg:h-11 rounded-[12px] lg:rounded-[14px] bg-white/90 border border-[#075BFA]/15 flex items-center justify-center text-[#075BFA] shrink-0 shadow-[0_4px_12px_rgba(7,20,47,0.05)] group-hover/pill:scale-105 transition-transform">
+                            <svg className="w-4 h-4 lg:w-5 lg:h-5 text-[#075BFA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                 <polygon points="12 2 2 7 12 12 22 7 12 2" />
                                 <polyline points="2 17 12 22 22 17" />
                                 <polyline points="2 12 12 17 22 12" />
                             </svg>
                         </div>
-                        <div className="text-left leading-tight">
-                            <span className="block text-[10px] font-bold tracking-[0.18em] text-[#075BFA] mb-0.5">02</span>
-                            <span className="block font-bold text-[#07142F] text-[15px] sm:text-base font-outfit tracking-[-0.015em]">
+                        <div className="text-left leading-tight min-w-0">
+                            <span className="block text-[9px] lg:text-[10px] font-bold tracking-[0.18em] text-[#075BFA] mb-0.5">02</span>
+                            <span className="block font-bold text-[#07142F] text-[12.5px] sm:text-[14px] lg:text-base font-outfit tracking-[-0.015em]">
                                 Web Applications
                             </span>
                         </div>
                     </button>
 
-                    {/* Highlight 3: Custom Development -> Custom Software Development */}
+                    {/* Highlight 3 */}
                     <button
                         id="hero-pill-3"
                         type="button"
                         onClick={() => scrollToServiceCard("service-card-custom-software")}
-                        className="flex items-center gap-3.5 py-3.5 sm:py-3 lg:py-2 lg:px-5 cursor-pointer group/pill hover:opacity-85 transition-opacity text-left"
+                        className="flex items-center gap-2.5 lg:gap-3.5 py-2 lg:py-2 lg:px-5 cursor-pointer group/pill hover:opacity-85 transition-opacity text-left"
                     >
-                        <div className="w-11 h-11 rounded-[14px] bg-white/90 border border-[#075BFA]/15 flex items-center justify-center text-[#075BFA] shrink-0 shadow-[0_6px_18px_rgba(7,20,47,0.06)] group-hover/pill:scale-105 transition-transform">
-                            <svg className="w-5 h-5 text-[#075BFA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <div className="w-9 h-9 lg:w-11 lg:h-11 rounded-[12px] lg:rounded-[14px] bg-white/90 border border-[#075BFA]/15 flex items-center justify-center text-[#075BFA] shrink-0 shadow-[0_4px_12px_rgba(7,20,47,0.05)] group-hover/pill:scale-105 transition-transform">
+                            <svg className="w-4 h-4 lg:w-5 lg:h-5 text-[#075BFA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                 <polyline points="16 18 22 12 16 6" />
                                 <polyline points="8 6 2 12 8 18" />
                             </svg>
                         </div>
-                        <div className="text-left leading-tight">
-                            <span className="block text-[10px] font-bold tracking-[0.18em] text-[#075BFA] mb-0.5">03</span>
-                            <span className="block font-bold text-[#07142F] text-[15px] sm:text-base font-outfit tracking-[-0.015em]">
+                        <div className="text-left leading-tight min-w-0">
+                            <span className="block text-[9px] lg:text-[10px] font-bold tracking-[0.18em] text-[#075BFA] mb-0.5">03</span>
+                            <span className="block font-bold text-[#07142F] text-[12.5px] sm:text-[14px] lg:text-base font-outfit tracking-[-0.015em]">
                                 Custom Development
                             </span>
                         </div>
                     </button>
 
-                    {/* Highlight 4: AI & Automation -> AI Development & Automation */}
+                    {/* Highlight 4 */}
                     <button
                         id="hero-pill-4"
                         type="button"
                         onClick={() => scrollToServiceCard("service-card-ai-development")}
-                        className="flex items-center gap-3.5 py-3.5 sm:py-3 lg:py-2 lg:px-5 cursor-pointer group/pill hover:opacity-85 transition-opacity text-left"
+                        className="flex items-center gap-2.5 lg:gap-3.5 py-2 lg:py-2 lg:px-5 cursor-pointer group/pill hover:opacity-85 transition-opacity text-left"
                     >
-                        <div className="w-11 h-11 rounded-[14px] bg-white/90 border border-[#075BFA]/15 flex items-center justify-center text-[#075BFA] shrink-0 shadow-[0_6px_18px_rgba(7,20,47,0.06)] group-hover/pill:scale-105 transition-transform">
-                            <svg className="w-5 h-5 text-[#075BFA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <div className="w-9 h-9 lg:w-11 lg:h-11 rounded-[12px] lg:rounded-[14px] bg-white/90 border border-[#075BFA]/15 flex items-center justify-center text-[#075BFA] shrink-0 shadow-[0_4px_12px_rgba(7,20,47,0.05)] group-hover/pill:scale-105 transition-transform">
+                            <svg className="w-4 h-4 lg:w-5 lg:h-5 text-[#075BFA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                 <rect x="4" y="4" width="16" height="16" rx="2" />
                                 <rect x="9" y="9" width="6" height="6" />
                                 <line x1="9" y1="1" x2="9" y2="4" />
@@ -206,29 +206,29 @@ export default function HeroSection() {
                                 <line x1="1" y1="14" x2="4" y2="14" />
                             </svg>
                         </div>
-                        <div className="text-left leading-tight">
-                            <span className="block text-[10px] font-bold tracking-[0.18em] text-[#075BFA] mb-0.5">04</span>
-                            <span className="block font-bold text-[#07142F] text-[15px] sm:text-base font-outfit tracking-[-0.015em]">
+                        <div className="text-left leading-tight min-w-0">
+                            <span className="block text-[9px] lg:text-[10px] font-bold tracking-[0.18em] text-[#075BFA] mb-0.5">04</span>
+                            <span className="block font-bold text-[#07142F] text-[12.5px] sm:text-[14px] lg:text-base font-outfit tracking-[-0.015em]">
                                 AI &amp; Automation
                             </span>
                         </div>
                     </button>
 
-                    {/* Highlight 5: Scalable IT Solutions -> Cloud, DevOps & IT Support */}
+                    {/* Highlight 5 */}
                     <button
                         id="hero-pill-5"
                         type="button"
                         onClick={() => scrollToServiceCard("service-card-cloud-devops")}
-                        className="flex items-center gap-3.5 py-3.5 sm:py-3 lg:py-2 lg:px-5 lg:last:pr-1 cursor-pointer group/pill hover:opacity-85 transition-opacity text-left sm:col-span-2 lg:col-span-1"
+                        className="col-span-2 lg:col-span-1 flex items-center gap-2.5 lg:gap-3.5 py-2 lg:py-2 lg:px-5 lg:last:pr-1 cursor-pointer group/pill hover:opacity-85 transition-opacity text-left"
                     >
-                        <div className="w-11 h-11 rounded-[14px] bg-white/90 border border-[#075BFA]/15 flex items-center justify-center text-[#075BFA] shrink-0 shadow-[0_6px_18px_rgba(7,20,47,0.06)] group-hover/pill:scale-105 transition-transform">
-                            <svg className="w-5 h-5 text-[#075BFA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <div className="w-9 h-9 lg:w-11 lg:h-11 rounded-[12px] lg:rounded-[14px] bg-white/90 border border-[#075BFA]/15 flex items-center justify-center text-[#075BFA] shrink-0 shadow-[0_4px_12px_rgba(7,20,47,0.05)] group-hover/pill:scale-105 transition-transform">
+                            <svg className="w-4 h-4 lg:w-5 lg:h-5 text-[#075BFA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                 <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
                             </svg>
                         </div>
-                        <div className="text-left leading-tight">
-                            <span className="block text-[10px] font-bold tracking-[0.18em] text-[#075BFA] mb-0.5">05</span>
-                            <span className="block font-bold text-[#07142F] text-[15px] sm:text-base font-outfit tracking-[-0.015em]">
+                        <div className="text-left leading-tight min-w-0">
+                            <span className="block text-[9px] lg:text-[10px] font-bold tracking-[0.18em] text-[#075BFA] mb-0.5">05</span>
+                            <span className="block font-bold text-[#07142F] text-[12.5px] sm:text-[14px] lg:text-base font-outfit tracking-[-0.015em]">
                                 Scalable IT Solutions
                             </span>
                         </div>

@@ -429,21 +429,33 @@ export default function Navbar() {
                                 About
                             </Link>
 
-                            {/* Mobile Services Accordion */}
+                            {/* Mobile Services Direct Link + Expand Toggle */}
                             <div>
-                                <button
-                                    type="button"
-                                    onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                                    className="w-full min-h-[44px] flex items-center justify-between text-base font-bold font-outfit px-3 rounded-xl text-slate-800 hover:text-[#0057fe] transition-colors"
-                                >
-                                    <span>Services</span>
-                                    <FiChevronDown
-                                        size={18}
-                                        className={`transition-transform duration-200 ${
-                                            mobileServicesOpen ? "rotate-180 text-[#0057fe]" : "text-slate-400"
+                                <div className="w-full min-h-[44px] flex items-center justify-between px-3 rounded-xl">
+                                    <Link
+                                        href="/services"
+                                        onClick={() => setMobileMenuOpen(false)}
+                                        className={`flex-1 py-2 text-base font-bold font-outfit transition-colors ${
+                                            isActive("/services") ? "text-[#0057fe]" : "text-slate-800 hover:text-[#0057fe]"
                                         }`}
-                                    />
-                                </button>
+                                    >
+                                        Services
+                                    </Link>
+                                    <button
+                                        type="button"
+                                        aria-label="Toggle service sub-links"
+                                        aria-expanded={mobileServicesOpen}
+                                        onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                                        className="p-2 -mr-2 text-slate-400 hover:text-[#0057fe] transition-colors cursor-pointer"
+                                    >
+                                        <FiChevronDown
+                                            size={18}
+                                            className={`transition-transform duration-200 ${
+                                                mobileServicesOpen ? "rotate-180 text-[#0057fe]" : ""
+                                            }`}
+                                        />
+                                    </button>
+                                </div>
                                 {mobileServicesOpen && (
                                     <div className="pl-4 pr-1 pt-1 pb-2 divide-y divide-slate-100">
                                         {IT_SERVICE_NAV_ITEMS.map((item) => (

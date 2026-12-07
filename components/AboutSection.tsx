@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, useMotionValue, useSpring, useTransform, useScroll } from "framer-motion";
@@ -330,7 +330,12 @@ export default function AboutSection({
     showLearnMore?: boolean;
     isStandalone?: boolean;
 } = {}) {
-    const shouldReduceMotion = useReducedMotion();
+    const rawReduceMotion = useReducedMotion();
+    const [hasMounted, setHasMounted] = useState(false);
+    useEffect(() => {
+        setHasMounted(true);
+    }, []);
+    const shouldReduceMotion = hasMounted && Boolean(rawReduceMotion);
     const heroTrackRef = useRef<HTMLDivElement>(null);
 
     const { scrollYProgress: heroScrollProgress } = useScroll({
@@ -412,13 +417,13 @@ export default function AboutSection({
             ======================================================== */}
             <div id="meaning-behind-the-name" className="relative z-10 w-full select-none mb-10 sm:mb-16 lg:mb-20">
                 {/* UNIFIED RESPONSIVE 3-STAGE CENTER-SPLIT CURTAIN REVEAL */}
-                <div ref={heroTrackRef} className="relative h-[270vh] lg:h-[310vh] w-full">
-                    <div className="sticky top-0 h-screen w-full overflow-hidden bg-[var(--site-bg)]">
+                <div ref={heroTrackRef} className={shouldReduceMotion ? "relative w-full" : "relative h-[270vh] lg:h-[310vh] w-full"}>
+                    <div className={shouldReduceMotion ? "relative w-full space-y-16 py-12 bg-[var(--site-bg)]" : "sticky top-0 h-screen w-full overflow-hidden bg-[var(--site-bg)]"}>
                         {/* LAYER 0A (STAGE 2): Revealed Editorial "Nisschay" Meaning Section */}
                         <motion.div
                             style={
                                 shouldReduceMotion
-                                    ? { display: "none" }
+                                    ? { opacity: 1, transform: "none" }
                                     : {
                                           scale: meaningScale,
                                           opacity: meaningOpacity,
@@ -426,7 +431,7 @@ export default function AboutSection({
                                           willChange: "transform, opacity",
                                       }
                             }
-                            className="absolute inset-0 z-10 h-full w-full flex flex-col justify-center items-center px-5 sm:px-8 xl:px-14 overflow-hidden pointer-events-none"
+                            className={shouldReduceMotion ? "relative w-full flex flex-col justify-center items-center px-5 sm:px-8 xl:px-14" : "absolute inset-0 z-10 h-full w-full flex flex-col justify-center items-center px-5 sm:px-8 xl:px-14 overflow-hidden pointer-events-none"}
                         >
                             <div className="w-full max-w-[1160px] mx-auto text-left">
                                 {/* Giant Solid Blue "Nisschay" Display Title */}
@@ -477,7 +482,7 @@ export default function AboutSection({
                         <motion.div
                             style={
                                 shouldReduceMotion
-                                    ? undefined
+                                    ? { opacity: 1, transform: "none" }
                                     : {
                                           opacity: purposeOpacity,
                                           y: purposeY,
@@ -485,7 +490,7 @@ export default function AboutSection({
                                           willChange: "transform, opacity",
                                       }
                             }
-                            className="absolute inset-0 z-10 h-full w-full flex flex-col justify-center items-center px-5 sm:px-8 xl:px-14 overflow-hidden"
+                            className={shouldReduceMotion ? "relative w-full flex flex-col justify-center items-center px-5 sm:px-8 xl:px-14" : "absolute inset-0 z-10 h-full w-full flex flex-col justify-center items-center px-5 sm:px-8 xl:px-14 overflow-hidden"}
                         >
                             <div className="w-full max-w-[1160px] mx-auto text-left">
                                 {/* Giant 2-Line Bold Blue Display Heading */}

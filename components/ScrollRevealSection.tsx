@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import {
     motion,
     useScroll,
@@ -23,7 +23,12 @@ export default function ScrollRevealSection({
     opacityOnly = false,
 }: ScrollRevealSectionProps) {
     const ref = useRef<HTMLDivElement>(null);
-    const prefersReducedMotion = useReducedMotion();
+    const rawReducedMotion = useReducedMotion();
+    const [hasMounted, setHasMounted] = useState(false);
+    useEffect(() => {
+        setHasMounted(true);
+    }, []);
+    const prefersReducedMotion = hasMounted && Boolean(rawReducedMotion);
 
     const { scrollYProgress } = useScroll({
         target: ref,
@@ -52,17 +57,15 @@ export default function ScrollRevealSection({
 
     const scale = useTransform(smoothProgress, [0, 0.22, 0.8, 1], [0.96, 1, 1, 0.97]);
 
-    if (prefersReducedMotion) {
-        return <>{children}</>;
-    }
-
     return (
         <div ref={ref} className="relative">
             <motion.div
                 style={
-                    opacityOnly
-                        ? { opacity }
-                        : { opacity, x, y, scale, willChange: "transform, opacity" }
+                    prefersReducedMotion
+                        ? { opacity: 1, transform: "none" }
+                        : opacityOnly
+                          ? { opacity }
+                          : { opacity, x, y, scale, willChange: "transform, opacity" }
                 }
             >
                 {children}
