@@ -165,30 +165,20 @@ export default function Navbar() {
                             : "px-4 sm:px-6 py-2.5 sm:py-3 bg-white/85 hover:bg-white/90 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_32px_rgba(3,10,26,0.16),inset_0_1px_1px_rgba(255,255,255,0.9)] border border-white/70 rounded-full sm:rounded-2xl"
                     }`}
                 >
-                    {/* Logo: Full logo on desktop, arch mark on mobile (<sm) */}
+                    {/* Logo: Full logo with nisschay name on all screen sizes */}
                     <div className="flex-shrink-0">
                         <Link
                             href="/"
                             className="flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0057fe] rounded-lg p-0.5"
                             aria-label="Nisschay Home"
                         >
-                            {/* Desktop Full Logo (height 36-38px) */}
                             <Image
                                 src="/logo.png"
                                 alt="nisschay logo"
                                 width={162}
                                 height={38}
                                 priority
-                                className="hidden sm:block h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
-                            />
-                            {/* Mobile Logo Mark (Arch only below sm breakpoint) */}
-                            <Image
-                                src="/logo-mark.png"
-                                alt="nisschay logo"
-                                width={36}
-                                height={36}
-                                priority
-                                className="block sm:hidden h-9 w-9 object-contain transition-transform duration-200 group-hover:scale-105"
+                                className="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
                             />
                         </Link>
                     </div>

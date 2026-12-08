@@ -65,8 +65,10 @@ The Nisschay Team`,
       payload["Marketing Consent"] = "Opted In (Updates allowed)";
     }
 
-    const referer = request.headers.get("referer") || "https://nisschay.com";
-    const origin = request.headers.get("origin") || "https://nisschay.com";
+    const rawReferer = request.headers.get("referer") || "";
+    const rawOrigin = request.headers.get("origin") || "";
+    const referer = !rawReferer || rawReferer.includes("localhost") ? "https://nisschay.com/contact" : rawReferer;
+    const origin = !rawOrigin || rawOrigin.includes("localhost") ? "https://nisschay.com" : rawOrigin;
 
     // Forward to FormSubmit AJAX endpoint using fetch
     const response = await fetch("https://formsubmit.co/ajax/hello@nisschay.com", {
@@ -80,15 +82,26 @@ The Nisschay Team`,
       body: JSON.stringify(payload),
     });
 
-    const data = await response.json();
+    const rawText = await response.text();
+    let data: Record<string, any> = {};
+    try {
+      data = rawText ? JSON.parse(rawText) : {};
+    } catch {
+      data = {};
+    }
 
     if (response.ok && (data.success === "true" || data.success === true || (typeof data.message === "string" && data.message.toLowerCase().includes("activation")))) {
       return NextResponse.json({ success: true, message: "Inquiry successfully submitted." });
     } else {
-      console.error("FormSubmit API error:", data);
+      console.error("FormSubmit API error:", response.status, data);
+      const isUpstreamDown = response.status >= 500 || data.cloudflare_error;
       return NextResponse.json(
-        { error: data.message || "Failed to forward inquiry to the email dispatcher." },
-        { status: response.status || 500 }
+        {
+          error: isUpstreamDown
+            ? "Email service is temporarily down. Please email hello@nisschay.com directly using the button below."
+            : data.message || "Failed to forward inquiry to the email dispatcher.",
+        },
+        { status: isUpstreamDown ? 503 : response.status || 500 }
       );
     }
   } catch (error: any) {
